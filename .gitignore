@@ -5,3 +5,7 @@ __pycache__/
 data/raw/
 data/runs/
 data/sections.json
+
+/target/
+/data/model/
+/.fastembed_cache/
