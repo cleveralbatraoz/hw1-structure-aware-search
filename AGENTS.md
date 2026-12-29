@@ -9,15 +9,25 @@
 - Keep the README short enough to read in one minute.
 - Include the task, sources, procedure, results, and errors in the README.
 
-## Design
+## Rust design
 
 - Put code in `src/`, tests in `tests/`, and data in `data/`.
 - Apply the SOLID principles.
-- Give each component one task.
-- Keep interfaces small.
-- Supply dependencies through interfaces.
-- Use pure functions when possible.
-- Keep input and output separate from calculations.
+- Give each module one responsibility.
+- Keep each public interface small.
+- Pass dependencies as arguments. Use a trait when implementations can change.
+- Keep file access, network access, and model calls outside the search and scoring functions.
+- Keep the main function small. Use it to connect the components.
+
+## Functional programming
+
+- Prefer small, pure functions. The same inputs must give the same result.
+- Combine functions that transform data in steps.
+- Prefer immutable values and shared references.
+- Keep changes to state local. Do not use shared mutable global state.
+- Use iterators when they make the operation clear.
+- Use `Option` for missing values and `Result` for errors.
+- Test each calculation without files, network access, or a model.
 
 ## Experiment
 
