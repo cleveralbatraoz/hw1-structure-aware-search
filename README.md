@@ -40,4 +40,4 @@ cargo run --locked
 The first run downloads the sources. Git LFS supplies the vectors.
 Use `cargo run --locked --features model --bin embed` to rebuild the vectors with ONNX Runtime.
 Each search evaluation prints the metrics and saves the rankings in `data/runs/rankings.json`.
-Run `tests/check.sh` for the same checks as GitHub Actions.
+Run `cargo verify` to check the project. Add `--model` to check the model tools too.
