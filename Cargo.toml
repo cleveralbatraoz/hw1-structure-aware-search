@@ -17,3 +17,6 @@ toml = "0.9"
 
 [lints.rust]
 warnings = "deny"
+
+[profile.dev.package.sha2]
+opt-level = 3

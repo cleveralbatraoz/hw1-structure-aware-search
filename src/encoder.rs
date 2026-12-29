@@ -6,8 +6,8 @@ pub struct Encoder(TextEmbedding);
 impl Encoder {
     pub fn load() -> Result<Self> {
         let options = TextInitOptions::new(EmbeddingModel::BGEM3)
-            .with_cache_dir("data/model".into())
-            .with_max_length(512)
+            .with_cache_dir(crate::model::prepare()?)
+            .with_max_length(8192)
             .with_intra_threads(4)
             .with_auto_device(AutoDevicePolicy::PreferCPU);
         Ok(Self(TextEmbedding::try_new(options)?))
