@@ -14,6 +14,7 @@ The program checks all [97 headings](data/outline.md) against the PDF (printed p
 Install [rustup](https://rustup.rs/), Git LFS, curl, and Poppler. Run these commands in the project directory.
 
 ```sh
+git lfs install --local
 git lfs pull
 cargo run --locked
 ```

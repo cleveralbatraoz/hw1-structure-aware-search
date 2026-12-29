@@ -23,7 +23,7 @@ pub fn read(path: &Path, texts: &[&str]) -> Result<Vec<Vector>> {
     let bytes = fs::read(path)?;
     ensure!(
         bytes.len() == 32 + texts.len() * 4 * DIM,
-        "Check the vector file. Run git lfs pull."
+        "Check the vector file. Run `git lfs install --local` and `git lfs pull`."
     );
     ensure!(
         bytes[..32] == fingerprint(texts),
