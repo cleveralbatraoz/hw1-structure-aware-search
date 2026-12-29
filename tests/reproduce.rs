@@ -24,7 +24,7 @@ fn reproduce_the_reference_run() {
             serde_json::to_value(&run.chunks).unwrap(),
         ),
         (
-            "results/rankings.json",
+            "tests/fixtures/rankings.json",
             serde_json::to_value(&rows).unwrap(),
         ),
     ] {
@@ -32,6 +32,5 @@ fn reproduce_the_reference_run() {
         assert!(saved == value, "The run does not match {name}");
     }
     let table = evaluation::report(&rows);
-    assert_eq!(table, fs::read_to_string("results/metrics.md").unwrap());
     assert!(fs::read_to_string("README.md").unwrap().contains(&table));
 }

@@ -20,7 +20,7 @@ fn export_chapters(data: &Path, args: impl Iterator<Item = String>) -> Result<()
     Ok(())
 }
 
-fn evaluate(data: &Path, output: &Path) -> Result<()> {
+fn evaluate(data: &Path) -> Result<()> {
     let run = Experiment::load(data)?;
     corpus::save(data, &run.sections)?;
     files::write_json(&data.join("chunks.json"), &run.chunks)?;
@@ -34,11 +34,10 @@ fn evaluate(data: &Path, output: &Path) -> Result<()> {
         fresh
     };
     let rows = retrieval::run(&run, &vectors)?;
-    let table = evaluation::report(&rows);
-    fs::create_dir_all(output)?;
+    let output = data.join("runs");
+    fs::create_dir_all(&output)?;
     files::write_json(&output.join("rankings.json"), &rows)?;
-    fs::write(output.join("metrics.md"), &table)?;
-    print!("{table}");
+    print!("{}", evaluation::report(&rows));
     Ok(())
 }
 
@@ -52,6 +51,6 @@ fn main() -> Result<()> {
         );
         export_chapters(data, args)
     } else {
-        evaluate(data, Path::new("results"))
+        evaluate(data)
     }
 }
