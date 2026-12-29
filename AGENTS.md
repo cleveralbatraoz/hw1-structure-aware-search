@@ -3,6 +3,7 @@
 ## Language
 
 - Use ASD-STE100 English for all project text.
+- Use UTF-8 for all text files.
 - Keep the original text of each source.
 - Use short, simple comments only when necessary.
 - Keep the README short enough to read in one minute.

@@ -17,7 +17,7 @@ HTML = "https://timsong-cpp.github.io/cppwp/n4950/"
 PDF = "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf"
 PINNED = {
     name: digest
-    for digest, name in (line.split() for line in (DATA / "sources.sha256").read_text().splitlines())
+    for digest, name in (line.split() for line in (DATA / "sources.sha256").read_text(encoding="utf-8").splitlines())
 }
 
 
@@ -156,7 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chapters", type=int, nargs="+", help="Separate exploratory run")
     args = parser.parse_args()
-    config = tomllib.loads((DATA.parent / "experiment.toml").read_text())
+    config = tomllib.loads((DATA.parent / "experiment.toml").read_text(encoding="utf-8"))
     chapters = tuple(args.chapters or config["chapters"])
     sections = build(chapters)
     folder = DATA
