@@ -1,15 +1,5 @@
-use section_search::corpus::{assemble, build};
-use section_search::domain::{Heading, Section};
+use section_search::corpus::build;
 use std::path::Path;
-
-#[test]
-fn detect_a_title_change() {
-    let section = Section {
-        title: "Test".into(),
-        ..Default::default()
-    };
-    assert!(assemble(vec![section], vec![Heading::default()]).is_err());
-}
 
 #[test]
 #[ignore = "Requires the N4950 sources and Poppler"]

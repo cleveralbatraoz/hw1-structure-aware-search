@@ -93,3 +93,18 @@ pub fn save(folder: &Path, sections: &[Section]) -> Result<()> {
     files::write_json(&folder.join("sections.json"), &sections)?;
     Ok(fs::write(folder.join("outline.md"), outline(sections))?)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::assemble;
+    use crate::domain::{Heading, Section};
+
+    #[test]
+    fn detect_a_title_change() {
+        let section = Section {
+            title: "Test".into(),
+            ..Default::default()
+        };
+        assert!(assemble(vec![section], vec![Heading::default()]).is_err());
+    }
+}

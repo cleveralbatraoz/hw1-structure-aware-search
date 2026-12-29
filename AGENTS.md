@@ -11,7 +11,10 @@
 
 ## Rust design
 
-- Put code in `src/`, tests in `tests/`, and data in `data/`.
+- Put code in `src/` and data in `data/`.
+- Put unit tests in the same file as the code they test.
+- Use `#[cfg(test)]` on each unit test module.
+- Put integration tests in `tests/`.
 - Apply the SOLID principles.
 - Give each module one responsibility.
 - Keep each public interface small.
