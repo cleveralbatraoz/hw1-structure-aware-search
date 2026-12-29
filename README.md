@@ -73,5 +73,3 @@ The test does not separate the effects of section boundaries and headings.
 Use a separate set of questions to test the proposed changes.
 
 </details>
-
-[Method and versions](data/README.md) · [Reference rankings](tests/fixtures/rankings.json)
