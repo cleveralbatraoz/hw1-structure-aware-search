@@ -73,7 +73,6 @@ fn pages(outline: &[TocType], name: &str) -> Result<Range<usize>> {
 }
 
 fn read_terms(page: &str, number: usize, index: &mut Index) -> Result<()> {
-    // Glossary terms have no bookmarks.
     let term = Regex::new(r"(?m)^([0-9.]+) \[([\w.]+)\]\r?\n([^\r\n]+)")?;
     for (_, [id, label, title]) in term.captures_iter(page).map(|m| m.extract()) {
         let heading = index.get_mut(&key(id)?).context("Unknown PDF term")?;
