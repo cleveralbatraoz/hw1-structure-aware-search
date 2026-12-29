@@ -9,4 +9,6 @@ pub mod files;
 pub mod html;
 pub mod model;
 pub mod pdf;
+pub mod retrieval;
+pub mod search;
 pub mod vectors;
