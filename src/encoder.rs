@@ -1,6 +1,8 @@
 use anyhow::{Result, ensure};
 use fastembed::{AutoDevicePolicy, EmbeddingModel, TextEmbedding, TextInitOptions};
 
+use crate::vectors::dot;
+
 pub struct Encoder(TextEmbedding);
 
 impl Encoder {
@@ -22,9 +24,4 @@ impl Encoder {
         }
         Ok(vectors)
     }
-}
-
-pub fn dot(a: &[f32], b: &[f32]) -> f32 {
-    assert_eq!(a.len(), b.len());
-    a.iter().zip(b).map(|(x, y)| x * y).sum()
 }

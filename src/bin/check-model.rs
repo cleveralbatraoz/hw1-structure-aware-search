@@ -1,5 +1,5 @@
 use anyhow::{Result, ensure};
-use section_search::encoder::{Encoder, dot};
+use section_search::{encoder::Encoder, vectors::dot};
 
 fn main() -> Result<()> {
     let v = Encoder::load()?.encode(&[

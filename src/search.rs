@@ -2,8 +2,7 @@ use std::collections::BTreeMap;
 
 use crate::chunks::Chunk;
 use crate::domain::Section;
-use crate::encoder::dot;
-use crate::vectors::Vector;
+use crate::vectors::{Vector, dot};
 
 #[derive(Clone, Copy, Debug)]
 struct Match {

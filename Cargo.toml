@@ -5,9 +5,24 @@ edition = "2024"
 default-run = "section-search"
 rust-version = "1.97"
 
+[features]
+model = ["dep:fastembed"]
+
+[[bin]]
+name = "embed"
+required-features = ["model"]
+
+[[bin]]
+name = "query"
+required-features = ["model"]
+
+[[bin]]
+name = "check-model"
+required-features = ["model"]
+
 [dependencies]
 anyhow = "1"
-fastembed = { version = "=8.1.2", default-features = false, features = ["onnx", "ort-download-binaries-native-tls", "hf-hub-native-tls", "onig"] }
+fastembed = { version = "=8.1.2", optional = true, default-features = false, features = ["onnx", "ort-download-binaries-rustls-tls", "hf-hub-rustls-tls", "onig"] }
 lopdf = { version = "=0.48.0", default-features = false }
 regex = "1"
 scraper = "0.24"

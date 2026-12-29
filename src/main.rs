@@ -24,15 +24,7 @@ fn evaluate(data: &Path) -> Result<()> {
     let run = Experiment::load(data)?;
     corpus::save(data, &run.sections)?;
     files::write_json(&data.join("chunks.json"), &run.chunks)?;
-    let texts = run.texts();
-    let cache = data.join("vectors.bin");
-    let vectors = if cache.is_file() {
-        vectors::read(&cache, &texts)?
-    } else {
-        let fresh = vectors::compute(&texts)?;
-        vectors::write(&cache, &texts, &fresh)?;
-        fresh
-    };
+    let vectors = vectors::read(&data.join("vectors.bin"), &run.texts())?;
     let rows = retrieval::run(&run, &vectors)?;
     let output = data.join("runs");
     fs::create_dir_all(&output)?;

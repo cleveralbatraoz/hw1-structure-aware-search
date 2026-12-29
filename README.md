@@ -5,7 +5,7 @@
 ITMO · Solution Architecture & AI System Design · HW1
 
 Compare two search methods on 30 [questions](data/questions).
-Both methods use BGE-M3 and chapters 11 and 12 of [C++23](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
+Both methods use BGE-M3 and chapters 11 and 12 of [C++23 (N4950)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
 The [HTML](https://timsong-cpp.github.io/cppwp/n4950/) supplies the text.
 The program checks all [97 headings](data/outline.md) against the PDF (printed pages 267–363).
 
@@ -38,6 +38,6 @@ cargo run --locked
 ```
 
 The first run downloads the sources. Git LFS supplies the vectors.
-Use `cargo run --locked --bin embed` to rebuild the vectors locally.
+Use `cargo run --locked --features model --bin embed` to rebuild the vectors with ONNX Runtime.
 Each search evaluation prints the metrics and saves the rankings in `data/runs/rankings.json`.
 Run `tests/check.sh` for the same checks as GitHub Actions.

@@ -1,13 +1,17 @@
-use anyhow::{Result, ensure};
+use anyhow::{Context, Result, ensure};
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
 
-use crate::encoder::{Encoder, dot};
 use crate::model::MANIFEST;
 
 pub type Vector = Vec<f32>;
 const DIM: usize = 1024;
+
+pub fn dot(a: &[f32], b: &[f32]) -> f32 {
+    assert_eq!(a.len(), b.len());
+    a.iter().zip(b).map(|(x, y)| x * y).sum()
+}
 
 fn fingerprint(texts: &[&str]) -> [u8; 32] {
     let mut hash = Sha256::new();
@@ -20,7 +24,7 @@ fn fingerprint(texts: &[&str]) -> [u8; 32] {
 }
 
 pub fn read(path: &Path, texts: &[&str]) -> Result<Vec<Vector>> {
-    let bytes = fs::read(path)?;
+    let bytes = fs::read(path).context("Run `git lfs pull` to get the vectors")?;
     ensure!(
         bytes.len() == 32 + texts.len() * 4 * DIM,
         "Check the vector file. Run `git lfs install --local` and `git lfs pull`."
@@ -57,8 +61,9 @@ pub fn write(path: &Path, texts: &[&str], vectors: &[Vector]) -> Result<()> {
     Ok(())
 }
 
+#[cfg(feature = "model")]
 pub fn compute(texts: &[&str]) -> Result<Vec<Vector>> {
-    let mut encoder = Encoder::load()?;
+    let mut encoder = crate::encoder::Encoder::load()?;
     let mut vectors = Vec::with_capacity(texts.len());
     for part in texts.chunks(32) {
         vectors.extend(encoder.encode(part)?);

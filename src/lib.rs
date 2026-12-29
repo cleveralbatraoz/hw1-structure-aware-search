@@ -2,6 +2,7 @@ pub mod chunks;
 pub mod corpus;
 pub mod dataset;
 pub mod domain;
+#[cfg(feature = "model")]
 pub mod encoder;
 pub mod evaluation;
 pub mod experiment;
