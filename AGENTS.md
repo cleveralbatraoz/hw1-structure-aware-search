@@ -36,6 +36,14 @@
 - Set the questions, correct sections, and parameters before the test.
 - Do not use test results to adjust the methods.
 
+## Quality
+
+- Accept no warnings or errors in local builds or in GitHub Actions.
+- Run `tests/check.sh` in both environments.
+- Fix the cause of each warning. Do not suppress warnings.
+- Pin the toolchain, dependencies, model files, and test environment.
+- Use the committed lock file for each build and test.
+
 ## Git
 
 - Use Git LFS for binary files.

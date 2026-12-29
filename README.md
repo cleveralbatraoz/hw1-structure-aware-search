@@ -1,5 +1,7 @@
 # Structure-aware search in C++23
 
+[![Tests](https://github.com/cleveralbatraoz/hw1-structure-aware-search/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/cleveralbatraoz/hw1-structure-aware-search/actions/workflows/tests.yml)
+
 Compare flat search with search that uses the section tree. Use the same
 BGE-M3 model and the same questions for both methods.
 
@@ -21,7 +23,7 @@ Install Rust with [rustup](https://rustup.rs/), curl, and Poppler. Run these com
 
 ```sh
 cargo run --locked
-cargo test --locked -- --include-ignored
+tests/check.sh
 ```
 
 The first run downloads the sources and checks their [file hashes](data/sources.sha256).
