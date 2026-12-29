@@ -2,7 +2,7 @@ use section_search::corpus::build;
 use std::path::Path;
 
 #[test]
-#[ignore = "Requires the N4950 sources and Poppler"]
+#[ignore = "Requires the N4950 sources"]
 fn verify_the_corpus_and_independent_chapters() {
     let data = Path::new("data");
     let sections = build(data, &[11, 12]).unwrap();

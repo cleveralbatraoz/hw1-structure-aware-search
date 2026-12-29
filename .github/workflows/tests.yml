@@ -16,7 +16,7 @@ jobs:
         run: |
           echo 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20260910T000000Z/ trixie main' > /etc/apt/sources.list
           apt-get -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 update
-          apt-get -o Dir::Etc::sourceparts=- install -y --no-install-recommends poppler-utils=25.03.0-5+deb13u4 git-lfs=3.6.1-1+deb13u1
+          apt-get -o Dir::Etc::sourceparts=- install -y --no-install-recommends git-lfs=3.6.1-1+deb13u1
           rustup component add --toolchain 1.97.1 rustfmt clippy
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:

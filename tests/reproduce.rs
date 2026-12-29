@@ -3,7 +3,7 @@ use std::{collections::BTreeSet, fs, path::Path};
 use section_search::{evaluation, experiment::Experiment, retrieval, vectors};
 
 #[test]
-#[ignore = "Requires the N4950 sources, Poppler, and Git LFS"]
+#[ignore = "Requires the N4950 sources and Git LFS"]
 fn reproduce_the_reference_run() {
     let run = Experiment::load(Path::new("data")).unwrap();
     let inputs = run.texts();

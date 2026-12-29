@@ -5,7 +5,7 @@
 ITMO · Solution Architecture & AI System Design · HW1
 
 Compare two search methods on 30 [questions](data/questions).
-Both methods use BGE-M3 and chapters 11 and 12 of the [C++23 working draft N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
+Both methods use BGE-M3 and chapters 11 and 12 of [C++23](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
 The [HTML](https://timsong-cpp.github.io/cppwp/n4950/) supplies the text.
 The program checks all [97 headings](data/outline.md) against the PDF (printed pages 267–363).
 
@@ -29,7 +29,7 @@ Flat search did this for 26. Both methods found **all** the required sections fo
 
 ## Run
 
-Install [rustup](https://rustup.rs/), Git LFS, and Poppler. Run these commands in the project directory.
+Install [rustup](https://rustup.rs/) and Git LFS. Run these commands in the project directory.
 
 ```sh
 git lfs install --local

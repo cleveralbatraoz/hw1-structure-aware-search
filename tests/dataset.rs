@@ -2,7 +2,7 @@ use section_search::{corpus, dataset, evaluation};
 use std::path::Path;
 
 #[test]
-#[ignore = "Requires the N4950 sources and Poppler"]
+#[ignore = "Requires the N4950 sources"]
 fn verify_all_questions() {
     let data = Path::new("data");
     let config: toml::Value = toml::from_str(include_str!("../experiment.toml")).unwrap();

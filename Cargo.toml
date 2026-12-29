@@ -8,6 +8,7 @@ rust-version = "1.97"
 [dependencies]
 anyhow = "1"
 fastembed = { version = "=8.1.2", default-features = false, features = ["onnx", "ort-download-binaries-native-tls", "hf-hub-native-tls", "onig"] }
+lopdf = { version = "=0.48.0", default-features = false }
 regex = "1"
 scraper = "0.24"
 serde = { version = "1", features = ["derive"] }
@@ -22,3 +23,6 @@ warnings = "deny"
 
 [profile.dev.package.sha2]
 opt-level = 3
+
+[profile.dev.package.lopdf]
+opt-level = 2
