@@ -29,7 +29,7 @@ Flat search did this for 26. Both methods found **all** the required sections fo
 
 ## Run
 
-Install [rustup](https://rustup.rs/), Git LFS, curl, and Poppler. Run these commands in the project directory.
+Install [rustup](https://rustup.rs/), Git LFS, and Poppler. Run these commands in the project directory.
 
 ```sh
 git lfs install --local
