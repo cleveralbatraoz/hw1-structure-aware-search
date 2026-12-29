@@ -1,0 +1,188 @@
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::LazyLock;
+
+use anyhow::{Context, Result, bail, ensure};
+use regex::Regex;
+use scraper::{ElementRef, Html, Selector};
+
+use crate::domain::{Block, HTML, Section};
+
+pub fn chapter_index(html: &str) -> Result<BTreeMap<usize, String>> {
+    let doc = Html::parse_document(html);
+    let chapters = Selector::parse("div.wrapper > div[id]").unwrap();
+    let number = Selector::parse(":scope > h2 > a.secnum").unwrap();
+    let mut index = BTreeMap::new();
+    for chapter in doc.select(&chapters) {
+        let Some(link) = chapter.select(&number).next() else {
+            continue;
+        };
+        if let Ok(id) = text(link).parse() {
+            let slug = chapter.attr("id").context("Missing chapter label")?;
+            ensure!(
+                index.insert(id, slug.to_owned()).is_none(),
+                "Duplicate chapter {id}"
+            );
+        }
+    }
+    ensure!(!index.is_empty(), "No numbered chapters");
+    Ok(index)
+}
+
+pub fn parse_chapter(html: &str) -> Result<Vec<Section>> {
+    let doc = Html::parse_document(html);
+    let root = Selector::parse("div.wrapper").unwrap();
+    let chapter = doc.select(&root).next().context("Missing chapter")?;
+    let mut sections = Vec::new();
+    read_section(chapter, None, &mut sections)?;
+    Ok(sections)
+}
+
+fn read_section(node: ElementRef, parent: Option<&str>, out: &mut Vec<Section>) -> Result<()> {
+    let heading = node.child_elements().next().context("Missing heading")?;
+    let field = |class_name: &str| {
+        heading
+            .child_elements()
+            .find(|e| class(*e) == class_name)
+            .map(text)
+            .with_context(|| format!("Missing {class_name} in heading"))
+    };
+    let id = field("secnum")?;
+    ensure!(
+        id.rsplit_once('.').map(|(p, _)| p) == parent,
+        "Incorrect nesting at {id}"
+    );
+    let label = field("abbr_ref")?.trim_matches(['[', ']']).to_owned();
+    out.push(Section {
+        section_id: id.clone(),
+        title: words(&render(heading)),
+        parent_id: parent.map(str::to_owned),
+        url: format!("{HTML}{label}"),
+        label,
+        blocks: blocks(node).with_context(|| format!("Invalid content in {id}"))?,
+        ..Default::default()
+    });
+    for child in node.child_elements().filter(|e| class(*e) == "section") {
+        read_section(child, Some(&id), out)?;
+    }
+    Ok(())
+}
+
+fn blocks(node: ElementRef) -> Result<Vec<Block>> {
+    static BREAKS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\n(?: *\n)+").unwrap());
+    let mut blocks = Vec::new();
+    let mut paragraph = 0;
+    for child in node.child_elements().filter(|e| e.value().name() == "div") {
+        let anchor = child.attr("id");
+        let (kind, number) = match class(child) {
+            "section" | "footnoteSeparator" => continue,
+            "para" => {
+                paragraph += 1;
+                let marker = child
+                    .child_elements()
+                    .find(|e| class(*e) == "marginalizedparent")
+                    .context("Missing paragraph number")?;
+                ensure!(
+                    text(marker) == paragraph.to_string(),
+                    "Expected paragraph {paragraph}"
+                );
+                ("para", Some(paragraph))
+            }
+            "footnote" => {
+                let (_, id) = anchor
+                    .and_then(|s| s.rsplit_once('-'))
+                    .context("Missing footnote number")?;
+                ("footnote", Some(id.parse()?))
+            }
+            "texpara" => {
+                if text(child).trim().is_empty() {
+                    continue;
+                }
+                let grammar = child
+                    .descendent_elements()
+                    .any(|e| matches!(class(e), "bnf" | "simplebnf"));
+                (if grammar { "grammar" } else { "text" }, None)
+            }
+            kind => bail!("Unknown block type {kind}"),
+        };
+        blocks.push(Block {
+            kind: kind.to_owned(),
+            number,
+            anchor: anchor.map(str::to_owned),
+            text: BREAKS.replace_all(render(child).trim(), "\n").into_owned(),
+            references: references(child),
+        });
+    }
+    Ok(blocks)
+}
+
+fn references(node: ElementRef) -> Vec<String> {
+    static TARGET: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^((?:\d+|[A-Z])(?:\.\d+)*)\x{2003}").unwrap());
+    node.descendent_elements()
+        .filter(|e| e.value().name() == "a" && e.attr("href").is_some())
+        .filter_map(|e| TARGET.captures(e.attr("title")?).map(|m| m[1].to_owned()))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect()
+}
+
+fn class(node: ElementRef<'_>) -> &str {
+    node.attr("class")
+        .and_then(|s| s.split_whitespace().next())
+        .unwrap_or_default()
+}
+
+fn text(node: ElementRef) -> String {
+    node.text().collect()
+}
+
+fn words(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn render(node: ElementRef) -> String {
+    static SPACE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s+").unwrap());
+    let tag = node.value().name();
+    let style = class(node);
+    match (tag, style) {
+        ("title", _)
+        | (
+            _,
+            "secnum" | "abbr_ref" | "sourceLinkParent" | "itemDeclLink" | "footnoteBacklink"
+            | "footnotenum",
+        ) => return String::new(),
+        ("br", _) => return "\n".to_owned(),
+        ("tr", _) => {
+            let cells = node
+                .child_elements()
+                .filter(|e| e.value().name() == "td" && class(*e) != "hidden")
+                .map(|cell| words(&text(cell)))
+                .collect::<Vec<_>>();
+            return format!("\n{}\n", cells.join(" | "));
+        }
+        (_, "codeblock") => return format!("\n{}\n", text(node).trim_end()),
+        (_, "footnoteref") => return format!(" [{}]", text(node)),
+        (_, "marginalized") => return format!("{} ", text(node)),
+        _ => {}
+    }
+    let mut output = String::new();
+    for child in node.children() {
+        if let Some(t) = child.value().as_text() {
+            output.push_str(&SPACE.replace_all(t, " "));
+        } else if let Some(e) = ElementRef::wrap(child) {
+            if style == "para" && class(e) == "marginalizedparent" {
+                continue;
+            }
+            output.push_str(&render(e));
+        }
+    }
+    if matches!(tag, "li" | "text")
+        || matches!(
+            style,
+            "texpara" | "example" | "note" | "figure" | "bnf" | "simplebnf" | "itemize"
+        )
+    {
+        return format!("\n{}\n", output.trim());
+    }
+    output
+}

@@ -17,16 +17,16 @@ The program checks each heading against the PDF.
 
 ## Build the corpus
 
-Install [uv](https://docs.astral.sh/uv/). Run these commands in the project directory.
+Install Rust with [rustup](https://rustup.rs/), curl, and Poppler. Run these commands in the project directory.
 
 ```sh
-uv run --locked python corpus.py
-uv run --locked python -m unittest -v
+cargo run --locked
+cargo test --locked -- --include-ignored
 ```
 
 The first run downloads the sources and checks their [file hashes](data/sources.sha256).
 See the [section tree](data/outline.md) and `data/sections.json`.
-Use `--chapters 10 13` for a separate check. This keeps the test corpus intact.
+Use `cargo run --locked -- --chapters 10 13` for a separate check. This keeps the test corpus intact.
 
 ## Test plan
 
