@@ -1,44 +1,33 @@
-# Поиск по разделам C++23
+# Structure-aware search in C++23
 
-Лабораторная работа № 1 по архитектуре и инженерии ИИ-систем в ИТМО. Цель эксперимента — сравнить плоский векторный поиск с поиском, который учитывает вложенность разделов.
+Compare flat search with search that uses the section tree. Use the same
+BGE-M3 model and the same questions for both methods.
 
-## Сборка корпуса
+## Source
 
-Нужен [uv](https://docs.astral.sh/uv/). Из корня репозитория выполните
+Use chapters 11 and 12 of the [C++23 working draft N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
+The [HTML edition](https://timsong-cpp.github.io/cppwp/n4950/) supplies the text and links.
+The program checks each heading against the PDF.
+
+| Chapter | Printed pages | Sections | Paragraphs |
+| --- | ---: | ---: | ---: |
+| 11 Classes | 267–328 | 56 | 306 |
+| 12 Overloading | 329–363 | 41 | 165 |
+| Total | 97 pages | 97 | 471 |
+
+## Build the corpus
+
+Install [uv](https://docs.astral.sh/uv/). Run these commands in the project directory.
 
 ```sh
 uv run --locked python corpus.py
 uv run --locked python -m unittest -v
 ```
 
-При первом запуске нужны интернет и доступ к источникам. Версия Python указана в `.python-version`, зависимости закреплены в `uv.lock`. Скрипт проверяет контрольные суммы из [манифеста](data/sources.sha256) и кеширует исходные файлы в `data/raw/`. Повторная сборка из кеша работает без сети.
+The first run downloads the sources and checks their [file hashes](data/sources.sha256).
+See the [section tree](data/outline.md) and `data/sections.json`.
+Use `--chapters 10 13` for a separate check. This keeps the test corpus intact.
 
-Результаты сборки — [оглавление](data/outline.md) и локальный файл `data/sections.json`. Каждый элемент JSON содержит номер раздела, метку стандарта, заголовок, родителя и детей, страницу начала, ссылку на источник и собственные блоки текста. Номера абзацев сохраняются внутри блоков. Текст дочерних разделов не дублируется в родительских.
+## Test plan
 
-## Источники и границы
-
-Используется [N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf), [финальный рабочий проект C++23](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4951.html) от 10 мая 2023 года. Текст и ссылки берутся из [HTML-представления N4950](https://timsong-cpp.github.io/cppwp/n4950/). Номера, названия, порядок и метки разделов сверяются с закладками и указателем в полном PDF. PDF не редактируется. Сверка структуры не гарантирует посимвольного совпадения текста двух представлений.
-
-| Глава | Печатные страницы | Страницы PDF | Заголовки с учётом главы | Нумерованные абзацы |
-|---|---:|---:|---:|---:|
-| [11. Classes](https://timsong-cpp.github.io/cppwp/n4950/class) | 267–328 | 277–338 | 56 | 306 |
-| [12. Overloading](https://timsong-cpp.github.io/cppwp/n4950/over) | 329–363 | 339–373 | 41 | 165 |
-| **Всего** | **97 страниц** | **97 страниц** | **97** | **471** |
-
-Обе главы взяты целиком. Внутренние ссылки отмечены в `internal_refs`, ссылки за пределы выборки сохранены в `external_refs`. Примеры кода, примечания, блоки грамматики и сноски остаются в корпусе. Для рисунков доступны текстовые подписи и ссылка на исходный раздел.
-
-## Как проверить другую выборку
-
-Основной набор задан в [experiment.toml](experiment.toml). Для отдельной проверки на главах «Модули» и «Шаблоны» выполните
-
-```sh
-uv run --locked python corpus.py --chapters 10 13
-```
-
-Результат записывается в `data/runs/10-13/`. Основной корпус не перезаписывается. Тесты сопоставляют текст главы 12 в двух разных выборках. Изменение состава глав влияет на классификацию ссылок, но сохраняет сами блоки текста.
-
-## План эксперимента
-
-Для обоих методов выбрана BGE-M3. Перед запуском поиска нужно зафиксировать англоязычные вопросы и эталонные разделы по тексту источника, по десять вопросов каждого типа. Для вопросов с перекрёстными ссылками ответ должен подтверждаться внутри выбранных глав. Параметры фиксируются до итогового теста. Предусмотрены Hit@5 и MRR@10 по всему тесту и отдельно по каждому типу вопросов.
-
-На текущем этапе готовы корпус и проверки его структуры. Поиск и оценка ещё не реализованы.
+Use 10 questions of each type. Measure Hit@5 and MRR@10 for each type and for all 30 questions.

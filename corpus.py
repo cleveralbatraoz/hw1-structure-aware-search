@@ -165,10 +165,10 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
     output = folder / "sections.json"
     output.write_text(json.dumps(sections, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    outline = ["# C++23 · N4950", "", "Номера страниц соответствуют печатной нумерации PDF.", ""]
+    outline = ["# C++23 · N4950", "", "Page numbers refer to the printed draft.", ""]
     for s in sections:
         indent = "    " * s["section_id"].count(".")
-        outline.append(f"{indent}- [{s['section_id']} {s['title']}]({s['url']}) · стр. {s['page']}")
+        outline.append(f"{indent}- [{s['section_id']} {s['title']}]({s['url']}) · p. {s['page']}")
     (folder / "outline.md").write_text("\n".join(outline) + "\n", encoding="utf-8")
     print(f"Verified {len(sections)} section headings against N4950. Saved {output}")
 

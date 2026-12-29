@@ -1,101 +1,101 @@
 # C++23 · N4950
 
-Номера страниц соответствуют печатной нумерации PDF.
+Page numbers refer to the printed draft.
 
-- [11 Classes](https://timsong-cpp.github.io/cppwp/n4950/class) · стр. 267
-    - [11.1 Preamble](https://timsong-cpp.github.io/cppwp/n4950/class.pre) · стр. 267
-    - [11.2 Properties of classes](https://timsong-cpp.github.io/cppwp/n4950/class.prop) · стр. 268
-    - [11.3 Class names](https://timsong-cpp.github.io/cppwp/n4950/class.name) · стр. 269
-    - [11.4 Class members](https://timsong-cpp.github.io/cppwp/n4950/class.mem) · стр. 271
-        - [11.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.mem.general) · стр. 271
-        - [11.4.2 Member functions](https://timsong-cpp.github.io/cppwp/n4950/class.mfct) · стр. 274
-        - [11.4.3 Non-static member functions](https://timsong-cpp.github.io/cppwp/n4950/class.mfct.non.static) · стр. 275
-        - [11.4.4 Special member functions](https://timsong-cpp.github.io/cppwp/n4950/special) · стр. 276
-        - [11.4.5 Constructors](https://timsong-cpp.github.io/cppwp/n4950/class.ctor) · стр. 277
-            - [11.4.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.ctor.general) · стр. 277
-            - [11.4.5.2 Default constructors](https://timsong-cpp.github.io/cppwp/n4950/class.default.ctor) · стр. 277
-            - [11.4.5.3 Copy/move constructors](https://timsong-cpp.github.io/cppwp/n4950/class.copy.ctor) · стр. 278
-        - [11.4.6 Copy/move assignment operator](https://timsong-cpp.github.io/cppwp/n4950/class.copy.assign) · стр. 281
-        - [11.4.7 Destructors](https://timsong-cpp.github.io/cppwp/n4950/class.dtor) · стр. 283
-        - [11.4.8 Conversions](https://timsong-cpp.github.io/cppwp/n4950/class.conv) · стр. 286
-            - [11.4.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.conv.general) · стр. 286
-            - [11.4.8.2 Conversion by constructor](https://timsong-cpp.github.io/cppwp/n4950/class.conv.ctor) · стр. 286
-            - [11.4.8.3 Conversion functions](https://timsong-cpp.github.io/cppwp/n4950/class.conv.fct) · стр. 287
-        - [11.4.9 Static members](https://timsong-cpp.github.io/cppwp/n4950/class.static) · стр. 289
-            - [11.4.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.static.general) · стр. 289
-            - [11.4.9.2 Static member functions](https://timsong-cpp.github.io/cppwp/n4950/class.static.mfct) · стр. 289
-            - [11.4.9.3 Static data members](https://timsong-cpp.github.io/cppwp/n4950/class.static.data) · стр. 289
-        - [11.4.10 Bit-fields](https://timsong-cpp.github.io/cppwp/n4950/class.bit) · стр. 290
-        - [11.4.11 Allocation and deallocation functions](https://timsong-cpp.github.io/cppwp/n4950/class.free) · стр. 291
-        - [11.4.12 Nested class declarations](https://timsong-cpp.github.io/cppwp/n4950/class.nest) · стр. 292
-    - [11.5 Unions](https://timsong-cpp.github.io/cppwp/n4950/class.union) · стр. 293
-        - [11.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.union.general) · стр. 293
-        - [11.5.2 Anonymous unions](https://timsong-cpp.github.io/cppwp/n4950/class.union.anon) · стр. 294
-    - [11.6 Local class declarations](https://timsong-cpp.github.io/cppwp/n4950/class.local) · стр. 295
-    - [11.7 Derived classes](https://timsong-cpp.github.io/cppwp/n4950/class.derived) · стр. 296
-        - [11.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.derived.general) · стр. 296
-        - [11.7.2 Multiple base classes](https://timsong-cpp.github.io/cppwp/n4950/class.mi) · стр. 297
-        - [11.7.3 Virtual functions](https://timsong-cpp.github.io/cppwp/n4950/class.virtual) · стр. 299
-        - [11.7.4 Abstract classes](https://timsong-cpp.github.io/cppwp/n4950/class.abstract) · стр. 303
-    - [11.8 Member access control](https://timsong-cpp.github.io/cppwp/n4950/class.access) · стр. 304
-        - [11.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.access.general) · стр. 304
-        - [11.8.2 Access specifiers](https://timsong-cpp.github.io/cppwp/n4950/class.access.spec) · стр. 306
-        - [11.8.3 Accessibility of base classes and base class members](https://timsong-cpp.github.io/cppwp/n4950/class.access.base) · стр. 307
-        - [11.8.4 Friends](https://timsong-cpp.github.io/cppwp/n4950/class.friend) · стр. 309
-        - [11.8.5 Protected member access](https://timsong-cpp.github.io/cppwp/n4950/class.protected) · стр. 312
-        - [11.8.6 Access to virtual functions](https://timsong-cpp.github.io/cppwp/n4950/class.access.virt) · стр. 313
-        - [11.8.7 Multiple access](https://timsong-cpp.github.io/cppwp/n4950/class.paths) · стр. 313
-        - [11.8.8 Nested classes](https://timsong-cpp.github.io/cppwp/n4950/class.access.nest) · стр. 313
-    - [11.9 Initialization](https://timsong-cpp.github.io/cppwp/n4950/class.init) · стр. 314
-        - [11.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.init.general) · стр. 314
-        - [11.9.2 Explicit initialization](https://timsong-cpp.github.io/cppwp/n4950/class.expl.init) · стр. 314
-        - [11.9.3 Initializing bases and members](https://timsong-cpp.github.io/cppwp/n4950/class.base.init) · стр. 315
-        - [11.9.4 Initialization by inherited constructor](https://timsong-cpp.github.io/cppwp/n4950/class.inhctor.init) · стр. 319
-        - [11.9.5 Construction and destruction](https://timsong-cpp.github.io/cppwp/n4950/class.cdtor) · стр. 320
-        - [11.9.6 Copy/move elision](https://timsong-cpp.github.io/cppwp/n4950/class.copy.elision) · стр. 323
-    - [11.10 Comparisons](https://timsong-cpp.github.io/cppwp/n4950/class.compare) · стр. 325
-        - [11.10.1 Defaulted comparison operator functions](https://timsong-cpp.github.io/cppwp/n4950/class.compare.default) · стр. 325
-        - [11.10.2 Equality operator](https://timsong-cpp.github.io/cppwp/n4950/class.eq) · стр. 326
-        - [11.10.3 Three-way comparison](https://timsong-cpp.github.io/cppwp/n4950/class.spaceship) · стр. 327
-        - [11.10.4 Secondary comparison operators](https://timsong-cpp.github.io/cppwp/n4950/class.compare.secondary) · стр. 327
-- [12 Overloading](https://timsong-cpp.github.io/cppwp/n4950/over) · стр. 329
-    - [12.1 Preamble](https://timsong-cpp.github.io/cppwp/n4950/over.pre) · стр. 329
-    - [12.2 Overload resolution](https://timsong-cpp.github.io/cppwp/n4950/over.match) · стр. 329
-        - [12.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.general) · стр. 329
-        - [12.2.2 Candidate functions and argument lists](https://timsong-cpp.github.io/cppwp/n4950/over.match.funcs) · стр. 330
-            - [12.2.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.funcs.general) · стр. 330
-            - [12.2.2.2 Function call syntax](https://timsong-cpp.github.io/cppwp/n4950/over.match.call) · стр. 331
-                - [12.2.2.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.call.general) · стр. 331
-                - [12.2.2.2.2 Call to named function](https://timsong-cpp.github.io/cppwp/n4950/over.call.func) · стр. 332
-                - [12.2.2.2.3 Call to object of class type](https://timsong-cpp.github.io/cppwp/n4950/over.call.object) · стр. 333
-            - [12.2.2.3 Operators in expressions](https://timsong-cpp.github.io/cppwp/n4950/over.match.oper) · стр. 334
-            - [12.2.2.4 Initialization by constructor](https://timsong-cpp.github.io/cppwp/n4950/over.match.ctor) · стр. 337
-            - [12.2.2.5 Copy-initialization of class by user-defined conversion](https://timsong-cpp.github.io/cppwp/n4950/over.match.copy) · стр. 337
-            - [12.2.2.6 Initialization by conversion function](https://timsong-cpp.github.io/cppwp/n4950/over.match.conv) · стр. 337
-            - [12.2.2.7 Initialization by conversion function for direct reference binding](https://timsong-cpp.github.io/cppwp/n4950/over.match.ref) · стр. 338
-            - [12.2.2.8 Initialization by list-initialization](https://timsong-cpp.github.io/cppwp/n4950/over.match.list) · стр. 338
-            - [12.2.2.9 Class template argument deduction](https://timsong-cpp.github.io/cppwp/n4950/over.match.class.deduct) · стр. 338
-        - [12.2.3 Viable functions](https://timsong-cpp.github.io/cppwp/n4950/over.match.viable) · стр. 343
-        - [12.2.4 Best viable function](https://timsong-cpp.github.io/cppwp/n4950/over.match.best) · стр. 343
-            - [12.2.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.best.general) · стр. 343
-            - [12.2.4.2 Implicit conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.best.ics) · стр. 346
-                - [12.2.4.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.best.ics.general) · стр. 346
-                - [12.2.4.2.2 Standard conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.scs) · стр. 348
-                - [12.2.4.2.3 User-defined conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.user) · стр. 348
-                - [12.2.4.2.4 Ellipsis conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.ellipsis) · стр. 349
-                - [12.2.4.2.5 Reference binding](https://timsong-cpp.github.io/cppwp/n4950/over.ics.ref) · стр. 349
-                - [12.2.4.2.6 List-initialization sequence](https://timsong-cpp.github.io/cppwp/n4950/over.ics.list) · стр. 349
-            - [12.2.4.3 Ranking implicit conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.rank) · стр. 352
-    - [12.3 Address of an overload set](https://timsong-cpp.github.io/cppwp/n4950/over.over) · стр. 355
-    - [12.4 Overloaded operators](https://timsong-cpp.github.io/cppwp/n4950/over.oper) · стр. 356
-        - [12.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.oper.general) · стр. 356
-        - [12.4.2 Unary operators](https://timsong-cpp.github.io/cppwp/n4950/over.unary) · стр. 358
-        - [12.4.3 Binary operators](https://timsong-cpp.github.io/cppwp/n4950/over.binary) · стр. 358
-            - [12.4.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.binary.general) · стр. 358
-            - [12.4.3.2 Simple assignment](https://timsong-cpp.github.io/cppwp/n4950/over.ass) · стр. 358
-        - [12.4.4 Function call](https://timsong-cpp.github.io/cppwp/n4950/over.call) · стр. 359
-        - [12.4.5 Subscripting](https://timsong-cpp.github.io/cppwp/n4950/over.sub) · стр. 359
-        - [12.4.6 Class member access](https://timsong-cpp.github.io/cppwp/n4950/over.ref) · стр. 359
-        - [12.4.7 Increment and decrement](https://timsong-cpp.github.io/cppwp/n4950/over.inc) · стр. 359
-    - [12.5 Built-in operators](https://timsong-cpp.github.io/cppwp/n4950/over.built) · стр. 360
-    - [12.6 User-defined literals](https://timsong-cpp.github.io/cppwp/n4950/over.literal) · стр. 362
+- [11 Classes](https://timsong-cpp.github.io/cppwp/n4950/class) · p. 267
+    - [11.1 Preamble](https://timsong-cpp.github.io/cppwp/n4950/class.pre) · p. 267
+    - [11.2 Properties of classes](https://timsong-cpp.github.io/cppwp/n4950/class.prop) · p. 268
+    - [11.3 Class names](https://timsong-cpp.github.io/cppwp/n4950/class.name) · p. 269
+    - [11.4 Class members](https://timsong-cpp.github.io/cppwp/n4950/class.mem) · p. 271
+        - [11.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.mem.general) · p. 271
+        - [11.4.2 Member functions](https://timsong-cpp.github.io/cppwp/n4950/class.mfct) · p. 274
+        - [11.4.3 Non-static member functions](https://timsong-cpp.github.io/cppwp/n4950/class.mfct.non.static) · p. 275
+        - [11.4.4 Special member functions](https://timsong-cpp.github.io/cppwp/n4950/special) · p. 276
+        - [11.4.5 Constructors](https://timsong-cpp.github.io/cppwp/n4950/class.ctor) · p. 277
+            - [11.4.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.ctor.general) · p. 277
+            - [11.4.5.2 Default constructors](https://timsong-cpp.github.io/cppwp/n4950/class.default.ctor) · p. 277
+            - [11.4.5.3 Copy/move constructors](https://timsong-cpp.github.io/cppwp/n4950/class.copy.ctor) · p. 278
+        - [11.4.6 Copy/move assignment operator](https://timsong-cpp.github.io/cppwp/n4950/class.copy.assign) · p. 281
+        - [11.4.7 Destructors](https://timsong-cpp.github.io/cppwp/n4950/class.dtor) · p. 283
+        - [11.4.8 Conversions](https://timsong-cpp.github.io/cppwp/n4950/class.conv) · p. 286
+            - [11.4.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.conv.general) · p. 286
+            - [11.4.8.2 Conversion by constructor](https://timsong-cpp.github.io/cppwp/n4950/class.conv.ctor) · p. 286
+            - [11.4.8.3 Conversion functions](https://timsong-cpp.github.io/cppwp/n4950/class.conv.fct) · p. 287
+        - [11.4.9 Static members](https://timsong-cpp.github.io/cppwp/n4950/class.static) · p. 289
+            - [11.4.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.static.general) · p. 289
+            - [11.4.9.2 Static member functions](https://timsong-cpp.github.io/cppwp/n4950/class.static.mfct) · p. 289
+            - [11.4.9.3 Static data members](https://timsong-cpp.github.io/cppwp/n4950/class.static.data) · p. 289
+        - [11.4.10 Bit-fields](https://timsong-cpp.github.io/cppwp/n4950/class.bit) · p. 290
+        - [11.4.11 Allocation and deallocation functions](https://timsong-cpp.github.io/cppwp/n4950/class.free) · p. 291
+        - [11.4.12 Nested class declarations](https://timsong-cpp.github.io/cppwp/n4950/class.nest) · p. 292
+    - [11.5 Unions](https://timsong-cpp.github.io/cppwp/n4950/class.union) · p. 293
+        - [11.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.union.general) · p. 293
+        - [11.5.2 Anonymous unions](https://timsong-cpp.github.io/cppwp/n4950/class.union.anon) · p. 294
+    - [11.6 Local class declarations](https://timsong-cpp.github.io/cppwp/n4950/class.local) · p. 295
+    - [11.7 Derived classes](https://timsong-cpp.github.io/cppwp/n4950/class.derived) · p. 296
+        - [11.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.derived.general) · p. 296
+        - [11.7.2 Multiple base classes](https://timsong-cpp.github.io/cppwp/n4950/class.mi) · p. 297
+        - [11.7.3 Virtual functions](https://timsong-cpp.github.io/cppwp/n4950/class.virtual) · p. 299
+        - [11.7.4 Abstract classes](https://timsong-cpp.github.io/cppwp/n4950/class.abstract) · p. 303
+    - [11.8 Member access control](https://timsong-cpp.github.io/cppwp/n4950/class.access) · p. 304
+        - [11.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.access.general) · p. 304
+        - [11.8.2 Access specifiers](https://timsong-cpp.github.io/cppwp/n4950/class.access.spec) · p. 306
+        - [11.8.3 Accessibility of base classes and base class members](https://timsong-cpp.github.io/cppwp/n4950/class.access.base) · p. 307
+        - [11.8.4 Friends](https://timsong-cpp.github.io/cppwp/n4950/class.friend) · p. 309
+        - [11.8.5 Protected member access](https://timsong-cpp.github.io/cppwp/n4950/class.protected) · p. 312
+        - [11.8.6 Access to virtual functions](https://timsong-cpp.github.io/cppwp/n4950/class.access.virt) · p. 313
+        - [11.8.7 Multiple access](https://timsong-cpp.github.io/cppwp/n4950/class.paths) · p. 313
+        - [11.8.8 Nested classes](https://timsong-cpp.github.io/cppwp/n4950/class.access.nest) · p. 313
+    - [11.9 Initialization](https://timsong-cpp.github.io/cppwp/n4950/class.init) · p. 314
+        - [11.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/class.init.general) · p. 314
+        - [11.9.2 Explicit initialization](https://timsong-cpp.github.io/cppwp/n4950/class.expl.init) · p. 314
+        - [11.9.3 Initializing bases and members](https://timsong-cpp.github.io/cppwp/n4950/class.base.init) · p. 315
+        - [11.9.4 Initialization by inherited constructor](https://timsong-cpp.github.io/cppwp/n4950/class.inhctor.init) · p. 319
+        - [11.9.5 Construction and destruction](https://timsong-cpp.github.io/cppwp/n4950/class.cdtor) · p. 320
+        - [11.9.6 Copy/move elision](https://timsong-cpp.github.io/cppwp/n4950/class.copy.elision) · p. 323
+    - [11.10 Comparisons](https://timsong-cpp.github.io/cppwp/n4950/class.compare) · p. 325
+        - [11.10.1 Defaulted comparison operator functions](https://timsong-cpp.github.io/cppwp/n4950/class.compare.default) · p. 325
+        - [11.10.2 Equality operator](https://timsong-cpp.github.io/cppwp/n4950/class.eq) · p. 326
+        - [11.10.3 Three-way comparison](https://timsong-cpp.github.io/cppwp/n4950/class.spaceship) · p. 327
+        - [11.10.4 Secondary comparison operators](https://timsong-cpp.github.io/cppwp/n4950/class.compare.secondary) · p. 327
+- [12 Overloading](https://timsong-cpp.github.io/cppwp/n4950/over) · p. 329
+    - [12.1 Preamble](https://timsong-cpp.github.io/cppwp/n4950/over.pre) · p. 329
+    - [12.2 Overload resolution](https://timsong-cpp.github.io/cppwp/n4950/over.match) · p. 329
+        - [12.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.general) · p. 329
+        - [12.2.2 Candidate functions and argument lists](https://timsong-cpp.github.io/cppwp/n4950/over.match.funcs) · p. 330
+            - [12.2.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.funcs.general) · p. 330
+            - [12.2.2.2 Function call syntax](https://timsong-cpp.github.io/cppwp/n4950/over.match.call) · p. 331
+                - [12.2.2.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.call.general) · p. 331
+                - [12.2.2.2.2 Call to named function](https://timsong-cpp.github.io/cppwp/n4950/over.call.func) · p. 332
+                - [12.2.2.2.3 Call to object of class type](https://timsong-cpp.github.io/cppwp/n4950/over.call.object) · p. 333
+            - [12.2.2.3 Operators in expressions](https://timsong-cpp.github.io/cppwp/n4950/over.match.oper) · p. 334
+            - [12.2.2.4 Initialization by constructor](https://timsong-cpp.github.io/cppwp/n4950/over.match.ctor) · p. 337
+            - [12.2.2.5 Copy-initialization of class by user-defined conversion](https://timsong-cpp.github.io/cppwp/n4950/over.match.copy) · p. 337
+            - [12.2.2.6 Initialization by conversion function](https://timsong-cpp.github.io/cppwp/n4950/over.match.conv) · p. 337
+            - [12.2.2.7 Initialization by conversion function for direct reference binding](https://timsong-cpp.github.io/cppwp/n4950/over.match.ref) · p. 338
+            - [12.2.2.8 Initialization by list-initialization](https://timsong-cpp.github.io/cppwp/n4950/over.match.list) · p. 338
+            - [12.2.2.9 Class template argument deduction](https://timsong-cpp.github.io/cppwp/n4950/over.match.class.deduct) · p. 338
+        - [12.2.3 Viable functions](https://timsong-cpp.github.io/cppwp/n4950/over.match.viable) · p. 343
+        - [12.2.4 Best viable function](https://timsong-cpp.github.io/cppwp/n4950/over.match.best) · p. 343
+            - [12.2.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.match.best.general) · p. 343
+            - [12.2.4.2 Implicit conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.best.ics) · p. 346
+                - [12.2.4.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.best.ics.general) · p. 346
+                - [12.2.4.2.2 Standard conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.scs) · p. 348
+                - [12.2.4.2.3 User-defined conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.user) · p. 348
+                - [12.2.4.2.4 Ellipsis conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.ellipsis) · p. 349
+                - [12.2.4.2.5 Reference binding](https://timsong-cpp.github.io/cppwp/n4950/over.ics.ref) · p. 349
+                - [12.2.4.2.6 List-initialization sequence](https://timsong-cpp.github.io/cppwp/n4950/over.ics.list) · p. 349
+            - [12.2.4.3 Ranking implicit conversion sequences](https://timsong-cpp.github.io/cppwp/n4950/over.ics.rank) · p. 352
+    - [12.3 Address of an overload set](https://timsong-cpp.github.io/cppwp/n4950/over.over) · p. 355
+    - [12.4 Overloaded operators](https://timsong-cpp.github.io/cppwp/n4950/over.oper) · p. 356
+        - [12.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.oper.general) · p. 356
+        - [12.4.2 Unary operators](https://timsong-cpp.github.io/cppwp/n4950/over.unary) · p. 358
+        - [12.4.3 Binary operators](https://timsong-cpp.github.io/cppwp/n4950/over.binary) · p. 358
+            - [12.4.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/over.binary.general) · p. 358
+            - [12.4.3.2 Simple assignment](https://timsong-cpp.github.io/cppwp/n4950/over.ass) · p. 358
+        - [12.4.4 Function call](https://timsong-cpp.github.io/cppwp/n4950/over.call) · p. 359
+        - [12.4.5 Subscripting](https://timsong-cpp.github.io/cppwp/n4950/over.sub) · p. 359
+        - [12.4.6 Class member access](https://timsong-cpp.github.io/cppwp/n4950/over.ref) · p. 359
+        - [12.4.7 Increment and decrement](https://timsong-cpp.github.io/cppwp/n4950/over.inc) · p. 359
+    - [12.5 Built-in operators](https://timsong-cpp.github.io/cppwp/n4950/over.built) · p. 360
+    - [12.6 User-defined literals](https://timsong-cpp.github.io/cppwp/n4950/over.literal) · p. 362
