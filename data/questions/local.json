@@ -1,0 +1,72 @@
+[
+  {
+    "id": "L01",
+    "type": "local",
+    "question": "A class declares several prospective destructors. When does the compiler select one, and can it select a deleted destructor?",
+    "gold": ["11.4.7"],
+    "evidence": ["11.4.7/4"]
+  },
+  {
+    "id": "L02",
+    "type": "local",
+    "question": "Where must the next bit-field start after an unnamed bit-field of width zero?",
+    "gold": ["11.4.10"],
+    "evidence": ["11.4.10/2"]
+  },
+  {
+    "id": "L03",
+    "type": "local",
+    "question": "Vault declares Auditor as a friend. Do classes that derive from Auditor inherit access to private members of Vault?",
+    "gold": ["11.8.4"],
+    "evidence": ["11.8.4/10"]
+  },
+  {
+    "id": "L04",
+    "type": "local",
+    "question": "A union has two members with non-trivial constructors and destructors. How can I safely switch the active member?",
+    "gold": ["11.5.1"],
+    "evidence": ["11.5.1/6"]
+  },
+  {
+    "id": "L05",
+    "type": "local",
+    "question": "A base class declares virtual void f(int). Is void f(long) override valid in a derived class?",
+    "gold": ["11.7.3"],
+    "evidence": ["11.7.3/5"]
+  },
+  {
+    "id": "L06",
+    "type": "local",
+    "question": "Can I define operator-> as a static member function? How many non-object parameters can it have?",
+    "gold": ["12.4.6"],
+    "evidence": ["12.4.6/1"]
+  },
+  {
+    "id": "L07",
+    "type": "local",
+    "question": "Which member functions can match a pointer to a member function when I take the address of an overload?",
+    "gold": ["12.3"],
+    "evidence": ["12.3/4"]
+  },
+  {
+    "id": "L08",
+    "type": "local",
+    "question": "How does the compiler rank a standard conversion sequence if its conversions have different ranks?",
+    "gold": ["12.2.4.2.2"],
+    "evidence": ["12.2.4.2.2/3"]
+  },
+  {
+    "id": "L09",
+    "type": "local",
+    "question": "Which type does the built-in operator<=> return for two floating-point operands?",
+    "gold": ["12.5"],
+    "evidence": ["12.5/12"]
+  },
+  {
+    "id": "L10",
+    "type": "local",
+    "question": "Can a literal operator with parameters const char* and std::size_t give the second parameter a default argument?",
+    "gold": ["12.6"],
+    "evidence": ["12.6/3"]
+  }
+]

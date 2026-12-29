@@ -1,2 +1,3 @@
-# Select complete numbered chapters before preparing the evaluation questions.
 chapters = [11, 12]
+words_per_chunk = 96
+parent_weight = 0.90

@@ -1,4 +1,5 @@
 pub mod corpus;
+pub mod dataset;
 pub mod domain;
 pub mod encoder;
 pub mod evaluation;
