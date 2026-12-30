@@ -48,7 +48,7 @@ At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
 
 ## Error analysis
 
-### [L07](data/questions/classes/local.json#L44-L50) · Heading context
+### [classes-local-07](data/questions/classes/local.json#L44-L50) · Heading context
 
 Which member functions can match a pointer to a member function when I take the address of an overload?
 
@@ -60,7 +60,7 @@ Which member functions can match a pointer to a member function when I take the 
 | Tree | 12.5 | 12.2.2.1 | 6 |
 | Tree + headings | **12.3** | 12.4.6 | 1 |
 
-### [t-L05](data/questions/templates/local.json#L30-L36) · Token limit
+### [templates-local-05](data/questions/templates/local.json#L30-L36) · Token limit
 
 Can a member function template be virtual? Can one of its specializations override a virtual function of a base class?
 
@@ -72,7 +72,7 @@ Can a member function template be virtual? Can one of its specializations overri
 | Tree | 13.7.7.2 | 13.9.4 | Miss |
 | Tree + headings | 13.7.7.2 | 13.7.2.2 | Miss |
 
-### [c-C07](data/questions/concurrency/cross-reference.json#L50-L57) · Cross-reference
+### [concurrency-cross-reference-07](data/questions/concurrency/cross-reference.json#L50-L57) · Cross-reference
 
 I use a custom mutex with `lock_guard`. If its `lock()` throws, can it leave the caller with the lock? Can its `unlock()` throw?
 

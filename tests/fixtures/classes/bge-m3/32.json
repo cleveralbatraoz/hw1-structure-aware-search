@@ -1,6 +1,6 @@
 [
   {
-    "id": "L01",
+    "id": "classes-local-01",
     "type": "local",
     "gold": [
       "11.4.7"
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "id": "L02",
+    "id": "classes-local-02",
     "type": "local",
     "gold": [
       "11.4.10"
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "id": "L03",
+    "id": "classes-local-03",
     "type": "local",
     "gold": [
       "11.8.4"
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "id": "L04",
+    "id": "classes-local-04",
     "type": "local",
     "gold": [
       "11.5.1"
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "id": "L05",
+    "id": "classes-local-05",
     "type": "local",
     "gold": [
       "11.7.3"
@@ -215,7 +215,7 @@
     ]
   },
   {
-    "id": "L06",
+    "id": "classes-local-06",
     "type": "local",
     "gold": [
       "12.4.6"
@@ -258,7 +258,7 @@
     ]
   },
   {
-    "id": "L07",
+    "id": "classes-local-07",
     "type": "local",
     "gold": [
       "12.3"
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "id": "L08",
+    "id": "classes-local-08",
     "type": "local",
     "gold": [
       "12.2.4.2.2"
@@ -344,7 +344,7 @@
     ]
   },
   {
-    "id": "L09",
+    "id": "classes-local-09",
     "type": "local",
     "gold": [
       "12.5"
@@ -387,7 +387,7 @@
     ]
   },
   {
-    "id": "L10",
+    "id": "classes-local-10",
     "type": "local",
     "gold": [
       "12.6"
@@ -430,7 +430,7 @@
     ]
   },
   {
-    "id": "H01",
+    "id": "classes-hierarchical-01",
     "type": "hierarchical",
     "gold": [
       "11.4.5.1",
@@ -475,7 +475,7 @@
     ]
   },
   {
-    "id": "H02",
+    "id": "classes-hierarchical-02",
     "type": "hierarchical",
     "gold": [
       "11.4.8.1",
@@ -520,7 +520,7 @@
     ]
   },
   {
-    "id": "H03",
+    "id": "classes-hierarchical-03",
     "type": "hierarchical",
     "gold": [
       "11.4.9.1",
@@ -565,7 +565,7 @@
     ]
   },
   {
-    "id": "H04",
+    "id": "classes-hierarchical-04",
     "type": "hierarchical",
     "gold": [
       "11.7.1",
@@ -609,7 +609,7 @@
     ]
   },
   {
-    "id": "H05",
+    "id": "classes-hierarchical-05",
     "type": "hierarchical",
     "gold": [
       "11.10.1",
@@ -653,7 +653,7 @@
     ]
   },
   {
-    "id": "H06",
+    "id": "classes-hierarchical-06",
     "type": "hierarchical",
     "gold": [
       "12.2.2.2.1",
@@ -698,7 +698,7 @@
     ]
   },
   {
-    "id": "H07",
+    "id": "classes-hierarchical-07",
     "type": "hierarchical",
     "gold": [
       "12.2.2.1",
@@ -743,7 +743,7 @@
     ]
   },
   {
-    "id": "H08",
+    "id": "classes-hierarchical-08",
     "type": "hierarchical",
     "gold": [
       "12.2.1",
@@ -788,7 +788,7 @@
     ]
   },
   {
-    "id": "H09",
+    "id": "classes-hierarchical-09",
     "type": "hierarchical",
     "gold": [
       "12.2.4.2.1",
@@ -834,7 +834,7 @@
     ]
   },
   {
-    "id": "H10",
+    "id": "classes-hierarchical-10",
     "type": "hierarchical",
     "gold": [
       "12.4.1",
@@ -879,7 +879,7 @@
     ]
   },
   {
-    "id": "C01",
+    "id": "classes-cross-reference-01",
     "type": "cross-reference",
     "gold": [
       "12.4.3.2"
@@ -922,7 +922,7 @@
     ]
   },
   {
-    "id": "C02",
+    "id": "classes-cross-reference-02",
     "type": "cross-reference",
     "gold": [
       "12.2.2.5"
@@ -965,7 +965,7 @@
     ]
   },
   {
-    "id": "C03",
+    "id": "classes-cross-reference-03",
     "type": "cross-reference",
     "gold": [
       "11.4.8.3"
@@ -1008,7 +1008,7 @@
     ]
   },
   {
-    "id": "C04",
+    "id": "classes-cross-reference-04",
     "type": "cross-reference",
     "gold": [
       "11.8.4"
@@ -1051,7 +1051,7 @@
     ]
   },
   {
-    "id": "C05",
+    "id": "classes-cross-reference-05",
     "type": "cross-reference",
     "gold": [
       "11.9.4"
@@ -1094,7 +1094,7 @@
     ]
   },
   {
-    "id": "C06",
+    "id": "classes-cross-reference-06",
     "type": "cross-reference",
     "gold": [
       "11.9.3"
@@ -1137,7 +1137,7 @@
     ]
   },
   {
-    "id": "C07",
+    "id": "classes-cross-reference-07",
     "type": "cross-reference",
     "gold": [
       "11.9.5"
@@ -1180,7 +1180,7 @@
     ]
   },
   {
-    "id": "C08",
+    "id": "classes-cross-reference-08",
     "type": "cross-reference",
     "gold": [
       "11.10.1"
@@ -1223,7 +1223,7 @@
     ]
   },
   {
-    "id": "C09",
+    "id": "classes-cross-reference-09",
     "type": "cross-reference",
     "gold": [
       "11.4.9.3"
@@ -1266,7 +1266,7 @@
     ]
   },
   {
-    "id": "C10",
+    "id": "classes-cross-reference-10",
     "type": "cross-reference",
     "gold": [
       "12.4.7"

@@ -1,69 +1,69 @@
 [
   {
-    "id": "t-L01",
+    "id": "templates-local-01",
     "type": "local",
     "question": "Can a template, its partial specialization or its explicit specialization have C language linkage?",
     "gold": ["13.1"],
     "evidence": ["13.1/6"]
   },
   {
-    "id": "t-L02",
+    "id": "templates-local-02",
     "type": "local",
     "question": "When the parser reads Box<List<int>>, does it treat >> as a shift operator or as two separate tokens?",
     "gold": ["13.3"],
     "evidence": ["13.3/4"]
   },
   {
-    "id": "t-L03",
+    "id": "templates-local-03",
     "type": "local",
     "question": "When I pass a class template as a template argument, does the compiler consider its partial specializations during matching or during instantiation?",
     "gold": ["13.4.4"],
     "evidence": ["13.4.4/1", "13.4.4/2"]
   },
   {
-    "id": "t-L04",
+    "id": "templates-local-04",
     "type": "local",
     "question": "Two union values have the same type and store equal integers in different active members. Are the values equivalent as template arguments?",
     "gold": ["13.6"],
     "evidence": ["13.6/2"]
   },
   {
-    "id": "t-L05",
+    "id": "templates-local-05",
     "type": "local",
     "question": "Can a member function template be virtual? Can one of its specializations override a virtual function of a base class?",
     "gold": ["13.7.3"],
     "evidence": ["13.7.3/3", "13.7.3/4"]
   },
   {
-    "id": "t-L06",
+    "id": "templates-local-06",
     "type": "local",
     "question": "A friend declaration names a specialization of a function template. Can it add a default function argument or the inline specifier?",
     "gold": ["13.7.5"],
     "evidence": ["13.7.5/8"]
   },
   {
-    "id": "t-L07",
+    "id": "templates-local-07",
     "type": "local",
     "question": "An alias template uses decltype on a lambda that does not depend on its type parameter. Do two instantiations with different arguments produce the same closure type?",
     "gold": ["13.7.8"],
     "evidence": ["13.7.8/5"]
   },
   {
-    "id": "t-L08",
+    "id": "templates-local-08",
     "type": "local",
     "question": "A class template has a type parameter named T. Can a member function declare a local variable named T?",
     "gold": ["13.8.2"],
     "evidence": ["13.8.2/6"]
   },
   {
-    "id": "t-L09",
+    "id": "templates-local-09",
     "type": "local",
     "question": "A better match for a dependent call exists in another translation unit. It has external linkage in an associated namespace. If lookup misses it, is the program valid? Must the compiler report an error?",
     "gold": ["13.8.4.2"],
     "evidence": ["13.8.4.2/1"]
   },
   {
-    "id": "t-L10",
+    "id": "templates-local-10",
     "type": "local",
     "question": "For template<class T> void send(T&&), what type does the compiler deduce for T when I pass an int lvalue?",
     "gold": ["13.10.3.2"],

@@ -1,6 +1,6 @@
 [
   {
-    "id": "H01",
+    "id": "classes-hierarchical-01",
     "type": "hierarchical",
     "question": "Which parameters do default, copy and move constructors require? Can any of these constructors have an explicit object parameter?",
     "parent": "11.4.5",
@@ -8,7 +8,7 @@
     "evidence": ["11.4.5.1/8", "11.4.5.2/1", "11.4.5.3/1", "11.4.5.3/2"]
   },
   {
-    "id": "H02",
+    "id": "classes-hierarchical-02",
     "type": "hierarchical",
     "question": "How do constructors and conversion functions convert values between class types? Can one implicit conversion use both?",
     "parent": "11.4.8",
@@ -16,7 +16,7 @@
     "evidence": ["11.4.8.1/1", "11.4.8.1/4", "11.4.8.2/1", "11.4.8.3/2"]
   },
   {
-    "id": "H03",
+    "id": "classes-hierarchical-03",
     "type": "hierarchical",
     "question": "Does access to a static member evaluate the object expression? Does a static function receive this? Which objects share a static data member?",
     "parent": "11.4.9",
@@ -24,7 +24,7 @@
     "evidence": ["11.4.9.1/1", "11.4.9.2/2", "11.4.9.3/1"]
   },
   {
-    "id": "H04",
+    "id": "classes-hierarchical-04",
     "type": "hierarchical",
     "question": "Two paths in a diamond lead to one base class. How does virtual inheritance affect the number of base subobjects? Is their storage order fixed?",
     "parent": "11.7",
@@ -32,7 +32,7 @@
     "evidence": ["11.7.1/5", "11.7.2/4", "11.7.2/5", "11.7.2/6"]
   },
   {
-    "id": "H05",
+    "id": "classes-hierarchical-05",
     "type": "hierarchical",
     "question": "Which subobjects does a defaulted equality operator compare first? When does the comparison stop?",
     "parent": "11.10",
@@ -40,7 +40,7 @@
     "evidence": ["11.10.1/5", "11.10.2/3"]
   },
   {
-    "id": "H06",
+    "id": "classes-hierarchical-06",
     "type": "hierarchical",
     "question": "In f(x), how does the compiler select candidates for a free function? What changes if f is an object that converts to a function pointer?",
     "parent": "12.2.2.2",
@@ -48,7 +48,7 @@
     "evidence": ["12.2.2.2.1/1", "12.2.2.2.2/3", "12.2.2.2.3/1", "12.2.2.2.3/2"]
   },
   {
-    "id": "H07",
+    "id": "classes-hierarchical-07",
     "type": "hierarchical",
     "question": "Which constructors are candidates for direct initialization and the two phases of list initialization of a non-aggregate class? Can a deleted defaulted move constructor participate?",
     "parent": "12.2.2",
@@ -56,7 +56,7 @@
     "evidence": ["12.2.2.1/9", "12.2.2.4/1", "12.2.2.8/1"]
   },
   {
-    "id": "H08",
+    "id": "classes-hierarchical-08",
     "type": "hierarchical",
     "question": "How do argument count, constraints and conversions affect the set of viable functions? What happens if there is no unique best function?",
     "parent": "12.2",
@@ -64,7 +64,7 @@
     "evidence": ["12.2.1/3", "12.2.3/2", "12.2.3/3", "12.2.3/4", "12.2.4.1/2", "12.2.4.1/3"]
   },
   {
-    "id": "H09",
+    "id": "classes-hierarchical-09",
     "type": "hierarchical",
     "question": "Which three forms of implicit conversion sequence apply to a function argument? Which steps does each form contain?",
     "parent": "12.2.4.2",
@@ -72,7 +72,7 @@
     "evidence": ["12.2.4.2.1/3", "12.2.4.2.1/10", "12.2.4.2.2/2", "12.2.4.2.3/1", "12.2.4.2.4/1"]
   },
   {
-    "id": "H10",
+    "id": "classes-hierarchical-10",
     "type": "hierarchical",
     "question": "What is the general rule for default arguments in overloaded operators? How does it apply to operator() and operator[]?",
     "parent": "12.4",

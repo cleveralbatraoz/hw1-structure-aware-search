@@ -1,6 +1,6 @@
 [
   {
-    "id": "C01",
+    "id": "classes-cross-reference-01",
     "type": "cross-reference",
     "question": "A derived class hides the copy assignment operator of its base. Does its copy assignment operator override a virtual base copy assignment operator?",
     "gold": ["12.4.3.2"],
@@ -8,7 +8,7 @@
     "evidence": ["12.4.3.2/3"]
   },
   {
-    "id": "C02",
+    "id": "classes-cross-reference-02",
     "type": "cross-reference",
     "question": "The rules for explicit constructors refer to copy-initialization. In T t = s, the types T and S are unrelated classes. Which target types make a non-explicit conversion function of S a candidate if s has type S?",
     "gold": ["12.2.2.5"],
@@ -16,7 +16,7 @@
     "evidence": ["12.2.2.5/1"]
   },
   {
-    "id": "C03",
+    "id": "classes-cross-reference-03",
     "type": "cross-reference",
     "question": "A base class converts to a function pointer for a surrogate call. The derived class converts to a different pointer type. Does the second conversion hide the first if neither is a template?",
     "gold": ["11.4.8.3"],
@@ -24,7 +24,7 @@
     "evidence": ["11.4.8.3/7"]
   },
   {
-    "id": "C04",
+    "id": "classes-cross-reference-04",
     "type": "cross-reference",
     "question": "A literal operator can be a friend of a class. If one overload is a friend, can other overloads with the same suffix access private members?",
     "gold": ["11.8.4"],
@@ -32,7 +32,7 @@
     "evidence": ["11.8.4/1", "11.8.4/5"]
   },
   {
-    "id": "C05",
+    "id": "classes-cross-reference-05",
     "type": "cross-reference",
     "question": "Overload resolution selects an inherited constructor. When does the program initialize its parameters relative to the subobjects of the derived object?",
     "gold": ["11.9.4"],
@@ -40,7 +40,7 @@
     "evidence": ["11.9.4/1"]
   },
   {
-    "id": "C06",
+    "id": "classes-cross-reference-06",
     "type": "cross-reference",
     "question": "Base order can affect construction in multiple inheritance. A class lists its non-virtual bases as B, A. Its constructor lists A(), B(). Which base does it initialize first?",
     "gold": ["11.9.3"],
@@ -48,7 +48,7 @@
     "evidence": ["11.9.3/13"]
   },
   {
-    "id": "C07",
+    "id": "classes-cross-reference-07",
     "type": "cross-reference",
     "question": "The member initialization rules refer to virtual calls during construction. A base constructor calls a non-pure virtual function on itself. Can the call reach an override in a derived class?",
     "gold": ["11.9.5"],
@@ -56,7 +56,7 @@
     "evidence": ["11.9.5/4"]
   },
   {
-    "id": "C08",
+    "id": "classes-cross-reference-08",
     "type": "cross-reference",
     "question": "Defaulted equality uses an expanded list of subobjects. What is the order of direct bases and the elements of a multidimensional array in that list?",
     "gold": ["11.10.1"],
@@ -64,7 +64,7 @@
     "evidence": ["11.10.1/5"]
   },
   {
-    "id": "C09",
+    "id": "classes-cross-reference-09",
     "type": "cross-reference",
     "question": "A local class cannot have a static data member. Does this rule also apply to a class nested two levels inside it?",
     "gold": ["11.4.9.3"],
@@ -72,7 +72,7 @@
     "evidence": ["11.4.9.3/2"]
   },
   {
-    "id": "C10",
+    "id": "classes-cross-reference-10",
     "type": "cross-reference",
     "question": "The unary operator rules treat increment separately. How does a member overload distinguish postfix increment from prefix increment? Which argument does it receive for x++?",
     "gold": ["12.4.7"],

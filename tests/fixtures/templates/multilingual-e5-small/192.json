@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-L01",
+    "id": "templates-local-01",
     "type": "local",
     "gold": [
       "13.1"
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "id": "t-L02",
+    "id": "templates-local-02",
     "type": "local",
     "gold": [
       "13.3"
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "id": "t-L03",
+    "id": "templates-local-03",
     "type": "local",
     "gold": [
       "13.4.4"
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "id": "t-L04",
+    "id": "templates-local-04",
     "type": "local",
     "gold": [
       "13.6"
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "id": "t-L05",
+    "id": "templates-local-05",
     "type": "local",
     "gold": [
       "13.7.3"
@@ -215,7 +215,7 @@
     ]
   },
   {
-    "id": "t-L06",
+    "id": "templates-local-06",
     "type": "local",
     "gold": [
       "13.7.5"
@@ -258,7 +258,7 @@
     ]
   },
   {
-    "id": "t-L07",
+    "id": "templates-local-07",
     "type": "local",
     "gold": [
       "13.7.8"
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "id": "t-L08",
+    "id": "templates-local-08",
     "type": "local",
     "gold": [
       "13.8.2"
@@ -344,7 +344,7 @@
     ]
   },
   {
-    "id": "t-L09",
+    "id": "templates-local-09",
     "type": "local",
     "gold": [
       "13.8.4.2"
@@ -387,7 +387,7 @@
     ]
   },
   {
-    "id": "t-L10",
+    "id": "templates-local-10",
     "type": "local",
     "gold": [
       "13.10.3.2"
@@ -430,7 +430,7 @@
     ]
   },
   {
-    "id": "t-H01",
+    "id": "templates-hierarchical-01",
     "type": "hierarchical",
     "gold": [
       "13.4.2",
@@ -474,7 +474,7 @@
     ]
   },
   {
-    "id": "t-H02",
+    "id": "templates-hierarchical-02",
     "type": "hierarchical",
     "gold": [
       "13.5.2.2",
@@ -518,7 +518,7 @@
     ]
   },
   {
-    "id": "t-H03",
+    "id": "templates-hierarchical-03",
     "type": "hierarchical",
     "gold": [
       "13.5.3",
@@ -562,7 +562,7 @@
     ]
   },
   {
-    "id": "t-H04",
+    "id": "templates-hierarchical-04",
     "type": "hierarchical",
     "gold": [
       "13.7.2.4",
@@ -607,7 +607,7 @@
     ]
   },
   {
-    "id": "t-H05",
+    "id": "templates-hierarchical-05",
     "type": "hierarchical",
     "gold": [
       "13.7.6.2",
@@ -651,7 +651,7 @@
     ]
   },
   {
-    "id": "t-H06",
+    "id": "templates-hierarchical-06",
     "type": "hierarchical",
     "gold": [
       "13.7.7.1",
@@ -695,7 +695,7 @@
     ]
   },
   {
-    "id": "t-H07",
+    "id": "templates-hierarchical-07",
     "type": "hierarchical",
     "gold": [
       "13.8.3.3",
@@ -739,7 +739,7 @@
     ]
   },
   {
-    "id": "t-H08",
+    "id": "templates-hierarchical-08",
     "type": "hierarchical",
     "gold": [
       "13.9.2",
@@ -783,7 +783,7 @@
     ]
   },
   {
-    "id": "t-H09",
+    "id": "templates-hierarchical-09",
     "type": "hierarchical",
     "gold": [
       "13.10.3.3",
@@ -827,7 +827,7 @@
     ]
   },
   {
-    "id": "t-H10",
+    "id": "templates-hierarchical-10",
     "type": "hierarchical",
     "gold": [
       "13.10.2",
@@ -871,7 +871,7 @@
     ]
   },
   {
-    "id": "t-C01",
+    "id": "templates-cross-reference-01",
     "type": "cross-reference",
     "gold": [
       "13.7.2.3"
@@ -914,7 +914,7 @@
     ]
   },
   {
-    "id": "t-C02",
+    "id": "templates-cross-reference-02",
     "type": "cross-reference",
     "gold": [
       "13.7.4"
@@ -957,7 +957,7 @@
     ]
   },
   {
-    "id": "t-C03",
+    "id": "templates-cross-reference-03",
     "type": "cross-reference",
     "gold": [
       "13.2"
@@ -1000,7 +1000,7 @@
     ]
   },
   {
-    "id": "t-C04",
+    "id": "templates-cross-reference-04",
     "type": "cross-reference",
     "gold": [
       "13.7.9"
@@ -1043,7 +1043,7 @@
     ]
   },
   {
-    "id": "t-C05",
+    "id": "templates-cross-reference-05",
     "type": "cross-reference",
     "gold": [
       "13.8.3.5"
@@ -1086,7 +1086,7 @@
     ]
   },
   {
-    "id": "t-C06",
+    "id": "templates-cross-reference-06",
     "type": "cross-reference",
     "gold": [
       "13.8.4.1"
@@ -1129,7 +1129,7 @@
     ]
   },
   {
-    "id": "t-C07",
+    "id": "templates-cross-reference-07",
     "type": "cross-reference",
     "gold": [
       "13.10.3.5"
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "id": "t-C08",
+    "id": "templates-cross-reference-08",
     "type": "cross-reference",
     "gold": [
       "13.10.4"
@@ -1215,7 +1215,7 @@
     ]
   },
   {
-    "id": "t-C09",
+    "id": "templates-cross-reference-09",
     "type": "cross-reference",
     "gold": [
       "13.10.3.7"
@@ -1258,7 +1258,7 @@
     ]
   },
   {
-    "id": "t-C10",
+    "id": "templates-cross-reference-10",
     "type": "cross-reference",
     "gold": [
       "13.5.5"

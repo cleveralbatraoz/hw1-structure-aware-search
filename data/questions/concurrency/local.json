@@ -1,69 +1,69 @@
 [
   {
-    "id": "c-L01",
+    "id": "concurrency-local-01",
     "type": "local",
     "question": "A stop request is already in effect when I construct a stop_callback. Which thread runs the callback, and when?",
     "gold": ["33.3.5.2"],
     "evidence": ["33.3.5.2/3"]
   },
   {
-    "id": "c-L02",
+    "id": "concurrency-local-02",
     "type": "local",
     "question": "When can the library reuse the ID of a thread that has finished?",
     "gold": ["33.4.3.2"],
     "evidence": ["33.4.3.2/3"]
   },
   {
-    "id": "c-L03",
+    "id": "concurrency-local-03",
     "type": "local",
     "question": "An atomic_ref refers to a whole object. Can I read the object directly or use a second atomic_ref on one of its members?",
     "gold": ["33.5.7.1"],
     "evidence": ["33.5.7.1/3"]
   },
   {
-    "id": "c-L04",
+    "id": "concurrency-local-04",
     "type": "local",
     "question": "An acquire load reads a value from a release sequence. Which release operation does the load synchronize with?",
     "gold": ["33.5.4"],
     "evidence": ["33.5.4/2"]
   },
   {
-    "id": "c-L05",
+    "id": "concurrency-local-05",
     "type": "local",
     "question": "A thread holds a recursive_mutex at its maximum depth. What happens if it calls try_lock() or lock() again?",
     "gold": ["33.6.4.2.3"],
     "evidence": ["33.6.4.2.3/3"]
   },
   {
-    "id": "c-L06",
+    "id": "concurrency-local-06",
     "type": "local",
     "question": "In std::try_lock(a, b, c), a.try_lock() succeeds and b.try_lock() returns false. What happens to a and c? Which index does the function return?",
     "gold": ["33.6.6"],
     "evidence": ["33.6.6/2", "33.6.6/3"]
   },
   {
-    "id": "c-L07",
+    "id": "concurrency-local-07",
     "type": "local",
     "question": "An initializer throws during std::call_once. Who receives the exception? Can another call with the same flag run the initializer again?",
     "gold": ["33.6.7.2"],
     "evidence": ["33.6.7.2/2", "33.6.7.2/3"]
   },
   {
-    "id": "c-L08",
+    "id": "concurrency-local-08",
     "type": "local",
     "question": "With notify_all_at_thread_exit, does the thread unlock the mutex before it destroys its thread-local objects? When does it notify the waiters?",
     "gold": ["33.7.3"],
     "evidence": ["33.7.3/2", "33.7.3/3"]
   },
   {
-    "id": "c-L09",
+    "id": "concurrency-local-09",
     "type": "local",
     "question": "Can counting_semaphore::try_acquire() return false when the counter is positive? What happens to the counter in that case?",
     "gold": ["33.8.3"],
     "evidence": ["33.8.3/13", "33.8.3/14"]
   },
   {
-    "id": "c-L10",
+    "id": "concurrency-local-10",
     "type": "local",
     "question": "When I reset a packaged_task, what happens to its stored callable and its old shared state?",
     "gold": ["33.10.10.2"],

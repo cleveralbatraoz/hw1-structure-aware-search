@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-H01",
+    "id": "templates-hierarchical-01",
     "type": "hierarchical",
     "question": "Can I use an incomplete class as a type argument? Can I use the address of a string literal as a pointer argument to a template?",
     "parent": "13.4",
@@ -8,7 +8,7 @@
     "evidence": ["13.4.2/2", "13.4.3/3"]
   },
   {
-    "id": "t-H02",
+    "id": "templates-hierarchical-02",
     "type": "hierarchical",
     "question": "Substitution into the first atomic constraint produces an invalid type. What happens to that constraint? When does the compiler check the second operand of a conjunction or a disjunction?",
     "parent": "13.5.2",
@@ -16,7 +16,7 @@
     "evidence": ["13.5.2.2/2", "13.5.2.2/3", "13.5.2.3/3"]
   },
   {
-    "id": "t-H03",
+    "id": "templates-hierarchical-03",
     "type": "hierarchical",
     "question": "A function template has a constrained type parameter and a trailing requires-clause that contains P<T> || Q<T>. Which constraint comes first? How does normalization handle the || expression?",
     "parent": "13.5",
@@ -24,7 +24,7 @@
     "evidence": ["13.5.3/3", "13.5.4/1"]
   },
   {
-    "id": "t-H04",
+    "id": "templates-hierarchical-04",
     "type": "hierarchical",
     "question": "A class template declares a nested class, a static data member and an enumeration. Can I define each of them outside the class template?",
     "parent": "13.7.2",
@@ -32,7 +32,7 @@
     "evidence": ["13.7.2.4/1", "13.7.2.5/1", "13.7.2.6/1"]
   },
   {
-    "id": "t-H05",
+    "id": "templates-hierarchical-05",
     "type": "hierarchical",
     "question": "Two partial specializations match the same class template arguments. How does the compiler rewrite them for comparison? What happens if neither is more specialized?",
     "parent": "13.7.6",
@@ -40,7 +40,7 @@
     "evidence": ["13.7.6.2/1", "13.7.6.3/1"]
   },
   {
-    "id": "t-H06",
+    "id": "templates-hierarchical-06",
     "type": "hierarchical",
     "question": "Two overloaded function templates produce specializations of the same function type. Are these distinct functions? Is an ordinary function with the same name and type a specialization of either template?",
     "parent": "13.7.7",
@@ -48,7 +48,7 @@
     "evidence": ["13.7.7.1/2", "13.7.7.2/1", "13.7.7.2/2"]
   },
   {
-    "id": "t-H07",
+    "id": "templates-hierarchical-07",
     "type": "hierarchical",
     "question": "For a parameter pack Ts, is sizeof...(Ts) type-dependent, value-dependent or both?",
     "parent": "13.8.3",
@@ -56,7 +56,7 @@
     "evidence": ["13.8.3.3/4", "13.8.3.4/4"]
   },
   {
-    "id": "t-H08",
+    "id": "templates-hierarchical-08",
     "type": "hierarchical",
     "question": "A class template defines an unused, non-virtual member function with no constraints or template parameters of its own. Does implicit instantiation of the class instantiate its body? What changes with an explicit instantiation definition of the class?",
     "parent": "13.9",
@@ -64,7 +64,7 @@
     "evidence": ["13.9.2/3", "13.9.3/10", "13.9.3/11"]
   },
   {
-    "id": "t-H09",
+    "id": "templates-hierarchical-09",
     "type": "hierarchical",
     "question": "Which two types does the compiler compare to deduce template arguments when I take a function address with a target type? Which types does it compare for a conversion function template?",
     "parent": "13.10.3",
@@ -72,7 +72,7 @@
     "evidence": ["13.10.3.3/1", "13.10.3.4/1"]
   },
   {
-    "id": "t-H10",
+    "id": "templates-hierarchical-10",
     "type": "hierarchical",
     "question": "When can I omit trailing template arguments in a function call? If a parameter of type T takes its default argument, can the compiler deduce T from that argument?",
     "parent": "13.10",

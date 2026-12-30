@@ -1,6 +1,6 @@
 [
   {
-    "id": "c-L01",
+    "id": "concurrency-local-01",
     "type": "local",
     "gold": [
       "33.3.5.2"
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "id": "c-L02",
+    "id": "concurrency-local-02",
     "type": "local",
     "gold": [
       "33.4.3.2"
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "id": "c-L03",
+    "id": "concurrency-local-03",
     "type": "local",
     "gold": [
       "33.5.7.1"
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "id": "c-L04",
+    "id": "concurrency-local-04",
     "type": "local",
     "gold": [
       "33.5.4"
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "id": "c-L05",
+    "id": "concurrency-local-05",
     "type": "local",
     "gold": [
       "33.6.4.2.3"
@@ -215,7 +215,7 @@
     ]
   },
   {
-    "id": "c-L06",
+    "id": "concurrency-local-06",
     "type": "local",
     "gold": [
       "33.6.6"
@@ -258,7 +258,7 @@
     ]
   },
   {
-    "id": "c-L07",
+    "id": "concurrency-local-07",
     "type": "local",
     "gold": [
       "33.6.7.2"
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "id": "c-L08",
+    "id": "concurrency-local-08",
     "type": "local",
     "gold": [
       "33.7.3"
@@ -344,7 +344,7 @@
     ]
   },
   {
-    "id": "c-L09",
+    "id": "concurrency-local-09",
     "type": "local",
     "gold": [
       "33.8.3"
@@ -387,7 +387,7 @@
     ]
   },
   {
-    "id": "c-L10",
+    "id": "concurrency-local-10",
     "type": "local",
     "gold": [
       "33.10.10.2"
@@ -430,7 +430,7 @@
     ]
   },
   {
-    "id": "c-H01",
+    "id": "concurrency-hierarchical-01",
     "type": "hierarchical",
     "gold": [
       "33.3.4.2",
@@ -474,7 +474,7 @@
     ]
   },
   {
-    "id": "c-H02",
+    "id": "concurrency-hierarchical-02",
     "type": "hierarchical",
     "gold": [
       "33.4.3.4",
@@ -518,7 +518,7 @@
     ]
   },
   {
-    "id": "c-H03",
+    "id": "concurrency-hierarchical-03",
     "type": "hierarchical",
     "gold": [
       "33.4.3.3",
@@ -562,7 +562,7 @@
     ]
   },
   {
-    "id": "c-H04",
+    "id": "concurrency-hierarchical-04",
     "type": "hierarchical",
     "gold": [
       "33.5.8.7.1",
@@ -606,7 +606,7 @@
     ]
   },
   {
-    "id": "c-H05",
+    "id": "concurrency-hierarchical-05",
     "type": "hierarchical",
     "gold": [
       "33.5.8.3",
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "id": "c-H06",
+    "id": "concurrency-hierarchical-06",
     "type": "hierarchical",
     "gold": [
       "33.6.5.4.4",
@@ -694,7 +694,7 @@
     ]
   },
   {
-    "id": "c-H07",
+    "id": "concurrency-hierarchical-07",
     "type": "hierarchical",
     "gold": [
       "33.6.5.5.2",
@@ -738,7 +738,7 @@
     ]
   },
   {
-    "id": "c-H08",
+    "id": "concurrency-hierarchical-08",
     "type": "hierarchical",
     "gold": [
       "33.7.1",
@@ -782,7 +782,7 @@
     ]
   },
   {
-    "id": "c-H09",
+    "id": "concurrency-hierarchical-09",
     "type": "hierarchical",
     "gold": [
       "33.9.2.1",
@@ -827,7 +827,7 @@
     ]
   },
   {
-    "id": "c-H10",
+    "id": "concurrency-hierarchical-10",
     "type": "hierarchical",
     "gold": [
       "33.10.7",
@@ -871,7 +871,7 @@
     ]
   },
   {
-    "id": "c-C01",
+    "id": "concurrency-cross-reference-01",
     "type": "cross-reference",
     "gold": [
       "33.3.3.3"
@@ -914,7 +914,7 @@
     ]
   },
   {
-    "id": "c-C02",
+    "id": "concurrency-cross-reference-02",
     "type": "cross-reference",
     "gold": [
       "33.7.5.3"
@@ -957,7 +957,7 @@
     ]
   },
   {
-    "id": "c-C03",
+    "id": "concurrency-cross-reference-03",
     "type": "cross-reference",
     "gold": [
       "33.2.3"
@@ -1000,7 +1000,7 @@
     ]
   },
   {
-    "id": "c-C04",
+    "id": "concurrency-cross-reference-04",
     "type": "cross-reference",
     "gold": [
       "33.2.2"
@@ -1043,7 +1043,7 @@
     ]
   },
   {
-    "id": "c-C05",
+    "id": "concurrency-cross-reference-05",
     "type": "cross-reference",
     "gold": [
       "33.2.4"
@@ -1086,7 +1086,7 @@
     ]
   },
   {
-    "id": "c-C06",
+    "id": "concurrency-cross-reference-06",
     "type": "cross-reference",
     "gold": [
       "33.5.6"
@@ -1129,7 +1129,7 @@
     ]
   },
   {
-    "id": "c-C07",
+    "id": "concurrency-cross-reference-07",
     "type": "cross-reference",
     "gold": [
       "33.2.5.2"
@@ -1172,7 +1172,7 @@
     ]
   },
   {
-    "id": "c-C08",
+    "id": "concurrency-cross-reference-08",
     "type": "cross-reference",
     "gold": [
       "33.2.5.3"
@@ -1215,7 +1215,7 @@
     ]
   },
   {
-    "id": "c-C09",
+    "id": "concurrency-cross-reference-09",
     "type": "cross-reference",
     "gold": [
       "33.10.5"
@@ -1258,7 +1258,7 @@
     ]
   },
   {
-    "id": "c-C10",
+    "id": "concurrency-cross-reference-10",
     "type": "cross-reference",
     "gold": [
       "33.10.9"

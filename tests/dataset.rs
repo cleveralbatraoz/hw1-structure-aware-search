@@ -36,6 +36,12 @@ fn verify_all_questions() {
     for experiment in experiments {
         assert_eq!(experiment.questions.len(), 30);
         for question in experiment.questions {
+            let prefix = format!("{}-{}", experiment.id, question.kind);
+            assert!(
+                (1..=10).any(|n| question.id == format!("{prefix}-{n:02}")),
+                "Invalid question ID {}",
+                question.id
+            );
             assert!(ids.insert(question.id));
             assert!(texts.insert(question.question));
         }

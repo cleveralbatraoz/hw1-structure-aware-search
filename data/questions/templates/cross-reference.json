@@ -1,6 +1,6 @@
 [
   {
-    "id": "t-C01",
+    "id": "templates-cross-reference-01",
     "type": "cross-reference",
     "question": "A template declaration introduces a deduction guide for a class. Does name lookup find the guide? Which guides does class template argument deduction consider?",
     "gold": ["13.7.2.3"],
@@ -8,7 +8,7 @@
     "evidence": ["13.7.2.3/1"]
   },
   {
-    "id": "t-C02",
+    "id": "templates-cross-reference-02",
     "type": "cross-reference",
     "question": "An ellipsis follows the template argument Pair<Keys, Values>. Can this expansion combine a pack of three keys with a pack of two values?",
     "gold": ["13.7.4"],
@@ -16,7 +16,7 @@
     "evidence": ["13.7.4/7"]
   },
   {
-    "id": "t-C03",
+    "id": "templates-cross-reference-03",
     "type": "cross-reference",
     "question": "The compiler deduces a literal class type for a non-type template parameter declared with auto. Can that class have a private or mutable non-static data member?",
     "gold": ["13.2"],
@@ -24,7 +24,7 @@
     "evidence": ["13.2/6", "13.2/7"]
   },
   {
-    "id": "t-C04",
+    "id": "templates-cross-reference-04",
     "type": "cross-reference",
     "question": "A concept-id evaluates to a Boolean value. Can I explicitly instantiate the concept or provide a specialization for a particular type?",
     "gold": ["13.7.9"],
@@ -32,7 +32,7 @@
     "evidence": ["13.7.9/5"]
   },
   {
-    "id": "t-C05",
+    "id": "templates-cross-reference-05",
     "type": "cross-reference",
     "question": "The constraint check for a class template name depends on whether its arguments are dependent. Is a non-type argument dependent if its type is fixed but its constant expression is value-dependent?",
     "gold": ["13.8.3.5"],
@@ -40,7 +40,7 @@
     "evidence": ["13.8.3.5/2"]
   },
   {
-    "id": "t-C06",
+    "id": "templates-cross-reference-06",
     "type": "cross-reference",
     "question": "The compiler implicitly instantiates a virtual function of a class template. Where is its point of instantiation relative to that of the enclosing class specialization?",
     "gold": ["13.8.4.1"],
@@ -48,7 +48,7 @@
     "evidence": ["13.8.4.1/5"]
   },
   {
-    "id": "t-C07",
+    "id": "templates-cross-reference-07",
     "type": "cross-reference",
     "question": "Partial ordering compares a transformed function template with another template. In a function call, do parameters without corresponding call arguments take part? Which types count for conversion functions?",
     "gold": ["13.10.3.5"],
@@ -56,7 +56,7 @@
     "evidence": ["13.10.3.5/3"]
   },
   {
-    "id": "t-C08",
+    "id": "templates-cross-reference-08",
     "type": "cross-reference",
     "question": "Overload resolution requires a declaration of a function template specialization. Must the compiler also see the template definition to add that specialization to the candidate set?",
     "gold": ["13.10.4"],
@@ -64,7 +64,7 @@
     "evidence": ["13.10.4/5"]
   },
   {
-    "id": "t-C09",
+    "id": "templates-cross-reference-09",
     "type": "cross-reference",
     "question": "An explicit function template specialization omits a trailing template argument. What happens if deduction still leaves two matching templates after partial ordering?",
     "gold": ["13.10.3.7"],
@@ -72,7 +72,7 @@
     "evidence": ["13.10.3.7/1", "13.10.3.7/2"]
   },
   {
-    "id": "t-C10",
+    "id": "templates-cross-reference-10",
     "type": "cross-reference",
     "question": "Deduction succeeds in both directions during partial ordering of two function templates. When the compiler can compare their constraints, how does subsumption determine which declaration is more constrained?",
     "gold": ["13.5.5"],
