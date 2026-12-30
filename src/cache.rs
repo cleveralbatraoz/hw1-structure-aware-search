@@ -1,9 +1,9 @@
-use std::{num::NonZeroUsize, path::Path};
+use std::path::Path;
 
 use anyhow::{Context, Result};
 
 use crate::{
-    experiment::Experiment,
+    experiment::Run,
     model::EmbeddingModel,
     vectors::{self, Embeddings},
 };
@@ -13,6 +13,8 @@ pub struct Cache<'a> {
     model: &'a dyn EmbeddingModel,
     #[cfg(feature = "model")]
     encoder: Option<crate::encoder::Encoder>,
+    #[cfg(feature = "model")]
+    questions: Option<(Vec<String>, Embeddings)>,
 }
 
 impl<'a> Cache<'a> {
@@ -22,21 +24,17 @@ impl<'a> Cache<'a> {
             model,
             #[cfg(feature = "model")]
             encoder: None,
+            #[cfg(feature = "model")]
+            questions: None,
         }
     }
 
-    pub fn get(
-        &mut self,
-        run: &Experiment,
-        width: NonZeroUsize,
-        reference: Option<&Embeddings>,
-    ) -> Result<Embeddings> {
-        let path = self.model.vector_path(self.data, width);
+    pub fn get(&mut self, run: &Run<'_>) -> Result<Embeddings> {
+        let path = self.model.vector_path(self.data, run.width);
         let texts = run.texts(self.model);
         eprintln!("Check {}", path.display());
         #[cfg(not(feature = "model"))]
         {
-            let _ = reference;
             vectors::read(&path, self.model, &texts).with_context(|| {
                 format!(
                     "Run git lfs pull or enable the model feature to build {}",
@@ -46,31 +44,40 @@ impl<'a> Cache<'a> {
         }
         #[cfg(feature = "model")]
         {
-            vectors::read_or_build(&path, self.model, &texts, || {
-                let n = reference.map_or(0, |_| run.questions.len());
-                let mut rows = self.build(width, &texts[..texts.len() - n])?;
-                if let Some(saved) = reference {
-                    let start = saved
-                        .vectors
-                        .len()
-                        .checked_sub(n)
-                        .context("Missing question vectors")?;
-                    rows.vectors.extend_from_slice(&saved.vectors[start..]);
-                    rows.truncated.extend_from_slice(&saved.truncated[start..]);
-                }
+            let start = texts.len() - run.questions.len();
+            let (passages, questions) = texts.split_at(start);
+            let saved = self.questions.as_ref().is_some_and(|(q, _)| q == questions);
+            let rows = vectors::read_or_build(&path, self.model, &texts, || {
+                let mut rows = self.build(&run.width.to_string(), passages)?;
+                let queries = match &self.questions {
+                    Some((_, cached)) if saved => cached,
+                    _ => &self.build("questions", questions)?,
+                };
+                rows.vectors.extend_from_slice(&queries.vectors);
+                rows.truncated.extend_from_slice(&queries.truncated);
                 Ok(rows)
-            })
+            })?;
+            if !saved {
+                self.questions = Some((
+                    questions.to_vec(),
+                    Embeddings {
+                        vectors: rows.vectors[start..].to_vec(),
+                        truncated: rows.truncated[start..].to_vec(),
+                    },
+                ));
+            }
+            Ok(rows)
         }
     }
 
     #[cfg(feature = "model")]
-    fn build(&mut self, width: NonZeroUsize, texts: &[String]) -> Result<Embeddings> {
+    fn build(&mut self, name: &str, texts: &[String]) -> Result<Embeddings> {
         let dir = self
             .data
             .join("checkpoints")
             .join(self.model.id())
-            .join(width.to_string());
-        eprintln!("Build vectors for {} at {width} words.", self.model.id());
+            .join(name);
+        eprintln!("Build vectors for {} ({name}).", self.model.id());
         crate::checkpoint::encode(&dir, self.model, texts, |batch| {
             if self.encoder.is_none() {
                 self.encoder = Some(crate::encoder::Encoder::load(self.model)?);

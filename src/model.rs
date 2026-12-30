@@ -7,6 +7,7 @@ use anyhow::{Result, ensure};
 
 pub trait EmbeddingModel: Sync {
     fn id(&self) -> &'static str;
+    fn label(&self) -> &'static str;
     fn manifest(&self) -> &'static str;
     fn dimensions(&self) -> usize;
     fn passage(&self, text: &str) -> String;
@@ -41,6 +42,10 @@ pub fn select(names: &[String]) -> Result<Vec<&'static dyn EmbeddingModel>> {
 }
 
 impl EmbeddingModel for BgeM3 {
+    fn label(&self) -> &'static str {
+        "BGE-M3"
+    }
+
     fn id(&self) -> &'static str {
         "bge-m3"
     }
@@ -68,6 +73,10 @@ impl EmbeddingModel for BgeM3 {
 }
 
 impl EmbeddingModel for MultilingualE5Small {
+    fn label(&self) -> &'static str {
+        "E5 Small"
+    }
+
     fn id(&self) -> &'static str {
         "multilingual-e5-small"
     }
@@ -102,9 +111,11 @@ mod tests {
     #[test]
     fn select_only_known_models() {
         assert_eq!(select(&[]).unwrap().len(), MODELS.len());
-        let selected = select(&[MultilingualE5Small.id().into()]).unwrap();
-        assert_eq!(selected.len(), 1);
-        assert_eq!(selected[0].id(), MultilingualE5Small.id());
+        for model in MODELS {
+            let selected = select(&[model.id().into()]).unwrap();
+            assert_eq!(selected.len(), 1);
+            assert_eq!(selected[0].id(), model.id());
+        }
         assert!(select(&["unknown".into()]).is_err());
     }
 

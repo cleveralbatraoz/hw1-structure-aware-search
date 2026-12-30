@@ -144,10 +144,6 @@ pub fn means(rows: &[&Prediction], ranking: fn(&Prediction) -> &[String]) -> (f6
     (hits as f64 / n, sum / n)
 }
 
-pub fn model_report(model: &str, rows: &[Prediction]) -> String {
-    format!("### {model}\n\nHit@5 / MRR@10\n\n{}", report(rows))
-}
-
 pub fn groups(rows: &[Prediction]) -> impl Iterator<Item = (&'static str, Vec<&Prediction>)> {
     std::iter::once(("", "All"))
         .chain(TYPES)
@@ -160,26 +156,9 @@ pub fn groups(rows: &[Prediction]) -> impl Iterator<Item = (&'static str, Vec<&P
         })
 }
 
-fn report(rows: &[Prediction]) -> String {
-    let mut table = String::from(
-        "| Type | Questions | Flat | Tree | Tree + headings |\n\
-         | --- | ---: | ---: | ---: | ---: |\n",
-    );
-    for (label, group) in groups(rows) {
-        let (fh, fr) = means(&group, |r| &r.baseline);
-        let (th, tr) = means(&group, |r| &r.without_headings);
-        let (hh, hr) = means(&group, |r| &r.structured);
-        table.push_str(&format!(
-            "| {label} | {} | {fh:.3} / {fr:.3} | {th:.3} / {tr:.3} | {hh:.3} / {hr:.3} |\n",
-            group.len()
-        ));
-    }
-    table
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{Prediction, Question, report, score, validate};
+    use super::{Prediction, Question, groups, means, score, validate};
     use crate::domain::{Block, Section};
 
     #[test]
@@ -205,20 +184,22 @@ mod tests {
             structured: vec!["b".into()],
             without_headings: vec!["c".into(), "a".into(), "b".into()],
         };
-        let table = report(&[
+        let rows = [
             prediction("local", "a"),
             prediction("hierarchical", "b"),
             prediction("cross-reference", "c"),
-        ]);
-        assert!(table.contains("| All | 3 | 0.667 / 0.500 | 1.000 / 0.611 | 0.333 / 0.333 |"));
-        assert!(table.contains("| Local | 1 | 1.000 / 1.000 | 1.000 / 0.500 | 0.000 / 0.000 |"));
-        assert!(
-            table.contains("| Hierarchical | 1 | 1.000 / 0.500 | 1.000 / 0.333 | 1.000 / 1.000 |")
-        );
-        assert!(
-            table.contains(
-                "| Cross-reference | 1 | 0.000 / 0.000 | 1.000 / 1.000 | 0.000 / 0.000 |"
-            )
+        ];
+        let scores: Vec<_> = groups(&rows)
+            .map(|(label, group)| (label, group.len(), means(&group, |r| &r.baseline)))
+            .collect();
+        assert_eq!(
+            scores,
+            [
+                ("All", 3, (2.0 / 3.0, 0.5)),
+                ("Local", 1, (1.0, 1.0)),
+                ("Hierarchical", 1, (1.0, 0.5)),
+                ("Cross-reference", 1, (0.0, 0.0)),
+            ]
         );
     }
 

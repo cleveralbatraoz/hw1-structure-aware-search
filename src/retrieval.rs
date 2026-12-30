@@ -4,7 +4,7 @@ use crate::{
     chunks::Chunks,
     domain::Section,
     evaluation::Prediction,
-    experiment::{Experiment, Inputs},
+    experiment::{Inputs, Run},
     search,
     vectors::Vector,
 };
@@ -23,9 +23,9 @@ pub struct Rankings {
 }
 
 impl<'a> Index<'a> {
-    pub fn new(run: &'a Experiment, vectors: &'a [Vector]) -> Result<Self> {
+    pub fn new(run: &'a Run<'_>, vectors: &'a [Vector]) -> Result<Self> {
         Ok(Self {
-            sections: &run.sections,
+            sections: run.sections,
             chunks: &run.chunks,
             vectors: run.split(vectors)?,
             weight: run.parent_weight,
@@ -57,7 +57,7 @@ impl<'a> Index<'a> {
     }
 }
 
-pub fn run(experiment: &Experiment, vectors: &[Vector]) -> Result<Vec<Prediction>> {
+pub fn run(experiment: &Run<'_>, vectors: &[Vector]) -> Result<Vec<Prediction>> {
     let index = Index::new(experiment, vectors)?;
     Ok(experiment
         .questions
@@ -83,7 +83,7 @@ mod tests {
     use crate::chunks::{Chunk, Chunks, Span};
     use crate::domain::Section;
     use crate::evaluation::Question;
-    use crate::experiment::Experiment;
+    use crate::experiment::Run;
 
     #[test]
     fn keep_reference_labels_out_of_search() {
@@ -108,21 +108,23 @@ mod tests {
                 })
                 .collect()
         };
-        let mut experiment = Experiment {
+        let questions = [Question {
+            id: "test".into(),
+            kind: "local".into(),
+            question: "Example?".into(),
+            gold: vec!["a".into()],
+            evidence: vec![],
+            parent: None,
+            source: None,
+        }];
+        let experiment = Run {
+            width: 1.try_into().unwrap(),
             chunks: Chunks {
                 flat: chunks(),
                 tree: chunks(),
             },
-            sections,
-            questions: vec![Question {
-                id: "test".into(),
-                kind: "local".into(),
-                question: "Example?".into(),
-                gold: vec!["a".into()],
-                evidence: vec![],
-                parent: None,
-                source: None,
-            }],
+            sections: &sections,
+            questions: &questions,
             parent_weight: 0.9,
         };
         let vectors = [
@@ -136,8 +138,13 @@ mod tests {
         ];
         assert!(run(&experiment, &vectors[..6]).is_err());
         let first = run(&experiment, &vectors).unwrap();
-        experiment.questions[0].gold = vec!["b".into()];
-        experiment.questions[0].kind = "cross-reference".into();
+        let mut changed = questions.clone();
+        changed[0].gold = vec!["b".into()];
+        changed[0].kind = "cross-reference".into();
+        let experiment = Run {
+            questions: &changed,
+            ..experiment
+        };
         let second = run(&experiment, &vectors).unwrap();
         assert_eq!(first[0].baseline, ["a", "b"]);
         assert_eq!(first[0].structured, ["b", "a"]);

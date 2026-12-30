@@ -1,6 +1,6 @@
 use anyhow::{Result, ensure};
 use serde::Deserialize;
-use std::{fs, num::NonZeroUsize, path::Path};
+use std::{collections::BTreeSet, fs, num::NonZeroUsize, path::Path};
 
 use crate::{chunks, corpus, dataset, evaluation};
 use crate::{chunks::Chunks, domain::Section, evaluation::Question, model::EmbeddingModel};
@@ -8,21 +8,42 @@ use crate::{chunks::Chunks, domain::Section, evaluation::Question, model::Embedd
 #[derive(Deserialize)]
 pub struct Settings {
     pub chapters: Vec<usize>,
-    pub words_per_chunk: NonZeroUsize,
+    pub words_per_chunk: Vec<NonZeroUsize>,
     pub parent_weight: f32,
-    pub sweep_words: Vec<NonZeroUsize>,
 }
 
 impl Settings {
     pub fn load() -> Result<Self> {
-        Ok(toml::from_str(&fs::read_to_string("experiment.toml")?)?)
+        Self::parse(&fs::read_to_string("experiment.toml")?)
+    }
+
+    fn parse(text: &str) -> Result<Self> {
+        let config: Self = toml::from_str(text)?;
+        let sizes = &config.words_per_chunk;
+        ensure!(!sizes.is_empty(), "Specify at least one chunk size");
+        ensure!(
+            sizes.iter().collect::<BTreeSet<_>>().len() == sizes.len(),
+            "Each chunk size must be unique"
+        );
+        ensure!(
+            (0.0..=1.0).contains(&config.parent_weight),
+            "Invalid parent weight"
+        );
+        Ok(config)
     }
 }
 
 pub struct Experiment {
     pub sections: Vec<Section>,
-    pub chunks: Chunks,
     pub questions: Vec<Question>,
+    settings: Settings,
+}
+
+pub struct Run<'a> {
+    pub sections: &'a [Section],
+    pub questions: &'a [Question],
+    pub width: NonZeroUsize,
+    pub chunks: Chunks,
     pub parent_weight: f32,
 }
 
@@ -35,26 +56,29 @@ pub struct Inputs<'a, T> {
 
 impl Experiment {
     pub fn load(data: &Path) -> Result<Self> {
-        Self::from_settings(data, &Settings::load()?)
-    }
-
-    pub fn from_settings(data: &Path, config: &Settings) -> Result<Self> {
-        ensure!(
-            (0.0..=1.0).contains(&config.parent_weight),
-            "Invalid parent weight"
-        );
-        let sections = corpus::build(data, &config.chapters)?;
+        let settings = Settings::load()?;
+        let sections = corpus::build(data, &settings.chapters)?;
         let questions = dataset::load(&data.join("questions"))?;
         evaluation::validate(&questions, &sections)?;
-        let chunks = chunks::build(&sections, config.words_per_chunk);
         Ok(Self {
             sections,
-            chunks,
             questions,
-            parent_weight: config.parent_weight,
+            settings,
         })
     }
 
+    pub fn runs(&self) -> impl Iterator<Item = Run<'_>> {
+        self.settings.words_per_chunk.iter().map(|&width| Run {
+            sections: &self.sections,
+            questions: &self.questions,
+            width,
+            chunks: chunks::build(&self.sections, width),
+            parent_weight: self.settings.parent_weight,
+        })
+    }
+}
+
+impl Run<'_> {
     pub fn texts(&self, model: &dyn EmbeddingModel) -> Vec<String> {
         self.chunks
             .flat
@@ -88,13 +112,25 @@ impl Experiment {
 
 #[cfg(test)]
 mod tests {
-    use super::Experiment;
+    use super::{Experiment, Settings};
     use crate::{
-        chunks,
         domain::{Block, Section},
         evaluation::Question,
-        model::MultilingualE5Small,
+        model::MODELS,
     };
+
+    #[test]
+    fn require_distinct_positive_chunk_sizes() {
+        let parse = |sizes: &str| {
+            Settings::parse(&format!(
+                "chapters = [1]\nparent_weight = 0.9\nwords_per_chunk = [{sizes}]"
+            ))
+        };
+        for sizes in ["", "0", "1, 1", "3, 0", "3, -1"] {
+            assert!(parse(sizes).is_err());
+        }
+        assert!(parse("7, 11").is_ok());
+    }
 
     #[test]
     fn keep_the_same_text_and_query_for_both_tree_methods() {
@@ -110,8 +146,7 @@ mod tests {
                 ..Default::default()
             })
             .collect();
-        let run = Experiment {
-            chunks: chunks::build(&sections, 2.try_into().unwrap()),
+        let experiment = Experiment {
             sections,
             questions: vec![Question {
                 id: "1".into(),
@@ -122,16 +157,26 @@ mod tests {
                 source: None,
                 parent: None,
             }],
-            parent_weight: 0.9,
+            settings: Settings {
+                chapters: vec![1],
+                words_per_chunk: vec![2.try_into().unwrap()],
+                parent_weight: 0.9,
+            },
         };
-        let texts = run.texts(&MultilingualE5Small);
-        let parts = run.split(&texts).unwrap();
-        assert_eq!(parts.flat, ["passage: one two"]);
-        assert_eq!(parts.without_headings, ["passage: one", "passage: two"]);
-        assert_eq!(
-            parts.with_headings,
-            ["passage: Title\none", "passage: Title\ntwo"]
-        );
-        assert_eq!(parts.questions, ["query: Which?"]);
+        let run = experiment.runs().next().unwrap();
+        for model in MODELS {
+            let texts = run.texts(model);
+            let parts = run.split(&texts).unwrap();
+            assert_eq!(parts.flat, [model.passage("one two")]);
+            assert_eq!(
+                parts.without_headings,
+                [model.passage("one"), model.passage("two")]
+            );
+            assert_eq!(
+                parts.with_headings,
+                [model.passage("Title\none"), model.passage("Title\ntwo")]
+            );
+            assert_eq!(parts.questions, [model.query("Which?")]);
+        }
     }
 }

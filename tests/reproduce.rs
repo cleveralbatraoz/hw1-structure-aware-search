@@ -1,13 +1,7 @@
 use std::{collections::BTreeSet, fs, path::Path};
 
 use section_search::{
-    chunks,
-    evaluation::{self, Prediction},
-    experiment::{Experiment, Settings},
-    model::MODELS,
-    retrieval,
-    sweep::{self, MethodCounts},
-    vectors,
+    comparison, evaluation::Prediction, experiment::Experiment, model::MODELS, report, vectors,
 };
 
 fn check_json(name: &Path, actual: &impl serde::Serialize) {
@@ -34,33 +28,37 @@ fn check_rankings(ids: &BTreeSet<&String>, rows: &[Prediction]) {
 #[ignore = "Requires the N4950 sources and Git LFS"]
 fn reproduce_all_chunk_sizes_from_saved_vectors() {
     let data = Path::new("data");
-    let settings = Settings::load().unwrap();
-    let mut run = Experiment::from_settings(data, &settings).unwrap();
-    let ids: BTreeSet<_> = run.sections.iter().map(|s| &s.section_id).collect();
-    check_json(&data.join("chunks.json"), &run.chunks);
-    let readme = fs::read_to_string("README.md").unwrap();
-    assert!(settings.sweep_words.contains(&settings.words_per_chunk));
+    let experiment = Experiment::load(data).unwrap();
+    let runs: Vec<_> = experiment.runs().collect();
+    let ids: BTreeSet<_> = experiment.sections.iter().map(|s| &s.section_id).collect();
+    let out = tempfile::tempdir().unwrap();
+    let results = comparison::compare(data, out.path(), &runs, &MODELS).unwrap();
+    assert!(include_str!("../README.md").contains(&results.table));
+    for run in &runs {
+        let file = data.join("chunks").join(format!("{}.json", run.width));
+        check_json(&file, &run.chunks);
+    }
+    let mut expected = report::HEADER.to_owned();
     for model in MODELS {
-        let mut csv = sweep::HEADER.to_owned();
+        let dir = out.path().join(model.id());
+        let metrics = data.join("metrics").join(format!("{}.csv", model.id()));
+        let csv = fs::read_to_string(metrics).unwrap();
+        assert_eq!(csv, fs::read_to_string(dir.join("metrics.csv")).unwrap());
+        expected.push_str(csv.strip_prefix(report::HEADER).unwrap());
         let mut queries = None;
-        for &width in &settings.sweep_words {
-            run.chunks = chunks::build(&run.sections, width);
-            let path = model.vector_path(data, width);
+        for run in &runs {
+            let path = model.vector_path(data, run.width);
             let saved = vectors::read(&path, model, &run.texts(model)).unwrap();
             let current = run.split(&saved.vectors).unwrap().questions;
             let first = queries.get_or_insert_with(|| current.to_vec());
             assert_eq!(current, first.as_slice());
-            let rows = retrieval::run(&run, &saved.vectors).unwrap();
+            let file = format!("{}.json", run.width);
+            let rows: Vec<Prediction> =
+                serde_json::from_slice(&fs::read(dir.join(&file)).unwrap()).unwrap();
             check_rankings(&ids, &rows);
-            if width == settings.words_per_chunk {
-                let fixture = Path::new("tests/fixtures").join(format!("{}.json", model.id()));
-                check_json(&fixture, &rows);
-                assert!(readme.contains(&evaluation::model_report(model.id(), &rows)));
-            }
-            let counts = MethodCounts::from(run.split(&saved.truncated).unwrap());
-            csv.push_str(&sweep::rows(model.id(), width, &rows, &counts));
+            let fixture = Path::new("tests/fixtures").join(model.id()).join(file);
+            check_json(&fixture, &rows);
         }
-        let report = data.join("sweep").join(format!("{}.csv", model.id()));
-        assert_eq!(csv, fs::read_to_string(report).unwrap());
     }
+    assert_eq!(results.csv, expected);
 }

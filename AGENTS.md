@@ -45,6 +45,9 @@
 
 - Keep the source files unchanged.
 - Select complete chapters in the configuration.
+- Run all three search methods with BGE-M3 and multilingual-e5-small.
+- Test 32, 96, 192, and 500 words per chunk with each model.
+- Report each model and chunk size separately. Use the same questions in each comparison.
 - Set the questions, correct sections, and parameters before the test.
 - Do not use test results to adjust the methods.
 

@@ -4,52 +4,38 @@
 
 ITMO · Solution Architecture & AI System Design · HW1
 
-Compare three search methods on 30 [questions](data/questions).
-Run each comparison with one model, first [BGE-M3](https://huggingface.co/BAAI/bge-m3), then [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small).
-Use chapters 11 and 12 of [C++23 (N4950)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
-The [HTML](https://timsong-cpp.github.io/cppwp/n4950/) supplies the text.
-The program checks all [97 headings](data/outline.md) against the PDF (printed pages 267–363).
+Compare three search methods with [BGE-M3](https://huggingface.co/BAAI/bge-m3) and [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small).
+Test each model at 32, 96, 192 and 500 words per chunk. Use the same 30 [questions](data/questions) in all 24 tests.
+
+The text comes from chapters 11 and 12 of [C++23](https://timsong-cpp.github.io/cppwp/n4950/).
+The program checks all [97 headings](data/outline.md) against [N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf), pages 267–363.
 
 ## Methods
 
-- **Flat.** Split the full text into 96-word chunks. Give each source section the best cosine score of its chunks.
+- **Flat.** Split the full text at the word limit. Give each source section the best cosine score of its chunks.
 - **Tree.** Split each section separately at the same word limit. Keep the best chunk score.
   From the leaves up, raise each parent score to at least 90% of the mean of its two best child scores.
 - **Tree + headings.** Add the full heading path before each tree chunk. Use the same rule for parent scores.
 
 ## Results
 
-### bge-m3
+Each cell shows Hit@5 / MRR@10. The [full results](data/metrics) include scores for each question type.
 
-Hit@5 / MRR@10
+| Words | Model | Flat | Tree | Tree + headings |
+| ---: | --- | ---: | ---: | ---: |
+| 32 | BGE-M3 | 0.933 / 0.672 | 0.867 / 0.779 | 0.933 / 0.865 |
+| 32 | E5 Small | 0.933 / 0.793 | 0.900 / 0.672 | 0.967 / 0.883 |
+| 96 | BGE-M3 | 0.867 / 0.805 | 0.933 / 0.789 | 1.000 / 0.915 |
+| 96 | E5 Small | 0.967 / 0.828 | 0.900 / 0.833 | 1.000 / 0.896 |
+| 192 | BGE-M3 | 0.867 / 0.737 | 0.967 / 0.776 | 0.933 / 0.836 |
+| 192 | E5 Small | 0.833 / 0.711 | 0.900 / 0.734 | 0.967 / 0.844 |
+| 500 | BGE-M3 | 0.800 / 0.629 | 0.933 / 0.723 | 0.967 / 0.821 |
+| 500 | E5 Small | 0.767 / 0.535 | 0.867 / 0.724 | 0.967 / 0.820 |
 
-| Type | Questions | Flat | Tree | Tree + headings |
-| --- | ---: | ---: | ---: | ---: |
-| All | 30 | 0.867 / 0.805 | 0.933 / 0.789 | 1.000 / 0.915 |
-| Local | 10 | 0.900 / 0.800 | 0.900 / 0.767 | 1.000 / 0.950 |
-| Hierarchical | 10 | 0.800 / 0.827 | 0.900 / 0.835 | 1.000 / 0.920 |
-| Cross-reference | 10 | 0.900 / 0.789 | 1.000 / 0.767 | 1.000 / 0.875 |
-
-### multilingual-e5-small
-
-Hit@5 / MRR@10
-
-| Type | Questions | Flat | Tree | Tree + headings |
-| --- | ---: | ---: | ---: | ---: |
-| All | 30 | 0.967 / 0.828 | 0.900 / 0.833 | 1.000 / 0.896 |
-| Local | 10 | 1.000 / 0.792 | 0.700 / 0.664 | 1.000 / 0.870 |
-| Hierarchical | 10 | 1.000 / 0.825 | 1.000 / 0.933 | 1.000 / 0.933 |
-| Cross-reference | 10 | 0.900 / 0.867 | 1.000 / 0.900 | 1.000 / 0.883 |
-
-With headings, both models found a correct section in the first five results for all 30 questions.
-Without headings, tree search did this for 28 questions with BGE-M3 and 27 with E5.
-
-## Chunk size
-
-The [extra runs](data/sweep) use 32, 96, 192 and 500 words per chunk.
-Heading paths increased tree MRR@10 in all eight runs.
-The `truncated` column counts chunks that exceed the model token limit.
-At 500 words, E5 cut all 88 flat chunks and 78 of 133 chunks in each tree method.
+Headings increased tree MRR@10 in all eight comparisons.
+All three methods gave the highest MRR@10 at 96 words with both models.
+At 500 words, E5 truncated all 88 flat chunks and 78 of 133 chunks in each tree method.
+BGE-M3 kept the full text at all four sizes.
 
 ## Run
 
@@ -61,11 +47,10 @@ git lfs pull
 cargo run --locked
 ```
 
-The first run downloads the sources. Git LFS supplies [all eight vector files](data/vectors).
-Run `cargo run --locked --bin sweep` to repeat all sizes without the models.
-See `data/runs/<model>/` for the rankings and `metrics.csv`.
+The first run downloads the sources. Git LFS supplies all [eight vector files](data/vectors).
+See `data/runs/metrics.csv` for all scores and `data/runs/<model>/<words>.json` for the rankings.
+Run `cargo verify --model` to check the code and results.
 
-To test new sizes, edit `sweep_words` in `experiment.toml`.
-Run `cargo run --locked --features model --bin sweep` to build only missing or invalid vectors.
-After an interruption, repeat the command. It saves each batch of 32 texts in `data/checkpoints/`.
-Run `cargo verify --model` to check the code and reproduce all scores.
+To add sizes, edit `words_per_chunk` in [experiment.toml](experiment.toml).
+Run `cargo run --locked --features model` to build missing or invalid vectors.
+Repeat the command after an interruption. The program saves each batch of 32 texts.
