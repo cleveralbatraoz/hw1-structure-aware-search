@@ -3,9 +3,7 @@ use serde::Deserialize;
 use std::{collections::BTreeSet, fs, num::NonZeroUsize, path::Path};
 
 use crate::{chunks, corpus, dataset, evaluation};
-use crate::{
-    chunks::Chunks, domain::Section, evaluation::Question, model::EmbeddingModel, search::Weights,
-};
+use crate::{chunks::Chunks, domain::Section, evaluation::Question, model::EmbeddingModel};
 
 #[derive(Deserialize)]
 pub struct Corpus {
@@ -17,7 +15,7 @@ pub struct Corpus {
 pub struct Settings {
     pub corpora: Vec<Corpus>,
     pub words_per_chunk: Vec<NonZeroUsize>,
-    pub aggregation: Weights,
+    pub parent_weight: f32,
 }
 
 impl Settings {
@@ -48,9 +46,10 @@ impl Settings {
             sizes.iter().collect::<BTreeSet<_>>().len() == sizes.len(),
             "Each chunk size must be unique"
         );
-        let Weights { upward, downward } = config.aggregation;
-        ensure!((0.0..=1.0).contains(&upward), "Invalid upward weight");
-        ensure!((0.0..=1.0).contains(&downward), "Invalid downward weight");
+        ensure!(
+            (0.0..=1.0).contains(&config.parent_weight),
+            "Invalid parent weight"
+        );
         Ok(config)
     }
 }
@@ -60,7 +59,7 @@ pub struct Experiment {
     pub sections: Vec<Section>,
     pub questions: Vec<Question>,
     sizes: Vec<NonZeroUsize>,
-    aggregation: Weights,
+    parent_weight: f32,
 }
 
 pub struct Run<'a> {
@@ -69,7 +68,7 @@ pub struct Run<'a> {
     pub questions: &'a [Question],
     pub width: NonZeroUsize,
     pub chunks: Chunks,
-    pub aggregation: Weights,
+    pub parent_weight: f32,
 }
 
 pub struct Inputs<'a, T> {
@@ -95,7 +94,7 @@ impl Experiment {
                     sections,
                     questions,
                     sizes: settings.words_per_chunk.clone(),
-                    aggregation: settings.aggregation,
+                    parent_weight: settings.parent_weight,
                 })
             })
             .collect()
@@ -108,7 +107,7 @@ impl Experiment {
             questions: &self.questions,
             width,
             chunks: chunks::build(&self.sections, width),
-            aggregation: self.aggregation,
+            parent_weight: self.parent_weight,
         })
     }
 }
@@ -147,7 +146,7 @@ impl Run<'_> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Experiment, Settings, Weights};
+    use super::{Experiment, Settings};
     use crate::{
         domain::{Block, Section},
         evaluation::Question,
@@ -155,24 +154,25 @@ mod tests {
     };
 
     #[test]
-    fn require_valid_weights_for_both_passes() {
-        let parse = |weights: &str| {
+    fn require_a_valid_parent_weight() {
+        let parse = |weight: &str| {
             Settings::parse(&format!(
-                "corpora = [{{id='a', chapters=[1]}}]\nwords_per_chunk = [96]\naggregation = {{{weights}}}"
+                "corpora = [{{id='a', chapters=[1]}}]\nwords_per_chunk = [96]\nparent_weight = {weight}"
             ))
         };
-        assert!(parse("upward=0.9, downward=0.2").is_ok());
-        assert!(parse("upward=0.9").is_err());
-        assert!(parse("upward=-0.1, downward=0.2").is_err());
-        assert!(parse("upward=0.9, downward=1.1").is_err());
-        assert!(parse("upward=0.9, downward=nan").is_err());
+        for weight in ["0.0", "0.2", "1.0"] {
+            assert!(parse(weight).is_ok());
+        }
+        for weight in ["-0.1", "1.1", "nan"] {
+            assert!(parse(weight).is_err());
+        }
     }
 
     #[test]
     fn require_distinct_positive_chunk_sizes() {
         let parse = |sizes: &str| {
             Settings::parse(&format!(
-                "corpora = [{{id='test', chapters=[1]}}]\naggregation = {{upward=0.9, downward=0.2}}\nwords_per_chunk = [{sizes}]"
+                "corpora = [{{id='test', chapters=[1]}}]\nparent_weight = 0.2\nwords_per_chunk = [{sizes}]"
             ))
         };
         for sizes in ["", "0", "1, 1", "3, 0", "3, -1"] {
@@ -185,7 +185,7 @@ mod tests {
     fn keep_corpus_directories_distinct() {
         let parse = |corpora: &str| {
             Settings::parse(&format!(
-                "corpora = [{corpora}]\naggregation = {{upward=0.9, downward=0.2}}\nwords_per_chunk = [1]"
+                "corpora = [{corpora}]\nparent_weight = 0.2\nwords_per_chunk = [1]"
             ))
         };
         let entry = "{id='a', chapters=[1]}";
@@ -224,10 +224,7 @@ mod tests {
                 parent: None,
             }],
             sizes: vec![2.try_into().unwrap()],
-            aggregation: Weights {
-                upward: 0.9,
-                downward: 0.2,
-            },
+            parent_weight: 0.2,
         };
         let run = experiment.runs().next().unwrap();
         for model in MODELS {

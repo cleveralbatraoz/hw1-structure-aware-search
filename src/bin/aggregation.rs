@@ -5,7 +5,7 @@ use section_search::{
     evaluation::{Question, score},
     experiment::{Experiment, Run},
     model::{EmbeddingModel, MODELS},
-    search::{self, Weights},
+    search::{self, Aggregation},
     vectors,
 };
 
@@ -101,17 +101,14 @@ impl Report {
     }
 }
 
-fn variants(weights: Weights) -> [(&'static str, Weights); 3] {
+fn variants(parent_weight: f32) -> [(&'static str, Aggregation); 3] {
     [
-        ("direct", Weights::default()),
+        ("direct", Aggregation::Direct),
+        ("upward", Aggregation::Upward),
         (
-            "upward",
-            Weights {
-                downward: 0.0,
-                ..weights
-            },
+            "bidirectional",
+            Aggregation::Bidirectional { parent_weight },
         ),
-        ("bidirectional", weights),
     ]
 }
 
@@ -128,12 +125,19 @@ fn evaluate(
         (false, inputs.without_headings),
         (true, inputs.with_headings),
     ] {
-        for (method, weights) in variants(run.aggregation) {
+        for (method, aggregation) in variants(run.parent_weight) {
             let rankings: Vec<_> = inputs
                 .questions
                 .iter()
                 .map(|query| {
-                    search::tree(run.sections, &run.chunks.tree, passages, query, weights, 10)
+                    search::tree(
+                        run.sections,
+                        &run.chunks.tree,
+                        passages,
+                        query,
+                        aggregation,
+                        10,
+                    )
                 })
                 .collect();
             let key = format!("{},{},{headings},{method}", model.id(), run.width);
@@ -161,21 +165,22 @@ fn main() -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Mean, Weights, variants};
+    use super::{Aggregation, Mean, variants};
 
     #[test]
-    fn keep_the_same_upward_weight_in_both_tree_runs() {
-        let weights = Weights {
-            upward: 0.75,
-            downward: 0.25,
-        };
-        let passes = variants(weights).map(|(method, w)| (method, w.upward, w.downward));
+    fn use_the_parent_weight_only_in_the_downward_pass() {
+        let methods = variants(0.25);
         assert_eq!(
-            passes,
+            methods,
             [
-                ("direct", 0.0, 0.0),
-                ("upward", 0.75, 0.0),
-                ("bidirectional", 0.75, 0.25),
+                ("direct", Aggregation::Direct),
+                ("upward", Aggregation::Upward),
+                (
+                    "bidirectional",
+                    Aggregation::Bidirectional {
+                        parent_weight: 0.25
+                    }
+                ),
             ]
         );
     }

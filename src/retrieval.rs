@@ -13,7 +13,7 @@ pub struct Index<'a> {
     sections: &'a [Section],
     chunks: &'a Chunks,
     vectors: Inputs<'a, Vector>,
-    aggregation: search::Weights,
+    aggregation: search::Aggregation,
 }
 
 pub struct Rankings {
@@ -28,7 +28,9 @@ impl<'a> Index<'a> {
             sections: run.sections,
             chunks: &run.chunks,
             vectors: run.split(vectors)?,
-            aggregation: run.aggregation,
+            aggregation: search::Aggregation::Bidirectional {
+                parent_weight: run.parent_weight,
+            },
         })
     }
 
@@ -126,10 +128,7 @@ mod tests {
             },
             sections: &sections,
             questions: &questions,
-            aggregation: crate::search::Weights {
-                upward: 0.9,
-                downward: 0.2,
-            },
+            parent_weight: 0.2,
         };
         let vectors = [
             vec![1.0],

@@ -5,7 +5,7 @@ use crate::domain::Section;
 use crate::vectors::{Vector, dot};
 
 mod aggregation;
-pub use aggregation::Weights;
+pub use aggregation::Aggregation;
 
 #[derive(Clone, Copy, Debug)]
 struct Match {
@@ -85,24 +85,19 @@ pub fn tree(
     chunks: &[Chunk],
     vectors: &[Vector],
     query: &[f32],
-    weights: Weights,
+    method: Aggregation,
     k: usize,
 ) -> Vec<String> {
     let mut scores = direct(chunks, vectors, query);
-    aggregation::apply(sections, &mut scores, weights);
+    aggregation::apply(sections, &mut scores, method);
     best(sections, &scores, k)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Weights, flat, tree};
+    use super::{Aggregation, flat, tree};
     use crate::chunks::{Chunk, Span};
     use crate::domain::Section;
-
-    const UPWARD: Weights = Weights {
-        upward: 0.9,
-        downward: 0.0,
-    };
 
     fn section(id: &str, children: &[&str]) -> Section {
         Section {
@@ -143,7 +138,7 @@ mod tests {
     }
 
     #[test]
-    fn promote_from_the_two_best_children_at_each_level() {
+    fn average_all_children_at_each_level() {
         let sections = [
             section("r", &["p"]),
             section("p", &["a", "b", "c"]),
@@ -160,27 +155,27 @@ mod tests {
         ];
         let vectors = [vec![1.0], vec![0.6], vec![0.1], vec![0.7]];
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], UPWARD, 10),
-            ["a", "p", "d", "r", "b", "c"]
+            tree(&sections, &chunks, &vectors, &[1.], Aggregation::Upward, 10),
+            ["a", "d", "b", "r", "p", "c"]
         );
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], Weights::default(), 10),
+            tree(&sections, &chunks, &vectors, &[1.], Aggregation::Direct, 10),
             ["a", "d", "b", "c"]
         );
     }
 
     #[test]
-    fn keep_a_stronger_parent_score_and_break_ties_in_source_order() {
+    fn rank_sections_with_equal_scores_in_source_order() {
         let sections = [
             section("p", &["b", "a"]),
             section("b", &[]),
             section("a", &[]),
         ];
-        let chunks = [chunk(&[("a", 2)]), chunk(&[("p", 1)]), chunk(&[("b", 2)])];
-        let vectors = [vec![0.8], vec![0.95], vec![0.8]];
+        let chunks = [chunk(&[("a", 2)]), chunk(&[("b", 2)])];
+        let vectors = [vec![0.8], vec![0.8]];
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], UPWARD, 10),
-            ["p", "b", "a"]
+            tree(&sections, &chunks, &vectors, &[1.], Aggregation::Upward, 10),
+            ["b", "a", "p"]
         );
     }
 }

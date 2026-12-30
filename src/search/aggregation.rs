@@ -1,42 +1,39 @@
-use super::{Match, Scores, Section, add};
-use serde::Deserialize;
+use super::{Match, Scores, Section};
 
-#[derive(Clone, Copy, Default, Deserialize)]
-pub struct Weights {
-    pub upward: f32,
-    pub downward: f32,
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Aggregation {
+    Direct,
+    Upward,
+    Bidirectional { parent_weight: f32 },
 }
 
-pub(super) fn apply<'a>(sections: &'a [Section], scores: &mut Scores<'a>, weights: Weights) {
-    if weights.upward > 0.0 {
-        promote(sections, scores, weights.upward);
+pub(super) fn apply<'a>(sections: &'a [Section], scores: &mut Scores<'a>, method: Aggregation) {
+    if method == Aggregation::Direct {
+        return;
     }
-    if weights.downward > 0.0 {
-        propagate(sections, scores, weights.downward);
+    promote(sections, scores);
+    if let Aggregation::Bidirectional { parent_weight } = method {
+        propagate(sections, scores, parent_weight);
     }
 }
 
-fn promote<'a>(sections: &'a [Section], scores: &mut Scores<'a>, weight: f32) {
+fn promote<'a>(sections: &'a [Section], scores: &mut Scores<'a>) {
     for parent in sections.iter().rev().filter(|s| !s.children.is_empty()) {
-        let mut children: Vec<_> = parent
+        let (sum, count) = parent
             .children
             .iter()
-            .filter_map(|id| scores.get(id.as_str()).map(|m| m.score))
-            .collect();
-        children.sort_unstable_by(|a, b| b.total_cmp(a));
-        children.truncate(2);
-        if !children.is_empty() {
-            let mean = children.iter().sum::<f32>() / children.len() as f32;
-            if mean > 0.0 {
-                add(
-                    scores,
-                    &parent.section_id,
-                    Match {
-                        score: weight * mean,
-                        words: 0,
-                    },
-                );
-            }
+            .filter_map(|id| scores.get(id.as_str()))
+            .fold((0.0, 0usize), |(sum, count), child| {
+                (sum + child.score, count + 1)
+            });
+        if count > 0 {
+            scores.insert(
+                &parent.section_id,
+                Match {
+                    score: sum / count as f32,
+                    words: 0,
+                },
+            );
         }
     }
 }
@@ -59,7 +56,7 @@ fn propagate(sections: &[Section], scores: &mut Scores<'_>, weight: f32) {
 
 #[cfg(test)]
 mod tests {
-    use super::{Scores, Section, Weights, propagate};
+    use super::{Aggregation, Scores, Section, promote, propagate};
     use crate::chunks::{Chunk, Span};
     use crate::search::{Match, tree};
 
@@ -109,42 +106,51 @@ mod tests {
             ..Default::default()
         });
         let vectors = [vec![0.9], vec![0.1], vec![0.85]];
-        let rank = |downward| {
-            tree(
-                &sections,
-                &chunks,
-                &vectors,
-                &[1.0],
-                Weights {
-                    upward: 0.9,
-                    downward,
-                },
-                5,
-            )
-        };
-        assert_eq!(rank(0.0), ["a", "c", "q", "p", "b"]);
-        assert_eq!(rank(0.2), ["c", "a", "q", "p", "b"]);
+        let rank = |method| tree(&sections, &chunks, &vectors, &[1.0], method, 5);
+        assert_eq!(rank(Aggregation::Upward), ["a", "c", "q", "p", "b"]);
+        assert_eq!(
+            rank(Aggregation::Bidirectional { parent_weight: 0.2 }),
+            ["c", "q", "a", "p", "b"]
+        );
     }
 
     #[test]
-    fn keep_the_score_if_the_parent_has_no_score() {
-        let sections = [node("p", None, &["c"]), node("c", Some("p"), &[])];
+    fn average_every_child_and_use_the_result_at_the_next_level() {
+        let sections = [
+            node("root", None, &["p", "d"]),
+            node("p", Some("root"), &["a", "b", "c"]),
+            node("a", Some("p"), &[]),
+            node("b", Some("p"), &[]),
+            node("c", Some("p"), &[]),
+            node("d", Some("root"), &[]),
+        ];
+        let mut scores: Scores = [("a", 1.0), ("b", 0.75), ("c", -0.25), ("d", 0.25)]
+            .into_iter()
+            .map(|(id, score)| (id, Match { score, words: 1 }))
+            .collect();
+        promote(&sections, &mut scores);
+        assert_eq!(scores["p"].score, 0.5);
+        assert_eq!(scores["root"].score, 0.375);
+    }
+
+    #[test]
+    fn keep_a_single_negative_score_and_skip_missing_scores() {
+        let sections = [
+            node("p", None, &["a", "b"]),
+            node("a", Some("p"), &[]),
+            node("b", Some("p"), &[]),
+            node("q", None, &["c"]),
+            node("c", Some("q"), &[]),
+        ];
         let mut scores = Scores::from([(
-            "c",
+            "a",
             Match {
-                score: -0.1,
+                score: -0.25,
                 words: 5,
             },
         )]);
-        super::apply(
-            &sections,
-            &mut scores,
-            Weights {
-                upward: 0.9,
-                downward: 0.2,
-            },
-        );
-        assert_eq!(scores.len(), 1);
-        assert_eq!(scores["c"].score, -0.1);
+        promote(&sections, &mut scores);
+        assert_eq!(scores["p"].score, -0.25);
+        assert!(!scores.contains_key("q"));
     }
 }

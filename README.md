@@ -21,26 +21,14 @@ Each corpus has a separate index and 30 [questions](data/questions). Each set ha
 ## Methods
 
 - **Flat.** Split the full text at the word limit. Give each section the highest cosine score of its chunks.
-- **Tree.** Split each section separately. Score the sections in two passes.
-- **Tree + headings.** Add the full heading path to each tree chunk before encoding. Use the same two passes.
+- **Tree.** Split each section separately.
+- **Tree + headings.** Add the full heading path to each tree chunk before encoding.
 
-**Upward pass.** Start at the leaves. Let $D(s)$ be the highest cosine score of the chunks in section $s$.
-Let $M(s)$ be the mean of the two highest $U$ scores of its immediate children.
-If only one child has a score, use that score.
+In these corpora, only leaves contain text. Each leaf starts with the highest cosine score of its chunks.
+Both tree methods use two passes.
 
-$$
-U(s) = \max\left(D(s),\; 0.90 \times M(s)\right)
-$$
-
-Omit $D(s)$ for sections without text. Omit the second term if $M(s)$ is missing or nonpositive.
-Skip sections with no score.
-
-**Downward pass.** Set $S(s) = U(s)$ at each root or if the parent has no score.
-Then use the updated score of each parent $p$ to calculate the final score of its child $s$.
-
-$$
-S(s) = 0.80 \times U(s) + 0.20 \times S(p)
-$$
+1. **Upward.** Give each parent the mean score of all its immediate children.
+2. **Downward.** Keep each root score. Update each child with `0.80 × own score + 0.20 × updated parent score`.
 
 Each method returns ten unique `section_id` values in descending score order.
 
@@ -52,26 +40,33 @@ MRR@10 averages the reciprocal rank of the first correct section. A miss in the 
 
 | Words | Model | Flat Hit@5 | Flat MRR@10 | Tree Hit@5 | Tree MRR@10 | Tree + headings Hit@5 | Tree + headings MRR@10 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 32 | BGE-M3 | 0.856 | 0.669 | 0.878 | 0.713 | 0.900 | 0.810 |
-| 32 | E5 Small | 0.867 | 0.704 | 0.867 | 0.684 | 0.933 | 0.804 |
-| 96 | BGE-M3 | 0.844 | 0.711 | 0.922 | 0.761 | 0.922 | 0.816 |
-| 96 | E5 Small | 0.867 | 0.715 | 0.889 | 0.758 | 0.933 | 0.848 |
-| 192 | BGE-M3 | 0.878 | 0.714 | 0.922 | 0.768 | 0.867 | 0.785 |
-| 192 | E5 Small | 0.800 | 0.667 | 0.889 | 0.697 | 0.900 | 0.761 |
-| 500 | BGE-M3 | 0.733 | 0.533 | 0.922 | 0.771 | 0.911 | 0.761 |
-| 500 | E5 Small | 0.644 | 0.467 | 0.878 | 0.701 | 0.867 | 0.713 |
+| 32 | BGE-M3 | 0.856 | 0.669 | 0.867 | 0.718 | 0.900 | 0.810 |
+| 32 | E5 Small | 0.867 | 0.704 | 0.844 | 0.677 | 0.933 | 0.799 |
+| 96 | BGE-M3 | 0.844 | 0.711 | 0.922 | 0.751 | 0.933 | 0.807 |
+| 96 | E5 Small | 0.867 | 0.715 | 0.856 | 0.775 | 0.911 | 0.835 |
+| 192 | BGE-M3 | 0.878 | 0.714 | 0.922 | 0.761 | 0.889 | 0.779 |
+| 192 | E5 Small | 0.800 | 0.667 | 0.889 | 0.702 | 0.900 | 0.757 |
+| 500 | BGE-M3 | 0.733 | 0.533 | 0.922 | 0.759 | 0.911 | 0.762 |
+| 500 | E5 Small | 0.644 | 0.467 | 0.856 | 0.694 | 0.867 | 0.718 |
 
-E5 Small with headings and 96 words had the highest MRR@10 (0.848).
-It tied with the same method at 32 words for the highest Hit@5 (84/90).
+Tree + headings gave the best results.
+BGE-M3 at 96 words and E5 Small at 32 words shared the highest Hit@5 (84/90).
+E5 Small at 96 words had the highest MRR@10 (0.835).
 Headings increased MRR@10 in 20 of 24 comparisons.
 At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
 
 ### Effect of aggregation
 
-Section boundaries and headings gave most of the gain. Mean MRR@10 was 0.648 for Flat, 0.729 for sections alone and 0.782 for sections with headings.
-All 64 parent sections lack text. The upward pass alone moved the first correct result in the top ten only once, from rank 8 to 9.
-Across 1,440 searches with and without headings, the downward pass added 15 hits and lost 8.
-Mean Hit@5 rose from 0.895 to 0.900. Mean MRR@10 rose from 0.755 to 0.759.
+Section boundaries and headings gave most of the gain.
+Mean MRR@10 was 0.648 for Flat, 0.729 for sections alone and 0.782 for sections with headings.
+
+Across 1,440 searches with and without headings, two passes gave the same number of hits as no aggregation.
+
+| Passes | Hits | Hit@5 | MRR@10 |
+| --- | ---: | ---: | ---: |
+| None | 1,289 | 0.8951 | 0.7554 |
+| Upward | 1,283 | 0.8910 | 0.7537 |
+| Upward and downward | 1,289 | 0.8951 | 0.7565 |
 
 Run `cargo run --locked --bin aggregation` to compare zero, one and two passes on the same vectors.
 See the scores and rankings in `data/runs/aggregation/`.
@@ -87,7 +82,7 @@ Which member functions can match a pointer to a member function when I take the 
 | Method | Rank |
 | --- | ---: |
 | Flat | Miss |
-| Tree | 4 |
+| Tree | 5 |
 | Tree + headings | 1 |
 
 Flat split the key sentence between “member” and “functions”.
