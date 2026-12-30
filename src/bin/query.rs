@@ -15,8 +15,10 @@ fn main() -> Result<()> {
     let (index, _) = Index::split(&run, &saved)?;
     let texts: Vec<_> = questions.iter().map(String::as_str).collect();
     for (text, query) in texts.iter().zip(vectors::compute(&texts)?) {
-        let (flat, tree) = index.rank(&query);
-        println!("{text}\nFlat  {}\nTree  {}", flat.join(" "), tree.join(" "));
+        let ranks = index.rank(&query);
+        println!("{text}\nFlat  {}", ranks.flat.join(" "));
+        println!("Tree  {}", ranks.without_headings.join(" "));
+        println!("Tree + headings  {}", ranks.with_headings.join(" "));
     }
     Ok(())
 }

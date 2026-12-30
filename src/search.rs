@@ -131,7 +131,6 @@ mod tests {
 
     fn chunk(spans: &[(&str, usize)]) -> Chunk {
         Chunk {
-            text: String::new(),
             spans: spans
                 .iter()
                 .map(|&(id, words)| Span {
@@ -140,6 +139,7 @@ mod tests {
                     words,
                 })
                 .collect(),
+            ..Default::default()
         }
     }
 

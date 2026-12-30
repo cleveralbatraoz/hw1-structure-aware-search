@@ -44,6 +44,7 @@ impl Experiment {
             .iter()
             .chain(&self.chunks.tree)
             .map(|c| c.text.as_str())
+            .chain(self.chunks.tree.iter().map(|c| c.body()))
             .chain(self.questions.iter().map(|q| q.question.as_str()))
             .collect()
     }

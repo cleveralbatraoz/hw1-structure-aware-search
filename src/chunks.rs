@@ -12,11 +12,19 @@ pub struct Span {
     pub words: usize,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub struct Chunk {
     #[serde(skip)]
     pub text: String,
+    #[serde(skip)]
+    pub(crate) body_start: usize,
     pub spans: Vec<Span>,
+}
+
+impl Chunk {
+    pub fn body(&self) -> &str {
+        &self.text[self.body_start..]
+    }
 }
 
 #[derive(Serialize)]
@@ -59,6 +67,7 @@ fn split(tokens: &[Word], width: NonZeroUsize, prefix: &str) -> Vec<Chunk> {
             let body = window.iter().map(|w| w.value).collect::<Vec<_>>().join(" ");
             Chunk {
                 text: format!("{prefix}{body}"),
+                body_start: prefix.len(),
                 spans,
             }
         })
@@ -130,6 +139,16 @@ mod tests {
         assert_eq!(chunks.tree[0].text, "A\none two");
         assert_eq!(chunks.tree[1].text, "A > B\nthree four five");
         assert_eq!(chunks.tree[2].text, "A > B\nsix");
+    }
+
+    #[test]
+    fn remove_only_the_heading_path() {
+        let sections = [part("1", "C++", ""), part("1.1", "Café", "Café one two")];
+        let chunks = build(&sections, 2.try_into().unwrap());
+        assert_eq!(chunks.tree[0].text, "C++ > Café\nCafé one");
+        assert_eq!(chunks.tree[0].body(), "Café one");
+        assert_eq!(chunks.tree[1].body(), "two");
+        assert_eq!(chunks.flat[0].body(), chunks.flat[0].text);
     }
 
     #[test]

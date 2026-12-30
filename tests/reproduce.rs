@@ -11,7 +11,7 @@ fn reproduce_the_reference_run() {
     let rows = retrieval::run(&run, &vectors).unwrap();
     let ids: BTreeSet<_> = run.sections.iter().map(|s| &s.section_id).collect();
     for row in &rows {
-        for ranking in [&row.baseline, &row.structured] {
+        for ranking in [&row.baseline, &row.without_headings, &row.structured] {
             let distinct: BTreeSet<_> = ranking.iter().collect();
             assert_eq!(ranking.len(), 10);
             assert_eq!(distinct.len(), 10);
