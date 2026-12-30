@@ -73,6 +73,11 @@ Which member functions can match a pointer to a member function when I take the 
 | Tree | 6 |
 | Tree + headings | 1 |
 
+Flat split the key sentence between “member” and “functions”.
+Tree kept the sentence in one chunk. The heading path increased the cosine score of that chunk from 0.589 to 0.709.
+
+**Possible improvement.** Test a small overlap between adjacent chunks to keep sentences intact at chunk boundaries.
+
 ### [templates-local-05](data/questions/templates/local.json#L30-L36) · Token limit
 
 Can a member function template participate in virtual dispatch directly or through a specialization that matches a virtual function of a base class?
@@ -85,6 +90,13 @@ Can a member function template participate in virtual dispatch directly or throu
 | Tree | Miss |
 | Tree + headings | Miss |
 
+The first two paragraphs exceeded the E5 limit of 512 tokens.
+For both tree methods, E5 truncated the first chunk before the rules in paragraphs 3 and 4.
+The best flat chunk for this section started in paragraph 3, so both rules fit within the limit.
+At [192 words](tests/fixtures/templates/multilingual-e5-small/192.json#L174-L216), all three methods ranked section 13.7.3 first.
+
+**Possible improvement.** Split the text by token count. Allow space for headings, the model prefix and special tokens.
+
 ### [concurrency-cross-reference-07](data/questions/concurrency/cross-reference.json#L50-L57) · Cross-reference
 
 What exception guarantees must a custom mutex provide for `lock()` and `unlock()` when used with `lock_guard`?
@@ -96,6 +108,30 @@ What exception guarantees must a custom mutex provide for `lock()` and `unlock()
 | Flat | Miss |
 | Tree | Miss |
 | Tree + headings | Miss |
+
+All three methods ranked [section 33.6.5.2 on `lock_guard`](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.guard#1) first.
+Its only internal reference points to section 33.2.5.2, which contains both exception rules.
+None of the methods use this reference to calculate scores.
+
+**Possible improvement.** Add cross-references to the section tree to form a graph.
+Use the score of each top result to increase the scores of the sections it cites.
+
+### [templates-cross-reference-05](data/questions/templates/cross-reference.json#L34-L41) · Equal scores
+
+The constraint check for a class template name depends on whether its arguments are dependent. Is a non-type argument dependent if its type is fixed but its constant expression is value-dependent?
+
+**Correct section** [13.8.3.5, paragraph 2](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.temp#2) · Both models gave the same ranks.
+
+| Words | Flat rank | Tree rank | Tree + headings rank | Full rankings |
+| ---: | ---: | ---: | ---: | --- |
+| 96 | 1 | 1 | 1 | [BGE-M3](tests/fixtures/templates/bge-m3/96.json#L1045-L1087) · [E5 Small](tests/fixtures/templates/multilingual-e5-small/96.json#L1045-L1087) |
+| 192 | 2 | 1 | 1 | [BGE-M3](tests/fixtures/templates/bge-m3/192.json#L1045-L1087) · [E5 Small](tests/fixtures/templates/multilingual-e5-small/192.json#L1045-L1087) |
+
+At both sizes, the best flat chunk contained the same 68 words from section 13.8.3.5, including the full rule.
+The number of words from section 13.8.3.4 increased from 28 to 124.
+Flat gave both sections the same score and ranked the section with more words in the chunk first.
+
+**Possible improvement.** For equal scores, compare the question with each section's part of the chunk separately.
 
 ## Run
 
