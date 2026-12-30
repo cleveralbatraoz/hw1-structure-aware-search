@@ -66,6 +66,16 @@ It tied with the same method at 32 words for the highest Hit@5 (84/90).
 Headings increased MRR@10 in 20 of 24 comparisons.
 At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
 
+### Effect of aggregation
+
+Section boundaries and headings gave most of the gain. Mean MRR@10 was 0.648 for Flat, 0.729 for sections alone and 0.782 for sections with headings.
+All 64 parent sections lack text. The upward pass alone moved the first correct result in the top ten only once, from rank 8 to 9.
+Across 1,440 searches with and without headings, the downward pass added 15 hits and lost 8.
+Mean Hit@5 rose from 0.895 to 0.900. Mean MRR@10 rose from 0.755 to 0.759.
+
+Run `cargo run --locked --bin aggregation` to compare zero, one and two passes on the same vectors.
+See the scores and rankings in `data/runs/aggregation/`.
+
 ## Error analysis
 
 ### [classes-local-07](data/questions/classes/local.json#L44-L50) · Heading context
