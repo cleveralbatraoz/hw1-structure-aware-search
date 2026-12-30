@@ -4,3 +4,11 @@ parent_weight = 0.90
 [[corpora]]
 id = "classes"
 chapters = [11, 12]
+
+[[corpora]]
+id = "templates"
+chapters = [13]
+
+[[corpora]]
+id = "concurrency"
+chapters = [33]

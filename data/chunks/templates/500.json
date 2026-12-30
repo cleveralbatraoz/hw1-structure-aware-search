@@ -1,0 +1,1933 @@
+{
+  "flat": [
+    {
+      "spans": [
+        {
+          "section_id": "13.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.1",
+          "start": 500,
+          "words": 280
+        },
+        {
+          "section_id": "13.2",
+          "start": 0,
+          "words": 220
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 220,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 720,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 1220,
+          "words": 458
+        },
+        {
+          "section_id": "13.3",
+          "start": 0,
+          "words": 42
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.3",
+          "start": 42,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.3",
+          "start": 542,
+          "words": 492
+        },
+        {
+          "section_id": "13.4.1",
+          "start": 0,
+          "words": 8
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.1",
+          "start": 8,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.1",
+          "start": 508,
+          "words": 170
+        },
+        {
+          "section_id": "13.4.2",
+          "start": 0,
+          "words": 92
+        },
+        {
+          "section_id": "13.4.3",
+          "start": 0,
+          "words": 238
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.3",
+          "start": 238,
+          "words": 271
+        },
+        {
+          "section_id": "13.4.4",
+          "start": 0,
+          "words": 229
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.4",
+          "start": 229,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.4",
+          "start": 729,
+          "words": 69
+        },
+        {
+          "section_id": "13.5.1",
+          "start": 0,
+          "words": 41
+        },
+        {
+          "section_id": "13.5.2.1",
+          "start": 0,
+          "words": 102
+        },
+        {
+          "section_id": "13.5.2.2",
+          "start": 0,
+          "words": 288
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.2",
+          "start": 288,
+          "words": 174
+        },
+        {
+          "section_id": "13.5.2.3",
+          "start": 0,
+          "words": 326
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.3",
+          "start": 326,
+          "words": 259
+        },
+        {
+          "section_id": "13.5.3",
+          "start": 0,
+          "words": 241
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.3",
+          "start": 241,
+          "words": 233
+        },
+        {
+          "section_id": "13.5.4",
+          "start": 0,
+          "words": 267
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.4",
+          "start": 267,
+          "words": 120
+        },
+        {
+          "section_id": "13.5.5",
+          "start": 0,
+          "words": 380
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.5",
+          "start": 380,
+          "words": 84
+        },
+        {
+          "section_id": "13.6",
+          "start": 0,
+          "words": 400
+        },
+        {
+          "section_id": "13.7.1",
+          "start": 0,
+          "words": 16
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.1",
+          "start": 16,
+          "words": 165
+        },
+        {
+          "section_id": "13.7.2.1",
+          "start": 0,
+          "words": 335
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.1",
+          "start": 335,
+          "words": 50
+        },
+        {
+          "section_id": "13.7.2.2",
+          "start": 0,
+          "words": 201
+        },
+        {
+          "section_id": "13.7.2.3",
+          "start": 0,
+          "words": 178
+        },
+        {
+          "section_id": "13.7.2.4",
+          "start": 0,
+          "words": 71
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.4",
+          "start": 71,
+          "words": 6
+        },
+        {
+          "section_id": "13.7.2.5",
+          "start": 0,
+          "words": 130
+        },
+        {
+          "section_id": "13.7.2.6",
+          "start": 0,
+          "words": 46
+        },
+        {
+          "section_id": "13.7.3",
+          "start": 0,
+          "words": 318
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.3",
+          "start": 318,
+          "words": 204
+        },
+        {
+          "section_id": "13.7.4",
+          "start": 0,
+          "words": 296
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.4",
+          "start": 296,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.4",
+          "start": 796,
+          "words": 463
+        },
+        {
+          "section_id": "13.7.5",
+          "start": 0,
+          "words": 37
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.5",
+          "start": 37,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.5",
+          "start": 537,
+          "words": 293
+        },
+        {
+          "section_id": "13.7.6.1",
+          "start": 0,
+          "words": 207
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.1",
+          "start": 207,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.1",
+          "start": 707,
+          "words": 22
+        },
+        {
+          "section_id": "13.7.6.2",
+          "start": 0,
+          "words": 478
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.2",
+          "start": 478,
+          "words": 21
+        },
+        {
+          "section_id": "13.7.6.3",
+          "start": 0,
+          "words": 334
+        },
+        {
+          "section_id": "13.7.6.4",
+          "start": 0,
+          "words": 145
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.4",
+          "start": 145,
+          "words": 241
+        },
+        {
+          "section_id": "13.7.7.1",
+          "start": 0,
+          "words": 142
+        },
+        {
+          "section_id": "13.7.7.2",
+          "start": 0,
+          "words": 117
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.2",
+          "start": 117,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.2",
+          "start": 617,
+          "words": 487
+        },
+        {
+          "section_id": "13.7.7.3",
+          "start": 0,
+          "words": 13
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 13,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 513,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 1013,
+          "words": 188
+        },
+        {
+          "section_id": "13.7.8",
+          "start": 0,
+          "words": 312
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.8",
+          "start": 312,
+          "words": 11
+        },
+        {
+          "section_id": "13.7.9",
+          "start": 0,
+          "words": 183
+        },
+        {
+          "section_id": "13.8.1",
+          "start": 0,
+          "words": 306
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 306,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 806,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 1306,
+          "words": 178
+        },
+        {
+          "section_id": "13.8.2",
+          "start": 0,
+          "words": 322
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.2",
+          "start": 322,
+          "words": 306
+        },
+        {
+          "section_id": "13.8.3.1",
+          "start": 0,
+          "words": 194
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.1",
+          "start": 194,
+          "words": 98
+        },
+        {
+          "section_id": "13.8.3.2",
+          "start": 0,
+          "words": 402
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.2",
+          "start": 402,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.2",
+          "start": 902,
+          "words": 332
+        },
+        {
+          "section_id": "13.8.3.3",
+          "start": 0,
+          "words": 168
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.3",
+          "start": 168,
+          "words": 338
+        },
+        {
+          "section_id": "13.8.3.4",
+          "start": 0,
+          "words": 162
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.4",
+          "start": 162,
+          "words": 128
+        },
+        {
+          "section_id": "13.8.3.5",
+          "start": 0,
+          "words": 83
+        },
+        {
+          "section_id": "13.8.4.1",
+          "start": 0,
+          "words": 289
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.4.1",
+          "start": 289,
+          "words": 244
+        },
+        {
+          "section_id": "13.8.4.2",
+          "start": 0,
+          "words": 256
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.4.2",
+          "start": 256,
+          "words": 215
+        },
+        {
+          "section_id": "13.9.1",
+          "start": 0,
+          "words": 285
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.1",
+          "start": 285,
+          "words": 403
+        },
+        {
+          "section_id": "13.9.2",
+          "start": 0,
+          "words": 97
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 97,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 597,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 1097,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 1597,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 2097,
+          "words": 63
+        },
+        {
+          "section_id": "13.9.3",
+          "start": 0,
+          "words": 437
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.3",
+          "start": 437,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.3",
+          "start": 937,
+          "words": 146
+        },
+        {
+          "section_id": "13.9.4",
+          "start": 0,
+          "words": 354
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 354,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 854,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 1354,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 1854,
+          "words": 269
+        },
+        {
+          "section_id": "13.10.1",
+          "start": 0,
+          "words": 126
+        },
+        {
+          "section_id": "13.10.2",
+          "start": 0,
+          "words": 105
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.2",
+          "start": 105,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.2",
+          "start": 605,
+          "words": 84
+        },
+        {
+          "section_id": "13.10.3.1",
+          "start": 0,
+          "words": 416
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 416,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 916,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 1416,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 1916,
+          "words": 26
+        },
+        {
+          "section_id": "13.10.3.2",
+          "start": 0,
+          "words": 474
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.2",
+          "start": 474,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.2",
+          "start": 974,
+          "words": 418
+        },
+        {
+          "section_id": "13.10.3.3",
+          "start": 0,
+          "words": 82
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.3",
+          "start": 82,
+          "words": 14
+        },
+        {
+          "section_id": "13.10.3.4",
+          "start": 0,
+          "words": 312
+        },
+        {
+          "section_id": "13.10.3.5",
+          "start": 0,
+          "words": 174
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.5",
+          "start": 174,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.5",
+          "start": 674,
+          "words": 282
+        },
+        {
+          "section_id": "13.10.3.6",
+          "start": 0,
+          "words": 218
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 218,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 718,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 1218,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 1718,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 2218,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 2718,
+          "words": 123
+        },
+        {
+          "section_id": "13.10.3.7",
+          "start": 0,
+          "words": 150
+        },
+        {
+          "section_id": "13.10.4",
+          "start": 0,
+          "words": 227
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.4",
+          "start": 227,
+          "words": 364
+        }
+      ]
+    }
+  ],
+  "tree": [
+    {
+      "spans": [
+        {
+          "section_id": "13.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.1",
+          "start": 500,
+          "words": 280
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 1000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.2",
+          "start": 1500,
+          "words": 178
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.3",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.3",
+          "start": 1000,
+          "words": 34
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.1",
+          "start": 500,
+          "words": 178
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.2",
+          "start": 0,
+          "words": 92
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.3",
+          "start": 500,
+          "words": 9
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.4",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.4.4",
+          "start": 500,
+          "words": 298
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.1",
+          "start": 0,
+          "words": 41
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.1",
+          "start": 0,
+          "words": 102
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.2",
+          "start": 0,
+          "words": 462
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.2.3",
+          "start": 500,
+          "words": 85
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.3",
+          "start": 0,
+          "words": 474
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.4",
+          "start": 0,
+          "words": 387
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.5.5",
+          "start": 0,
+          "words": 464
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.6",
+          "start": 0,
+          "words": 400
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.1",
+          "start": 0,
+          "words": 181
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.1",
+          "start": 0,
+          "words": 385
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.2",
+          "start": 0,
+          "words": 201
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.3",
+          "start": 0,
+          "words": 178
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.4",
+          "start": 0,
+          "words": 77
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.5",
+          "start": 0,
+          "words": 130
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.2.6",
+          "start": 0,
+          "words": 46
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.3",
+          "start": 500,
+          "words": 22
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.4",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.4",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.4",
+          "start": 1000,
+          "words": 259
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.5",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.5",
+          "start": 500,
+          "words": 330
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.1",
+          "start": 500,
+          "words": 229
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.2",
+          "start": 0,
+          "words": 499
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.3",
+          "start": 0,
+          "words": 334
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.6.4",
+          "start": 0,
+          "words": 386
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.1",
+          "start": 0,
+          "words": 142
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.2",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.2",
+          "start": 1000,
+          "words": 104
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.7.3",
+          "start": 1000,
+          "words": 201
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.8",
+          "start": 0,
+          "words": 323
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.7.9",
+          "start": 0,
+          "words": 183
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.1",
+          "start": 1000,
+          "words": 484
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.2",
+          "start": 500,
+          "words": 128
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.1",
+          "start": 0,
+          "words": 292
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.2",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.2",
+          "start": 1000,
+          "words": 234
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.3",
+          "start": 500,
+          "words": 6
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.4",
+          "start": 0,
+          "words": 290
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.3.5",
+          "start": 0,
+          "words": 83
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.4.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.4.1",
+          "start": 500,
+          "words": 33
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.8.4.2",
+          "start": 0,
+          "words": 471
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.1",
+          "start": 500,
+          "words": 188
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 1000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 1500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.2",
+          "start": 2000,
+          "words": 160
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.3",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.3",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.3",
+          "start": 1000,
+          "words": 83
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 1000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 1500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.9.4",
+          "start": 2000,
+          "words": 123
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.1",
+          "start": 0,
+          "words": 126
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.2",
+          "start": 500,
+          "words": 189
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 1000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.1",
+          "start": 1500,
+          "words": 442
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.2",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.2",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.2",
+          "start": 1000,
+          "words": 392
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.3",
+          "start": 0,
+          "words": 96
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.4",
+          "start": 0,
+          "words": 312
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.5",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.5",
+          "start": 500,
+          "words": 456
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 1000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 1500,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 2000,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.6",
+          "start": 2500,
+          "words": 341
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.3.7",
+          "start": 0,
+          "words": 150
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.4",
+          "start": 0,
+          "words": 500
+        }
+      ]
+    },
+    {
+      "spans": [
+        {
+          "section_id": "13.10.4",
+          "start": 500,
+          "words": 91
+        }
+      ]
+    }
+  ]
+}

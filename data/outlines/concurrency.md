@@ -1,0 +1,160 @@
+# C++23 · N4950
+
+Page numbers refer to the printed draft.
+
+- [33 Concurrency support library](https://timsong-cpp.github.io/cppwp/n4950/thread) · p. 1787
+    - [33.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.general) · p. 1787
+    - [33.2 Requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req) · p. 1787
+        - [33.2.1 Template parameter names](https://timsong-cpp.github.io/cppwp/n4950/thread.req.paramname) · p. 1787
+        - [33.2.2 Exceptions](https://timsong-cpp.github.io/cppwp/n4950/thread.req.exception) · p. 1787
+        - [33.2.3 Native handles](https://timsong-cpp.github.io/cppwp/n4950/thread.req.native) · p. 1787
+        - [33.2.4 Timing specifications](https://timsong-cpp.github.io/cppwp/n4950/thread.req.timing) · p. 1787
+        - [33.2.5 Requirements for Cpp17Lockable types](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable) · p. 1788
+            - [33.2.5.1 In general](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.general) · p. 1788
+            - [33.2.5.2 Cpp17BasicLockable requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.basic) · p. 1789
+            - [33.2.5.3 Cpp17Lockable requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.req) · p. 1789
+            - [33.2.5.4 Cpp17TimedLockable requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.timed) · p. 1789
+            - [33.2.5.5 Cpp17SharedLockable requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.shared) · p. 1790
+            - [33.2.5.6 Cpp17SharedTimedLockable requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.shared.timed) · p. 1790
+    - [33.3 Stop tokens](https://timsong-cpp.github.io/cppwp/n4950/thread.stoptoken) · p. 1790
+        - [33.3.1 Introduction](https://timsong-cpp.github.io/cppwp/n4950/thread.stoptoken.intro) · p. 1790
+        - [33.3.2 Header <stop_token> synopsis](https://timsong-cpp.github.io/cppwp/n4950/thread.stoptoken.syn) · p. 1791
+        - [33.3.3 Class stop_token](https://timsong-cpp.github.io/cppwp/n4950/stoptoken) · p. 1791
+            - [33.3.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/stoptoken.general) · p. 1791
+            - [33.3.3.2 Constructors, copy, and assignment](https://timsong-cpp.github.io/cppwp/n4950/stoptoken.cons) · p. 1791
+            - [33.3.3.3 Members](https://timsong-cpp.github.io/cppwp/n4950/stoptoken.mem) · p. 1792
+            - [33.3.3.4 Non-member functions](https://timsong-cpp.github.io/cppwp/n4950/stoptoken.nonmembers) · p. 1792
+        - [33.3.4 Class stop_source](https://timsong-cpp.github.io/cppwp/n4950/stopsource) · p. 1792
+            - [33.3.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/stopsource.general) · p. 1792
+            - [33.3.4.2 Constructors, copy, and assignment](https://timsong-cpp.github.io/cppwp/n4950/stopsource.cons) · p. 1793
+            - [33.3.4.3 Members](https://timsong-cpp.github.io/cppwp/n4950/stopsource.mem) · p. 1794
+            - [33.3.4.4 Non-member functions](https://timsong-cpp.github.io/cppwp/n4950/stopsource.nonmembers) · p. 1794
+        - [33.3.5 Class template stop_callback](https://timsong-cpp.github.io/cppwp/n4950/stopcallback) · p. 1794
+            - [33.3.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/stopcallback.general) · p. 1794
+            - [33.3.5.2 Constructors and destructor](https://timsong-cpp.github.io/cppwp/n4950/stopcallback.cons) · p. 1795
+    - [33.4 Threads](https://timsong-cpp.github.io/cppwp/n4950/thread.threads) · p. 1795
+        - [33.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.threads.general) · p. 1795
+        - [33.4.2 Header <thread> synopsis](https://timsong-cpp.github.io/cppwp/n4950/thread.syn) · p. 1795
+        - [33.4.3 Class thread](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.class) · p. 1796
+            - [33.4.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.class.general) · p. 1796
+            - [33.4.3.2 Class thread::id](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.id) · p. 1796
+            - [33.4.3.3 Constructors](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.constr) · p. 1797
+            - [33.4.3.4 Destructor](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.destr) · p. 1798
+            - [33.4.3.5 Assignment](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.assign) · p. 1798
+            - [33.4.3.6 Members](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.member) · p. 1798
+            - [33.4.3.7 Static members](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.static) · p. 1799
+            - [33.4.3.8 Specialized algorithms](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.algorithm) · p. 1799
+        - [33.4.4 Class jthread](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.class) · p. 1799
+            - [33.4.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.class.general) · p. 1799
+            - [33.4.4.2 Constructors, move, and assignment](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.cons) · p. 1800
+            - [33.4.4.3 Members](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.mem) · p. 1801
+            - [33.4.4.4 Stop token handling](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.stop) · p. 1802
+            - [33.4.4.5 Specialized algorithms](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.special) · p. 1802
+            - [33.4.4.6 Static members](https://timsong-cpp.github.io/cppwp/n4950/thread.jthread.static) · p. 1802
+        - [33.4.5 Namespace this_thread](https://timsong-cpp.github.io/cppwp/n4950/thread.thread.this) · p. 1802
+    - [33.5 Atomic operations](https://timsong-cpp.github.io/cppwp/n4950/atomics) · p. 1803
+        - [33.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/atomics.general) · p. 1803
+        - [33.5.2 Header <atomic> synopsis](https://timsong-cpp.github.io/cppwp/n4950/atomics.syn) · p. 1803
+        - [33.5.3 Type aliases](https://timsong-cpp.github.io/cppwp/n4950/atomics.alias) · p. 1807
+        - [33.5.4 Order and consistency](https://timsong-cpp.github.io/cppwp/n4950/atomics.order) · p. 1807
+        - [33.5.5 Lock-free property](https://timsong-cpp.github.io/cppwp/n4950/atomics.lockfree) · p. 1809
+        - [33.5.6 Waiting and notifying](https://timsong-cpp.github.io/cppwp/n4950/atomics.wait) · p. 1809
+        - [33.5.7 Class template atomic_ref](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.generic) · p. 1810
+            - [33.5.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.generic.general) · p. 1810
+            - [33.5.7.2 Operations](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.ops) · p. 1811
+            - [33.5.7.3 Specializations for integral types](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.int) · p. 1813
+            - [33.5.7.4 Specializations for floating-point types](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.float) · p. 1814
+            - [33.5.7.5 Partial specialization for pointers](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.pointer) · p. 1815
+            - [33.5.7.6 Member operators common to integers and pointers to objects](https://timsong-cpp.github.io/cppwp/n4950/atomics.ref.memop) · p. 1816
+        - [33.5.8 Class template atomic](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.generic) · p. 1816
+            - [33.5.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.generic.general) · p. 1816
+            - [33.5.8.2 Operations on atomic types](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.operations) · p. 1817
+            - [33.5.8.3 Specializations for integers](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.int) · p. 1821
+            - [33.5.8.4 Specializations for floating-point types](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.float) · p. 1823
+            - [33.5.8.5 Partial specialization for pointers](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.pointer) · p. 1825
+            - [33.5.8.6 Member operators common to integers and pointers to objects](https://timsong-cpp.github.io/cppwp/n4950/atomics.types.memop) · p. 1826
+            - [33.5.8.7 Partial specializations for smart pointers](https://timsong-cpp.github.io/cppwp/n4950/util.smartptr.atomic) · p. 1827
+                - [33.5.8.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/util.smartptr.atomic.general) · p. 1827
+                - [33.5.8.7.2 Partial specialization for shared_ptr](https://timsong-cpp.github.io/cppwp/n4950/util.smartptr.atomic.shared) · p. 1827
+                - [33.5.8.7.3 Partial specialization for weak_ptr](https://timsong-cpp.github.io/cppwp/n4950/util.smartptr.atomic.weak) · p. 1829
+        - [33.5.9 Non-member functions](https://timsong-cpp.github.io/cppwp/n4950/atomics.nonmembers) · p. 1832
+        - [33.5.10 Flag type and operations](https://timsong-cpp.github.io/cppwp/n4950/atomics.flag) · p. 1832
+        - [33.5.11 Fences](https://timsong-cpp.github.io/cppwp/n4950/atomics.fences) · p. 1834
+        - [33.5.12 C compatibility](https://timsong-cpp.github.io/cppwp/n4950/stdatomic.h.syn) · p. 1834
+    - [33.6 Mutual exclusion](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex) · p. 1836
+        - [33.6.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.general) · p. 1836
+        - [33.6.2 Header <mutex> synopsis](https://timsong-cpp.github.io/cppwp/n4950/mutex.syn) · p. 1836
+        - [33.6.3 Header <shared_mutex> synopsis](https://timsong-cpp.github.io/cppwp/n4950/shared.mutex.syn) · p. 1837
+        - [33.6.4 Mutex requirements](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.requirements) · p. 1837
+            - [33.6.4.1 In general](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.requirements.general) · p. 1837
+            - [33.6.4.2 Mutex types](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.requirements.mutex) · p. 1837
+                - [33.6.4.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.requirements.mutex.general) · p. 1837
+                - [33.6.4.2.2 Class mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.class) · p. 1838
+                - [33.6.4.2.3 Class recursive_mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.mutex.recursive) · p. 1839
+            - [33.6.4.3 Timed mutex types](https://timsong-cpp.github.io/cppwp/n4950/thread.timedmutex.requirements) · p. 1839
+                - [33.6.4.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.timedmutex.requirements.general) · p. 1839
+                - [33.6.4.3.2 Class timed_mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.timedmutex.class) · p. 1840
+                - [33.6.4.3.3 Class recursive_timed_mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.timedmutex.recursive) · p. 1841
+            - [33.6.4.4 Shared mutex types](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedmutex.requirements) · p. 1841
+                - [33.6.4.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedmutex.requirements.general) · p. 1841
+                - [33.6.4.4.2 Class shared_mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedmutex.class) · p. 1842
+            - [33.6.4.5 Shared timed mutex types](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedtimedmutex.requirements) · p. 1843
+                - [33.6.4.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedtimedmutex.requirements.general) · p. 1843
+                - [33.6.4.5.2 Class shared_timed_mutex](https://timsong-cpp.github.io/cppwp/n4950/thread.sharedtimedmutex.class) · p. 1844
+        - [33.6.5 Locks](https://timsong-cpp.github.io/cppwp/n4950/thread.lock) · p. 1844
+            - [33.6.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.general) · p. 1844
+            - [33.6.5.2 Class template lock_guard](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.guard) · p. 1845
+            - [33.6.5.3 Class template scoped_lock](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.scoped) · p. 1845
+            - [33.6.5.4 Class template unique_lock](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique) · p. 1846
+                - [33.6.5.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique.general) · p. 1846
+                - [33.6.5.4.2 Constructors, destructor, and assignment](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique.cons) · p. 1847
+                - [33.6.5.4.3 Locking](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique.locking) · p. 1848
+                - [33.6.5.4.4 Modifiers](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique.mod) · p. 1849
+                - [33.6.5.4.5 Observers](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.unique.obs) · p. 1849
+            - [33.6.5.5 Class template shared_lock](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared) · p. 1849
+                - [33.6.5.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared.general) · p. 1849
+                - [33.6.5.5.2 Constructors, destructor, and assignment](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared.cons) · p. 1850
+                - [33.6.5.5.3 Locking](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared.locking) · p. 1851
+                - [33.6.5.5.4 Modifiers](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared.mod) · p. 1852
+                - [33.6.5.5.5 Observers](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.shared.obs) · p. 1853
+        - [33.6.6 Generic locking algorithms](https://timsong-cpp.github.io/cppwp/n4950/thread.lock.algorithm) · p. 1853
+        - [33.6.7 Call once](https://timsong-cpp.github.io/cppwp/n4950/thread.once) · p. 1853
+            - [33.6.7.1 Struct once_flag](https://timsong-cpp.github.io/cppwp/n4950/thread.once.onceflag) · p. 1853
+            - [33.6.7.2 Function call_once](https://timsong-cpp.github.io/cppwp/n4950/thread.once.callonce) · p. 1854
+    - [33.7 Condition variables](https://timsong-cpp.github.io/cppwp/n4950/thread.condition) · p. 1854
+        - [33.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.condition.general) · p. 1854
+        - [33.7.2 Header <condition_variable> synopsis](https://timsong-cpp.github.io/cppwp/n4950/condition.variable.syn) · p. 1855
+        - [33.7.3 Non-member functions](https://timsong-cpp.github.io/cppwp/n4950/thread.condition.nonmember) · p. 1855
+        - [33.7.4 Class condition_variable](https://timsong-cpp.github.io/cppwp/n4950/thread.condition.condvar) · p. 1855
+        - [33.7.5 Class condition_variable_any](https://timsong-cpp.github.io/cppwp/n4950/thread.condition.condvarany) · p. 1858
+            - [33.7.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.condition.condvarany.general) · p. 1858
+            - [33.7.5.2 Noninterruptible waits](https://timsong-cpp.github.io/cppwp/n4950/thread.condvarany.wait) · p. 1859
+            - [33.7.5.3 Interruptible waits](https://timsong-cpp.github.io/cppwp/n4950/thread.condvarany.intwait) · p. 1861
+    - [33.8 Semaphore](https://timsong-cpp.github.io/cppwp/n4950/thread.sema) · p. 1862
+        - [33.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.sema.general) · p. 1862
+        - [33.8.2 Header <semaphore> synopsis](https://timsong-cpp.github.io/cppwp/n4950/semaphore.syn) · p. 1862
+        - [33.8.3 Class template counting_semaphore](https://timsong-cpp.github.io/cppwp/n4950/thread.sema.cnt) · p. 1862
+    - [33.9 Coordination types](https://timsong-cpp.github.io/cppwp/n4950/thread.coord) · p. 1863
+        - [33.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.coord.general) · p. 1863
+        - [33.9.2 Latches](https://timsong-cpp.github.io/cppwp/n4950/thread.latch) · p. 1863
+            - [33.9.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.latch.general) · p. 1863
+            - [33.9.2.2 Header <latch> synopsis](https://timsong-cpp.github.io/cppwp/n4950/latch.syn) · p. 1864
+            - [33.9.2.3 Class latch](https://timsong-cpp.github.io/cppwp/n4950/thread.latch.class) · p. 1864
+        - [33.9.3 Barriers](https://timsong-cpp.github.io/cppwp/n4950/thread.barrier) · p. 1865
+            - [33.9.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/thread.barrier.general) · p. 1865
+            - [33.9.3.2 Header <barrier> synopsis](https://timsong-cpp.github.io/cppwp/n4950/barrier.syn) · p. 1865
+            - [33.9.3.3 Class template barrier](https://timsong-cpp.github.io/cppwp/n4950/thread.barrier.class) · p. 1865
+    - [33.10 Futures](https://timsong-cpp.github.io/cppwp/n4950/futures) · p. 1867
+        - [33.10.1 Overview](https://timsong-cpp.github.io/cppwp/n4950/futures.overview) · p. 1867
+        - [33.10.2 Header <future> synopsis](https://timsong-cpp.github.io/cppwp/n4950/future.syn) · p. 1867
+        - [33.10.3 Error handling](https://timsong-cpp.github.io/cppwp/n4950/futures.errors) · p. 1868
+        - [33.10.4 Class future_error](https://timsong-cpp.github.io/cppwp/n4950/futures.future.error) · p. 1868
+        - [33.10.5 Shared state](https://timsong-cpp.github.io/cppwp/n4950/futures.state) · p. 1869
+        - [33.10.6 Class template promise](https://timsong-cpp.github.io/cppwp/n4950/futures.promise) · p. 1870
+        - [33.10.7 Class template future](https://timsong-cpp.github.io/cppwp/n4950/futures.unique.future) · p. 1872
+        - [33.10.8 Class template shared_future](https://timsong-cpp.github.io/cppwp/n4950/futures.shared.future) · p. 1874
+        - [33.10.9 Function template async](https://timsong-cpp.github.io/cppwp/n4950/futures.async) · p. 1877
+        - [33.10.10 Class template packaged_task](https://timsong-cpp.github.io/cppwp/n4950/futures.task) · p. 1878
+            - [33.10.10.1 General](https://timsong-cpp.github.io/cppwp/n4950/futures.task.general) · p. 1878
+            - [33.10.10.2 Member functions](https://timsong-cpp.github.io/cppwp/n4950/futures.task.members) · p. 1879
+            - [33.10.10.3 Globals](https://timsong-cpp.github.io/cppwp/n4950/futures.task.nonmembers) · p. 1880

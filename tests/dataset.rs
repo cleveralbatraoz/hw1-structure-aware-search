@@ -1,5 +1,31 @@
-use section_search::experiment::Experiment;
+use section_search::{
+    experiment::{Experiment, Settings},
+    model::MODELS,
+};
 use std::{collections::BTreeSet, path::Path};
+
+#[test]
+fn include_each_corpus_in_the_standard_run() {
+    let config = Settings::load().unwrap();
+    let corpora: Vec<_> = config
+        .corpora
+        .iter()
+        .map(|c| (c.id.as_str(), c.chapters.as_slice()))
+        .collect();
+    for corpus in [
+        ("classes", &[11, 12][..]),
+        ("templates", &[13][..]),
+        ("concurrency", &[33][..]),
+    ] {
+        assert!(corpora.contains(&corpus));
+    }
+    for size in [32, 96, 192, 500] {
+        assert!(config.words_per_chunk.iter().any(|n| n.get() == size));
+    }
+    for id in ["bge-m3", "multilingual-e5-small"] {
+        assert!(MODELS.iter().any(|model| model.id() == id));
+    }
+}
 
 #[test]
 #[ignore = "Requires the N4950 sources"]
@@ -8,6 +34,7 @@ fn verify_all_questions() {
     let mut ids = BTreeSet::new();
     let mut texts = BTreeSet::new();
     for experiment in experiments {
+        assert_eq!(experiment.questions.len(), 30);
         for question in experiment.questions {
             assert!(ids.insert(question.id));
             assert!(texts.insert(question.question));

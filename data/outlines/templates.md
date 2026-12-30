@@ -1,0 +1,75 @@
+# C++23 · N4950
+
+Page numbers refer to the printed draft.
+
+- [13 Templates](https://timsong-cpp.github.io/cppwp/n4950/temp) · p. 364
+    - [13.1 Preamble](https://timsong-cpp.github.io/cppwp/n4950/temp.pre) · p. 364
+    - [13.2 Template parameters](https://timsong-cpp.github.io/cppwp/n4950/temp.param) · p. 365
+    - [13.3 Names of template specializations](https://timsong-cpp.github.io/cppwp/n4950/temp.names) · p. 369
+    - [13.4 Template arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.arg) · p. 372
+        - [13.4.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.arg.general) · p. 372
+        - [13.4.2 Template type arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.arg.type) · p. 374
+        - [13.4.3 Template non-type arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.arg.nontype) · p. 374
+        - [13.4.4 Template template arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.arg.template) · p. 376
+    - [13.5 Template constraints](https://timsong-cpp.github.io/cppwp/n4950/temp.constr) · p. 377
+        - [13.5.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.general) · p. 377
+        - [13.5.2 Constraints](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.constr) · p. 377
+            - [13.5.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.constr.general) · p. 377
+            - [13.5.2.2 Logical operations](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.op) · p. 378
+            - [13.5.2.3 Atomic constraints](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.atomic) · p. 379
+        - [13.5.3 Constrained declarations](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.decl) · p. 380
+        - [13.5.4 Constraint normalization](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.normal) · p. 381
+        - [13.5.5 Partial ordering by constraints](https://timsong-cpp.github.io/cppwp/n4950/temp.constr.order) · p. 382
+    - [13.6 Type equivalence](https://timsong-cpp.github.io/cppwp/n4950/temp.type) · p. 382
+    - [13.7 Template declarations](https://timsong-cpp.github.io/cppwp/n4950/temp.decls) · p. 383
+        - [13.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.decls.general) · p. 383
+        - [13.7.2 Class templates](https://timsong-cpp.github.io/cppwp/n4950/temp.class) · p. 384
+            - [13.7.2.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.class.general) · p. 384
+            - [13.7.2.2 Member functions of class templates](https://timsong-cpp.github.io/cppwp/n4950/temp.mem.func) · p. 385
+            - [13.7.2.3 Deduction guides](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.guide) · p. 385
+            - [13.7.2.4 Member classes of class templates](https://timsong-cpp.github.io/cppwp/n4950/temp.mem.class) · p. 386
+            - [13.7.2.5 Static data members of class templates](https://timsong-cpp.github.io/cppwp/n4950/temp.static) · p. 386
+            - [13.7.2.6 Enumeration members of class templates](https://timsong-cpp.github.io/cppwp/n4950/temp.mem.enum) · p. 387
+        - [13.7.3 Member templates](https://timsong-cpp.github.io/cppwp/n4950/temp.mem) · p. 387
+        - [13.7.4 Variadic templates](https://timsong-cpp.github.io/cppwp/n4950/temp.variadic) · p. 388
+        - [13.7.5 Friends](https://timsong-cpp.github.io/cppwp/n4950/temp.friend) · p. 391
+        - [13.7.6 Partial specialization](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.partial) · p. 393
+            - [13.7.6.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.partial.general) · p. 393
+            - [13.7.6.2 Matching of partial specializations](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.partial.match) · p. 395
+            - [13.7.6.3 Partial ordering of partial specializations](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.partial.order) · p. 396
+            - [13.7.6.4 Members of class template partial specializations](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.partial.member) · p. 396
+        - [13.7.7 Function templates](https://timsong-cpp.github.io/cppwp/n4950/temp.fct) · p. 397
+            - [13.7.7.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.fct.general) · p. 397
+            - [13.7.7.2 Function template overloading](https://timsong-cpp.github.io/cppwp/n4950/temp.over.link) · p. 398
+            - [13.7.7.3 Partial ordering of function templates](https://timsong-cpp.github.io/cppwp/n4950/temp.func.order) · p. 400
+        - [13.7.8 Alias templates](https://timsong-cpp.github.io/cppwp/n4950/temp.alias) · p. 403
+        - [13.7.9 Concept definitions](https://timsong-cpp.github.io/cppwp/n4950/temp.concept) · p. 404
+    - [13.8 Name resolution](https://timsong-cpp.github.io/cppwp/n4950/temp.res) · p. 404
+        - [13.8.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.res.general) · p. 404
+        - [13.8.2 Locally declared names](https://timsong-cpp.github.io/cppwp/n4950/temp.local) · p. 408
+        - [13.8.3 Dependent names](https://timsong-cpp.github.io/cppwp/n4950/temp.dep) · p. 410
+            - [13.8.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.general) · p. 410
+            - [13.8.3.2 Dependent types](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.type) · p. 410
+            - [13.8.3.3 Type-dependent expressions](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.expr) · p. 413
+            - [13.8.3.4 Value-dependent expressions](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.constexpr) · p. 414
+            - [13.8.3.5 Dependent template arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.temp) · p. 415
+        - [13.8.4 Dependent name resolution](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.res) · p. 415
+            - [13.8.4.1 Point of instantiation](https://timsong-cpp.github.io/cppwp/n4950/temp.point) · p. 415
+            - [13.8.4.2 Candidate functions](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.candidate) · p. 416
+    - [13.9 Template instantiation and specialization](https://timsong-cpp.github.io/cppwp/n4950/temp.spec) · p. 418
+        - [13.9.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.spec.general) · p. 418
+        - [13.9.2 Implicit instantiation](https://timsong-cpp.github.io/cppwp/n4950/temp.inst) · p. 420
+        - [13.9.3 Explicit instantiation](https://timsong-cpp.github.io/cppwp/n4950/temp.explicit) · p. 424
+        - [13.9.4 Explicit specialization](https://timsong-cpp.github.io/cppwp/n4950/temp.expl.spec) · p. 426
+    - [13.10 Function template specializations](https://timsong-cpp.github.io/cppwp/n4950/temp.fct.spec) · p. 431
+        - [13.10.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.fct.spec.general) · p. 431
+        - [13.10.2 Explicit template argument specification](https://timsong-cpp.github.io/cppwp/n4950/temp.arg.explicit) · p. 431
+        - [13.10.3 Template argument deduction](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct) · p. 433
+            - [13.10.3.1 General](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.general) · p. 433
+            - [13.10.3.2 Deducing template arguments from a function call](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.call) · p. 437
+            - [13.10.3.3 Deducing template arguments taking the address of a function template](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.funcaddr) · p. 440
+            - [13.10.3.4 Deducing conversion function template arguments](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.conv) · p. 441
+            - [13.10.3.5 Deducing template arguments during partial ordering](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.partial) · p. 441
+            - [13.10.3.6 Deducing template arguments from a type](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.type) · p. 443
+            - [13.10.3.7 Deducing template arguments from a function declaration](https://timsong-cpp.github.io/cppwp/n4950/temp.deduct.decl) · p. 449
+        - [13.10.4 Overload resolution](https://timsong-cpp.github.io/cppwp/n4950/temp.over) · p. 449

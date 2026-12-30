@@ -45,6 +45,9 @@
 
 - Keep the source files unchanged.
 - Select complete chapters in the configuration.
+- Include all three corpora in each standard run.
+- Use chapters 11 and 12 together. Use chapters 13 and 33 as separate corpora.
+- Use 10 local, 10 hierarchical, and 10 cross-reference questions per corpus.
 - Keep each corpus, its questions, and its vectors separate.
 - Give each corpus the same weight. Calculate the mean before you round the scores.
 - Run all three search methods with BGE-M3 and multilingual-e5-small.
