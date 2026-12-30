@@ -20,10 +20,23 @@ Each corpus has a separate index and 30 [questions](data/questions). Each set ha
 
 ## Methods
 
-- **Flat.** Split the full text at the word limit. Give each source section the best cosine score of its chunks.
-- **Tree.** Split each section separately. Keep its best chunk score.
-  From the leaves up, raise each parent score to at least 90% of the mean of its two best child scores.
-- **Tree + headings.** Add the full heading path before each tree chunk. Use the same rule for parent scores.
+- **Flat.** Split the full text at the word limit. Give each section the highest cosine score of its chunks.
+- **Tree.** Split each section separately. Calculate section scores from the leaves to the root.
+- **Tree + headings.** Add the full heading path to each tree chunk before encoding.
+
+Both tree methods use the same [aggregation rule](src/search.rs).
+For section $s$, let $D(s)$ be the highest cosine score of its own chunks.
+Let $M(s)$ be the mean of the two highest scores among its immediate children.
+If only one child has a score, use that score.
+
+$$
+S(s) = \max\left(D(s),\; 0.90 \times M(s)\right)
+$$
+
+Omit $D(s)$ if the section has no chunks. Omit the second term if $M(s)$ is missing or nonpositive.
+Skip sections with no score.
+
+Each method returns ten unique `section_id` values in descending score order.
 
 ## Results
 
