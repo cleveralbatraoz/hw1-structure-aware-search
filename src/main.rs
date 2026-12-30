@@ -32,10 +32,7 @@ fn main() -> Result<()> {
     } else {
         let results = comparison::evaluate(data, &MODELS)?;
         results.save(&data.join("runs"))?;
-        println!(
-            "Hit@5 / MRR@10\n\n## Mean across corpora\n\n{}",
-            report::table(&results.mean)
-        );
+        println!("## Mean across corpora\n\n{}", report::table(&results.mean));
         for (id, rows) in &results.corpora {
             println!("## {id}\n\n{}", report::table(rows));
         }

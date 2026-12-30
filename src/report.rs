@@ -148,13 +148,13 @@ pub fn table(results: &[Summary]) -> String {
     let mut sorted: Vec<_> = results.iter().filter(|r| r.group == "All").collect();
     sorted.sort_by_key(|row| row.width);
     let mut text = String::from(
-        "| Words | Model | Flat | Tree | Tree + headings |\n\
-         | ---: | --- | ---: | ---: | ---: |\n",
+        "| Words | Model | Flat Hit@5 | Flat MRR@10 | Tree Hit@5 | Tree MRR@10 | Tree + headings Hit@5 | Tree + headings MRR@10 |\n\
+         | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n",
     );
     for row in sorted {
         text.push_str(&format!("| {} | {} |", row.width, row.label));
         for (hit, mrr) in row.scores {
-            text.push_str(&format!(" {hit:.3} / {mrr:.3} |"));
+            text.push_str(&format!(" {hit:.3} | {mrr:.3} |"));
         }
         text.push('\n');
     }
@@ -210,12 +210,12 @@ mod tests {
         .concat();
         assert_eq!(
             table(&results),
-            "| Words | Model | Flat | Tree | Tree + headings |\n\
-             | ---: | --- | ---: | ---: | ---: |\n\
-             | 32 | E5 Small | 0.000 / 0.000 | 1.000 / 0.500 | 1.000 / 1.000 |\n\
-             | 32 | BGE-M3 | 0.000 / 0.000 | 1.000 / 0.500 | 1.000 / 1.000 |\n\
-             | 96 | E5 Small | 0.000 / 0.000 | 1.000 / 0.500 | 1.000 / 1.000 |\n\
-             | 96 | BGE-M3 | 0.000 / 0.000 | 1.000 / 0.500 | 1.000 / 1.000 |\n"
+            "| Words | Model | Flat Hit@5 | Flat MRR@10 | Tree Hit@5 | Tree MRR@10 | Tree + headings Hit@5 | Tree + headings MRR@10 |\n\
+             | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |\n\
+             | 32 | E5 Small | 0.000 | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 |\n\
+             | 32 | BGE-M3 | 0.000 | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 |\n\
+             | 96 | E5 Small | 0.000 | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 |\n\
+             | 96 | BGE-M3 | 0.000 | 0.000 | 1.000 | 0.500 | 1.000 | 1.000 |\n"
         );
     }
 

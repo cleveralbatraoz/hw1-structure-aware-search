@@ -27,19 +27,19 @@ Each corpus has a separate index and 30 [questions](data/questions). Each set ha
 
 ## Results
 
-Each cell shows [mean Hit@5 / MRR@10](data/metrics/mean.csv). Each corpus has equal weight.
+Each corpus has equal weight in the [mean scores](data/metrics/mean.csv).
 Only the first correct section counts. A question with no correct section in the first ten results gets zero.
 
-| Words | Model | Flat | Tree | Tree + headings |
-| ---: | --- | ---: | ---: | ---: |
-| 32 | BGE-M3 | 0.878 / 0.678 | 0.889 / 0.721 | 0.922 / 0.821 |
-| 32 | E5 Small | 0.922 / 0.733 | 0.878 / 0.688 | 0.933 / 0.817 |
-| 96 | BGE-M3 | 0.856 / 0.733 | 0.900 / 0.772 | 0.944 / 0.847 |
-| 96 | E5 Small | 0.900 / 0.715 | 0.900 / 0.785 | 0.944 / 0.826 |
-| 192 | BGE-M3 | 0.867 / 0.727 | 0.922 / 0.775 | 0.878 / 0.786 |
-| 192 | E5 Small | 0.822 / 0.680 | 0.856 / 0.691 | 0.900 / 0.758 |
-| 500 | BGE-M3 | 0.767 / 0.544 | 0.889 / 0.745 | 0.911 / 0.771 |
-| 500 | E5 Small | 0.678 / 0.472 | 0.833 / 0.688 | 0.856 / 0.708 |
+| Words | Model | Flat Hit@5 | Flat MRR@10 | Tree Hit@5 | Tree MRR@10 | Tree + headings Hit@5 | Tree + headings MRR@10 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | BGE-M3 | 0.878 | 0.678 | 0.889 | 0.721 | 0.922 | 0.821 |
+| 32 | E5 Small | 0.922 | 0.733 | 0.878 | 0.688 | 0.933 | 0.817 |
+| 96 | BGE-M3 | 0.856 | 0.733 | 0.900 | 0.772 | 0.944 | 0.847 |
+| 96 | E5 Small | 0.900 | 0.715 | 0.900 | 0.785 | 0.944 | 0.826 |
+| 192 | BGE-M3 | 0.867 | 0.727 | 0.922 | 0.775 | 0.878 | 0.786 |
+| 192 | E5 Small | 0.822 | 0.680 | 0.856 | 0.691 | 0.900 | 0.758 |
+| 500 | BGE-M3 | 0.767 | 0.544 | 0.889 | 0.745 | 0.911 | 0.771 |
+| 500 | E5 Small | 0.678 | 0.472 | 0.833 | 0.688 | 0.856 | 0.708 |
 
 Both models gave their highest mean MRR@10 with headings at 96 words.
 Headings increased tree MRR@10 in 19 of 24 comparisons.
