@@ -1,4 +1,4 @@
-use anyhow::{Result, ensure};
+use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
 use std::{collections::BTreeSet, fs, num::NonZeroUsize, path::Path};
 
@@ -6,8 +6,14 @@ use crate::{chunks, corpus, dataset, evaluation};
 use crate::{chunks::Chunks, domain::Section, evaluation::Question, model::EmbeddingModel};
 
 #[derive(Deserialize)]
-pub struct Settings {
+pub struct Corpus {
+    pub id: String,
     pub chapters: Vec<usize>,
+}
+
+#[derive(Deserialize)]
+pub struct Settings {
+    pub corpora: Vec<Corpus>,
     pub words_per_chunk: Vec<NonZeroUsize>,
     pub parent_weight: f32,
 }
@@ -19,6 +25,21 @@ impl Settings {
 
     fn parse(text: &str) -> Result<Self> {
         let config: Self = toml::from_str(text)?;
+        ensure!(!config.corpora.is_empty(), "Specify at least one corpus");
+        let mut ids = BTreeSet::new();
+        for corpus in &config.corpora {
+            let id = &corpus.id;
+            ensure!(id != "mean", "The mean report uses this ID");
+            ensure!(
+                !id.is_empty()
+                    && id
+                        .bytes()
+                        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-'),
+                "Invalid corpus ID {id}"
+            );
+            ensure!(ids.insert(id), "Duplicate corpus ID {id}");
+            ensure!(!corpus.chapters.is_empty(), "Select chapters for {id}");
+        }
         let sizes = &config.words_per_chunk;
         ensure!(!sizes.is_empty(), "Specify at least one chunk size");
         ensure!(
@@ -34,12 +55,15 @@ impl Settings {
 }
 
 pub struct Experiment {
+    pub id: String,
     pub sections: Vec<Section>,
     pub questions: Vec<Question>,
-    settings: Settings,
+    sizes: Vec<NonZeroUsize>,
+    parent_weight: f32,
 }
 
 pub struct Run<'a> {
+    pub corpus: &'a str,
     pub sections: &'a [Section],
     pub questions: &'a [Question],
     pub width: NonZeroUsize,
@@ -55,25 +79,35 @@ pub struct Inputs<'a, T> {
 }
 
 impl Experiment {
-    pub fn load(data: &Path) -> Result<Self> {
+    pub fn load_all(data: &Path) -> Result<Vec<Self>> {
         let settings = Settings::load()?;
-        let sections = corpus::build(data, &settings.chapters)?;
-        let questions = dataset::load(&data.join("questions"))?;
-        evaluation::validate(&questions, &sections)?;
-        Ok(Self {
-            sections,
-            questions,
-            settings,
-        })
+        settings
+            .corpora
+            .into_iter()
+            .map(|corpus| {
+                let sections = corpus::build(data, &corpus.chapters)?;
+                let questions = dataset::load(&data.join("questions").join(&corpus.id))?;
+                evaluation::validate(&questions, &sections)
+                    .with_context(|| format!("Check questions for {}", corpus.id))?;
+                Ok(Self {
+                    id: corpus.id,
+                    sections,
+                    questions,
+                    sizes: settings.words_per_chunk.clone(),
+                    parent_weight: settings.parent_weight,
+                })
+            })
+            .collect()
     }
 
     pub fn runs(&self) -> impl Iterator<Item = Run<'_>> {
-        self.settings.words_per_chunk.iter().map(|&width| Run {
+        self.sizes.iter().map(|&width| Run {
+            corpus: &self.id,
             sections: &self.sections,
             questions: &self.questions,
             width,
             chunks: chunks::build(&self.sections, width),
-            parent_weight: self.settings.parent_weight,
+            parent_weight: self.parent_weight,
         })
     }
 }
@@ -123,13 +157,29 @@ mod tests {
     fn require_distinct_positive_chunk_sizes() {
         let parse = |sizes: &str| {
             Settings::parse(&format!(
-                "chapters = [1]\nparent_weight = 0.9\nwords_per_chunk = [{sizes}]"
+                "corpora = [{{id='test', chapters=[1]}}]\nparent_weight = 0.9\nwords_per_chunk = [{sizes}]"
             ))
         };
         for sizes in ["", "0", "1, 1", "3, 0", "3, -1"] {
             assert!(parse(sizes).is_err());
         }
         assert!(parse("7, 11").is_ok());
+    }
+
+    #[test]
+    fn keep_corpus_directories_distinct() {
+        let parse = |corpora: &str| {
+            Settings::parse(&format!(
+                "corpora = [{corpora}]\nparent_weight = 0.9\nwords_per_chunk = [1]"
+            ))
+        };
+        let entry = "{id='a', chapters=[1]}";
+        assert!(parse(entry).is_ok());
+        assert!(parse("").is_err());
+        assert!(parse(&format!("{entry}, {entry}")).is_err());
+        assert!(parse("{id='../x', chapters=[1]}").is_err());
+        assert!(parse("{id='mean', chapters=[1]}").is_err());
+        assert!(parse("{id='a', chapters=[]}").is_err());
     }
 
     #[test]
@@ -147,6 +197,7 @@ mod tests {
             })
             .collect();
         let experiment = Experiment {
+            id: "example".into(),
             sections,
             questions: vec![Question {
                 id: "1".into(),
@@ -157,11 +208,8 @@ mod tests {
                 source: None,
                 parent: None,
             }],
-            settings: Settings {
-                chapters: vec![1],
-                words_per_chunk: vec![2.try_into().unwrap()],
-                parent_weight: 0.9,
-            },
+            sizes: vec![2.try_into().unwrap()],
+            parent_weight: 0.9,
         };
         let run = experiment.runs().next().unwrap();
         for model in MODELS {

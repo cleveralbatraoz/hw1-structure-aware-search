@@ -1,3 +1,6 @@
-chapters = [11, 12]
 words_per_chunk = [32, 96, 192, 500]
 parent_weight = 0.90
+
+[[corpora]]
+id = "classes"
+chapters = [11, 12]

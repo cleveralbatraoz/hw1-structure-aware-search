@@ -8,7 +8,7 @@ Compare three search methods with [BGE-M3](https://huggingface.co/BAAI/bge-m3) a
 Test each model at 32, 96, 192 and 500 words per chunk. Use the same 30 [questions](data/questions) in all 24 tests.
 
 The text comes from chapters 11 and 12 of [C++23](https://timsong-cpp.github.io/cppwp/n4950/).
-The program checks all [97 headings](data/outline.md) against [N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf), pages 267–363.
+The program checks all [97 headings](data/outlines/classes.md) against [N4950](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf), pages 267–363.
 
 ## Methods
 
@@ -48,7 +48,7 @@ cargo run --locked
 ```
 
 The first run downloads the sources. Git LFS supplies all [eight vector files](data/vectors).
-See `data/runs/metrics.csv` for all scores and `data/runs/<model>/<words>.json` for the rankings.
+See `data/runs/metrics.csv` for all scores and `data/runs/<corpus>/<model>/<words>.json` for the rankings.
 Run `cargo verify --model` to check the code and results.
 
 To add sizes, edit `words_per_chunk` in [experiment.toml](experiment.toml).

@@ -4,12 +4,13 @@ use section_search::{
     comparison, evaluation::Prediction, experiment::Experiment, model::MODELS, report, vectors,
 };
 
-fn check_json(name: &Path, actual: &impl serde::Serialize) {
-    let saved: serde_json::Value = serde_json::from_slice(&fs::read(name).unwrap()).unwrap();
+fn check_files(actual: &Path, expected: &Path) {
+    let output = fs::read(actual).unwrap();
+    let reference = fs::read(expected).unwrap();
     assert!(
-        saved == serde_json::to_value(actual).unwrap(),
+        output == reference,
         "The run does not match {}",
-        name.display()
+        expected.display()
     );
 }
 
@@ -24,41 +25,70 @@ fn check_rankings(ids: &BTreeSet<&String>, rows: &[Prediction]) {
     }
 }
 
-#[test]
-#[ignore = "Requires the N4950 sources and Git LFS"]
-fn reproduce_all_chunk_sizes_from_saved_vectors() {
-    let data = Path::new("data");
-    let experiment = Experiment::load(data).unwrap();
-    let runs: Vec<_> = experiment.runs().collect();
+fn check_corpus(data: &Path, out: &Path, experiment: &Experiment) {
     let ids: BTreeSet<_> = experiment.sections.iter().map(|s| &s.section_id).collect();
-    let out = tempfile::tempdir().unwrap();
-    let results = comparison::compare(data, out.path(), &runs, &MODELS).unwrap();
-    assert!(include_str!("../README.md").contains(&results.table));
+    let id = &experiment.id;
+    let run_dir = out.join("runs").join(id);
+    let outline = Path::new("outlines").join(format!("{id}.md"));
+    check_files(&out.join(&outline), &data.join(&outline));
+    check_files(
+        &run_dir.join("metrics.csv"),
+        &data.join("metrics").join(format!("{id}.csv")),
+    );
+    let runs: Vec<_> = experiment.runs().collect();
     for run in &runs {
-        let file = data.join("chunks").join(format!("{}.json", run.width));
-        check_json(&file, &run.chunks);
+        let chunks = Path::new("chunks")
+            .join(id)
+            .join(format!("{}.json", run.width));
+        check_files(&out.join(&chunks), &data.join(&chunks));
     }
-    let mut expected = report::HEADER.to_owned();
     for model in MODELS {
-        let dir = out.path().join(model.id());
-        let metrics = data.join("metrics").join(format!("{}.csv", model.id()));
-        let csv = fs::read_to_string(metrics).unwrap();
-        assert_eq!(csv, fs::read_to_string(dir.join("metrics.csv")).unwrap());
-        expected.push_str(csv.strip_prefix(report::HEADER).unwrap());
         let mut queries = None;
         for run in &runs {
-            let path = model.vector_path(data, run.width);
+            let path = model.vector_path(data, id, run.width);
             let saved = vectors::read(&path, model, &run.texts(model)).unwrap();
             let current = run.split(&saved.vectors).unwrap().questions;
             let first = queries.get_or_insert_with(|| current.to_vec());
             assert_eq!(current, first.as_slice());
-            let file = format!("{}.json", run.width);
-            let rows: Vec<Prediction> =
-                serde_json::from_slice(&fs::read(dir.join(&file)).unwrap()).unwrap();
+            let file = Path::new(model.id()).join(format!("{}.json", run.width));
+            let actual = run_dir.join(&file);
+            let expected = Path::new("tests/fixtures").join(id).join(&file);
+            check_files(&actual, &expected);
+            let rows: Vec<Prediction> = serde_json::from_slice(&fs::read(actual).unwrap()).unwrap();
+            assert_eq!(rows.len(), experiment.questions.len());
+            for (row, question) in rows.iter().zip(&experiment.questions) {
+                assert_eq!(row.id, question.id);
+                assert_eq!(row.kind, question.kind);
+                assert_eq!(row.gold, question.gold);
+            }
             check_rankings(&ids, &rows);
-            let fixture = Path::new("tests/fixtures").join(model.id()).join(file);
-            check_json(&fixture, &rows);
         }
     }
-    assert_eq!(results.csv, expected);
+}
+
+#[test]
+#[ignore = "Requires the N4950 sources and Git LFS"]
+fn reproduce_all_corpora_and_sizes_from_saved_vectors() {
+    let data = Path::new("data");
+    let experiments = Experiment::load_all(data).unwrap();
+    let temp = tempfile::tempdir().unwrap();
+    let out = temp.path();
+    let results = comparison::compare(data, out, &experiments, &MODELS).unwrap();
+    results.save(&out.join("runs")).unwrap();
+    let readme = include_str!("../README.md");
+    assert!(readme.contains(&report::table(&results.mean)));
+    check_files(&out.join("runs/mean.csv"), &data.join("metrics/mean.csv"));
+    let mut expected = format!("corpus,{}", report::HEADER);
+    for experiment in &experiments {
+        check_corpus(data, out, experiment);
+        let id = &experiment.id;
+        let metrics = data.join("metrics").join(format!("{id}.csv"));
+        for line in fs::read_to_string(metrics).unwrap().lines().skip(1) {
+            expected.push_str(&format!("{id},{line}\n"));
+        }
+    }
+    assert_eq!(
+        fs::read_to_string(out.join("runs/metrics.csv")).unwrap(),
+        expected
+    );
 }

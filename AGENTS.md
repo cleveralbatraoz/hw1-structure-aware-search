@@ -45,6 +45,8 @@
 
 - Keep the source files unchanged.
 - Select complete chapters in the configuration.
+- Keep each corpus, its questions, and its vectors separate.
+- Give each corpus the same weight. Calculate the mean before you round the scores.
 - Run all three search methods with BGE-M3 and multilingual-e5-small.
 - Test 32, 96, 192, and 500 words per chunk with each model.
 - Report each model and chunk size separately. Use the same questions in each comparison.

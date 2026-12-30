@@ -1,7 +1,7 @@
-use std::{env, fs, path::Path};
+use std::{env, path::Path};
 
 use anyhow::{Result, ensure};
-use section_search::{comparison, corpus, model::MODELS};
+use section_search::{comparison, corpus, model::MODELS, report};
 
 fn export_chapters(data: &Path, args: impl Iterator<Item = String>) -> Result<()> {
     let mut chapters: Vec<usize> = args.map(|s| s.parse()).collect::<Result<_, _>>()?;
@@ -31,8 +31,14 @@ fn main() -> Result<()> {
         export_chapters(data, args)
     } else {
         let results = comparison::evaluate(data, &MODELS)?;
-        fs::write(data.join("runs").join("metrics.csv"), results.csv)?;
-        println!("Hit@5 / MRR@10\n\n{}", results.table);
+        results.save(&data.join("runs"))?;
+        println!(
+            "Hit@5 / MRR@10\n\n## Mean across corpora\n\n{}",
+            report::table(&results.mean)
+        );
+        for (id, rows) in &results.corpora {
+            println!("## {id}\n\n{}", report::table(rows));
+        }
         Ok(())
     }
 }

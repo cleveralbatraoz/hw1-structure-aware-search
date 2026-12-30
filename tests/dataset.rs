@@ -1,13 +1,16 @@
-use section_search::{corpus, dataset, evaluation};
-use std::path::Path;
+use section_search::experiment::Experiment;
+use std::{collections::BTreeSet, path::Path};
 
 #[test]
 #[ignore = "Requires the N4950 sources"]
 fn verify_all_questions() {
-    let data = Path::new("data");
-    let config: toml::Value = toml::from_str(include_str!("../experiment.toml")).unwrap();
-    let chapters: Vec<usize> = config["chapters"].clone().try_into().unwrap();
-    let sections = corpus::build(data, &chapters).unwrap();
-    let questions = dataset::load(&data.join("questions")).unwrap();
-    evaluation::validate(&questions, &sections).unwrap();
+    let experiments = Experiment::load_all(Path::new("data")).unwrap();
+    let mut ids = BTreeSet::new();
+    let mut texts = BTreeSet::new();
+    for experiment in experiments {
+        for question in experiment.questions {
+            assert!(ids.insert(question.id));
+            assert!(texts.insert(question.question));
+        }
+    }
 }

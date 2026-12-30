@@ -6,10 +6,10 @@ fn main() -> Result<()> {
     let data = Path::new("data");
     let names: Vec<_> = env::args().skip(1).collect();
     let models = model::select(&names)?;
-    let experiment = Experiment::load(data)?;
+    let experiments = Experiment::load_all(data)?;
     for model in models {
         let mut cache = Cache::new(data, model);
-        for run in experiment.runs() {
+        for run in experiments.iter().flat_map(Experiment::runs) {
             cache.get(&run)?;
         }
     }

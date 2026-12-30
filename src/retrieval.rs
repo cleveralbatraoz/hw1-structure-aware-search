@@ -118,6 +118,7 @@ mod tests {
             source: None,
         }];
         let experiment = Run {
+            corpus: "example",
             width: 1.try_into().unwrap(),
             chunks: Chunks {
                 flat: chunks(),

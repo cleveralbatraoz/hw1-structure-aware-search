@@ -30,7 +30,7 @@ impl<'a> Cache<'a> {
     }
 
     pub fn get(&mut self, run: &Run<'_>) -> Result<Embeddings> {
-        let path = self.model.vector_path(self.data, run.width);
+        let path = self.model.vector_path(self.data, run.corpus, run.width);
         let texts = run.texts(self.model);
         eprintln!("Check {}", path.display());
         #[cfg(not(feature = "model"))]
@@ -48,10 +48,10 @@ impl<'a> Cache<'a> {
             let (passages, questions) = texts.split_at(start);
             let saved = self.questions.as_ref().is_some_and(|(q, _)| q == questions);
             let rows = vectors::read_or_build(&path, self.model, &texts, || {
-                let mut rows = self.build(&run.width.to_string(), passages)?;
+                let mut rows = self.build(run.corpus, &run.width.to_string(), passages)?;
                 let queries = match &self.questions {
                     Some((_, cached)) if saved => cached,
-                    _ => &self.build("questions", questions)?,
+                    _ => &self.build(run.corpus, "questions", questions)?,
                 };
                 rows.vectors.extend_from_slice(&queries.vectors);
                 rows.truncated.extend_from_slice(&queries.truncated);
@@ -71,13 +71,17 @@ impl<'a> Cache<'a> {
     }
 
     #[cfg(feature = "model")]
-    fn build(&mut self, name: &str, texts: &[String]) -> Result<Embeddings> {
+    fn build(&mut self, corpus: &str, name: &str, texts: &[String]) -> Result<Embeddings> {
         let dir = self
             .data
             .join("checkpoints")
+            .join(corpus)
             .join(self.model.id())
             .join(name);
-        eprintln!("Build vectors for {} ({name}).", self.model.id());
+        eprintln!(
+            "Build vectors for {corpus} with {} ({name}).",
+            self.model.id()
+        );
         crate::checkpoint::encode(&dir, self.model, texts, |batch| {
             if self.encoder.is_none() {
                 self.encoder = Some(crate::encoder::Encoder::load(self.model)?);

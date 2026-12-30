@@ -16,8 +16,9 @@ pub trait EmbeddingModel: Sync {
     #[cfg(feature = "model")]
     fn options(&self) -> fastembed::TextInitOptions;
 
-    fn vector_path(&self, data: &Path, width: NonZeroUsize) -> PathBuf {
+    fn vector_path(&self, data: &Path, corpus: &str, width: NonZeroUsize) -> PathBuf {
         data.join("vectors")
+            .join(corpus)
             .join(self.id())
             .join(format!("{width}.bin"))
     }
