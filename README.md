@@ -45,6 +45,7 @@ Both models gave their highest mean MRR@10 with headings at 96 words.
 Headings increased tree MRR@10 in 19 of 24 comparisons.
 For templates at 96 words, headings reduced the E5 score from 0.882 to 0.850.
 At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
+See the [error analysis](analysis.md) for examples of heading context, token limits and cross-references.
 
 ## Run
 
