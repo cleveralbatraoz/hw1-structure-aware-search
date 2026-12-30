@@ -21,42 +21,49 @@ Each corpus has a separate index and 30 [questions](data/questions). Each set ha
 ## Methods
 
 - **Flat.** Split the full text at the word limit. Give each section the highest cosine score of its chunks.
-- **Tree.** Split each section separately. Calculate section scores from the leaves to the root.
-- **Tree + headings.** Add the full heading path to each tree chunk before encoding.
+- **Tree.** Split each section separately. Score the sections in two passes.
+- **Tree + headings.** Add the full heading path to each tree chunk before encoding. Use the same two passes.
 
-Both tree methods use the same aggregation rule.
-For section $s$, let $D(s)$ be the highest cosine score of its own chunks.
-Let $M(s)$ be the mean of the two highest scores among its immediate children.
+**Upward pass.** Start at the leaves. Let $D(s)$ be the highest cosine score of the chunks in section $s$.
+Let $M(s)$ be the mean of the two highest $U$ scores of its immediate children.
 If only one child has a score, use that score.
 
 $$
-S(s) = \max\left(D(s),\; 0.90 \times M(s)\right)
+U(s) = \max\left(D(s),\; 0.90 \times M(s)\right)
 $$
 
-Omit $D(s)$ if the section has no chunks. Omit the second term if $M(s)$ is missing or nonpositive.
+Omit $D(s)$ for sections without text. Omit the second term if $M(s)$ is missing or nonpositive.
 Skip sections with no score.
+
+**Downward pass.** Set $S(s) = U(s)$ at each root or if the parent has no score.
+Then use the updated score of each parent $p$ to calculate the final score of its child $s$.
+
+$$
+S(s) = 0.80 \times U(s) + 0.20 \times S(p)
+$$
 
 Each method returns ten unique `section_id` values in descending score order.
 
 ## Results
 
 Each corpus has equal weight in the [mean scores](data/metrics/mean.csv).
-Only the first correct section counts. A question with no correct section in the first ten results gets zero.
+Hit@5 counts a hit if a correct section is in the top five.
+MRR@10 averages the reciprocal rank of the first correct section. A miss in the top ten counts as zero.
 
 | Words | Model | Flat Hit@5 | Flat MRR@10 | Tree Hit@5 | Tree MRR@10 | Tree + headings Hit@5 | Tree + headings MRR@10 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 32 | BGE-M3 | 0.856 | 0.669 | 0.878 | 0.715 | 0.900 | 0.807 |
-| 32 | E5 Small | 0.867 | 0.704 | 0.867 | 0.684 | 0.922 | 0.797 |
-| 96 | BGE-M3 | 0.844 | 0.711 | 0.911 | 0.750 | 0.933 | 0.821 |
-| 96 | E5 Small | 0.867 | 0.715 | 0.867 | 0.758 | 0.922 | 0.840 |
-| 192 | BGE-M3 | 0.878 | 0.714 | 0.911 | 0.773 | 0.878 | 0.781 |
-| 192 | E5 Small | 0.800 | 0.667 | 0.889 | 0.692 | 0.889 | 0.751 |
-| 500 | BGE-M3 | 0.733 | 0.533 | 0.911 | 0.762 | 0.911 | 0.749 |
-| 500 | E5 Small | 0.644 | 0.467 | 0.867 | 0.694 | 0.867 | 0.712 |
+| 32 | BGE-M3 | 0.856 | 0.669 | 0.878 | 0.713 | 0.900 | 0.810 |
+| 32 | E5 Small | 0.867 | 0.704 | 0.867 | 0.684 | 0.933 | 0.804 |
+| 96 | BGE-M3 | 0.844 | 0.711 | 0.922 | 0.761 | 0.922 | 0.816 |
+| 96 | E5 Small | 0.867 | 0.715 | 0.889 | 0.758 | 0.933 | 0.848 |
+| 192 | BGE-M3 | 0.878 | 0.714 | 0.922 | 0.768 | 0.867 | 0.785 |
+| 192 | E5 Small | 0.800 | 0.667 | 0.889 | 0.697 | 0.900 | 0.761 |
+| 500 | BGE-M3 | 0.733 | 0.533 | 0.922 | 0.771 | 0.911 | 0.761 |
+| 500 | E5 Small | 0.644 | 0.467 | 0.878 | 0.701 | 0.867 | 0.713 |
 
-Tree + headings gave the best results at 96 words per chunk.
-BGE-M3 had the highest Hit@5 (0.933). E5 Small had the highest MRR@10 (0.840).
-Headings increased tree MRR@10 in 19 of 24 comparisons.
+E5 Small with headings and 96 words had the highest MRR@10 (0.848).
+It tied with the same method at 32 words for the highest Hit@5 (84/90).
+Headings increased MRR@10 in 20 of 24 comparisons.
 At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
 
 ## Error analysis
@@ -70,11 +77,11 @@ Which member functions can match a pointer to a member function when I take the 
 | Method | Rank |
 | --- | ---: |
 | Flat | Miss |
-| Tree | 6 |
+| Tree | 4 |
 | Tree + headings | 1 |
 
 Flat split the key sentence between “member” and “functions”.
-Tree kept the sentence in one chunk. The heading path increased the cosine score of that chunk from 0.589 to 0.709.
+Tree kept the sentence in one chunk. The heading path increased its cosine score from 0.589 to 0.709 before aggregation.
 
 **Possible improvement.** Test a small overlap between adjacent chunks to keep sentences intact at chunk boundaries.
 
@@ -92,7 +99,8 @@ Can a member function template participate in virtual dispatch directly or throu
 
 The first two paragraphs exceeded the E5 limit of 512 tokens.
 For both tree methods, E5 truncated the first chunk before the rules in paragraphs 3 and 4.
-The best flat chunk for this section started in paragraph 3, so both rules fit within the limit.
+The best flat chunk for this section started two words into paragraph 3.
+E5 kept the rest of paragraph 3 and the rule in paragraph 4.
 At [192 words](tests/fixtures/templates/multilingual-e5-small/192.json#L174-L216), all three methods ranked section 13.7.3 first.
 
 **Possible improvement.** Split the text by token count. Allow space for headings, the model prefix and special tokens.

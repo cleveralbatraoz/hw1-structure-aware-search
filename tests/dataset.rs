@@ -7,6 +7,8 @@ use std::{collections::BTreeSet, path::Path};
 #[test]
 fn include_each_corpus_in_the_standard_run() {
     let config = Settings::load().unwrap();
+    assert_eq!(config.aggregation.upward, 0.90);
+    assert_eq!(config.aggregation.downward, 0.20);
     let corpora: Vec<_> = config
         .corpora
         .iter()

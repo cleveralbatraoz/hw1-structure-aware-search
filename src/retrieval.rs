@@ -13,7 +13,7 @@ pub struct Index<'a> {
     sections: &'a [Section],
     chunks: &'a Chunks,
     vectors: Inputs<'a, Vector>,
-    weight: f32,
+    aggregation: search::Weights,
 }
 
 pub struct Rankings {
@@ -28,7 +28,7 @@ impl<'a> Index<'a> {
             sections: run.sections,
             chunks: &run.chunks,
             vectors: run.split(vectors)?,
-            weight: run.parent_weight,
+            aggregation: run.aggregation,
         })
     }
 
@@ -39,7 +39,7 @@ impl<'a> Index<'a> {
                 &self.chunks.tree,
                 vectors,
                 query,
-                self.weight,
+                self.aggregation,
                 10,
             )
         };
@@ -126,7 +126,10 @@ mod tests {
             },
             sections: &sections,
             questions: &questions,
-            parent_weight: 0.9,
+            aggregation: crate::search::Weights {
+                upward: 0.9,
+                downward: 0.2,
+            },
         };
         let vectors = [
             vec![1.0],

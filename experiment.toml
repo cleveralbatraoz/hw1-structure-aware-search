@@ -1,5 +1,5 @@
 words_per_chunk = [32, 96, 192, 500]
-parent_weight = 0.90
+aggregation = { upward = 0.90, downward = 0.20 }
 
 [[corpora]]
 id = "classes"

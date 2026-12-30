@@ -4,6 +4,9 @@ use crate::chunks::Chunk;
 use crate::domain::Section;
 use crate::vectors::{Vector, dot};
 
+mod aggregation;
+pub use aggregation::Weights;
+
 #[derive(Clone, Copy, Debug)]
 struct Match {
     score: f32,
@@ -50,31 +53,6 @@ fn direct<'a>(chunks: &'a [Chunk], vectors: &[Vector], query: &[f32]) -> Scores<
     scores
 }
 
-fn promote<'a>(sections: &'a [Section], scores: &mut Scores<'a>, weight: f32) {
-    for parent in sections.iter().rev().filter(|s| !s.children.is_empty()) {
-        let mut children: Vec<_> = parent
-            .children
-            .iter()
-            .filter_map(|id| scores.get(id.as_str()).map(|m| m.score))
-            .collect();
-        children.sort_unstable_by(|a, b| b.total_cmp(a));
-        children.truncate(2);
-        if !children.is_empty() {
-            let mean = children.iter().sum::<f32>() / children.len() as f32;
-            if mean > 0.0 && weight > 0.0 {
-                add(
-                    scores,
-                    &parent.section_id,
-                    Match {
-                        score: weight * mean,
-                        words: 0,
-                    },
-                );
-            }
-        }
-    }
-}
-
 fn best(sections: &[Section], scores: &Scores, k: usize) -> Vec<String> {
     let mut matches: Vec<_> = sections
         .iter()
@@ -107,19 +85,24 @@ pub fn tree(
     chunks: &[Chunk],
     vectors: &[Vector],
     query: &[f32],
-    weight: f32,
+    weights: Weights,
     k: usize,
 ) -> Vec<String> {
     let mut scores = direct(chunks, vectors, query);
-    promote(sections, &mut scores, weight);
+    aggregation::apply(sections, &mut scores, weights);
     best(sections, &scores, k)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{flat, tree};
+    use super::{Weights, flat, tree};
     use crate::chunks::{Chunk, Span};
     use crate::domain::Section;
+
+    const UPWARD: Weights = Weights {
+        upward: 0.9,
+        downward: 0.0,
+    };
 
     fn section(id: &str, children: &[&str]) -> Section {
         Section {
@@ -177,11 +160,11 @@ mod tests {
         ];
         let vectors = [vec![1.0], vec![0.6], vec![0.1], vec![0.7]];
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], 0.9, 10),
+            tree(&sections, &chunks, &vectors, &[1.], UPWARD, 10),
             ["a", "p", "d", "r", "b", "c"]
         );
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], 0.0, 10),
+            tree(&sections, &chunks, &vectors, &[1.], Weights::default(), 10),
             ["a", "d", "b", "c"]
         );
     }
@@ -196,7 +179,7 @@ mod tests {
         let chunks = [chunk(&[("a", 2)]), chunk(&[("p", 1)]), chunk(&[("b", 2)])];
         let vectors = [vec![0.8], vec![0.95], vec![0.8]];
         assert_eq!(
-            tree(&sections, &chunks, &vectors, &[1.], 0.9, 10),
+            tree(&sections, &chunks, &vectors, &[1.], UPWARD, 10),
             ["p", "b", "a"]
         );
     }
