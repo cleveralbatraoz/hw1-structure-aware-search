@@ -132,7 +132,7 @@ pub fn score(gold: &[String], ranking: &[String]) -> (bool, f64) {
     }
 }
 
-fn means(rows: &[&Prediction], ranking: fn(&Prediction) -> &[String]) -> (f64, f64) {
+pub fn means(rows: &[&Prediction], ranking: fn(&Prediction) -> &[String]) -> (f64, f64) {
     let mut hits = 0;
     let mut sum = 0.0;
     for row in rows {
@@ -148,16 +148,24 @@ pub fn model_report(model: &str, rows: &[Prediction]) -> String {
     format!("### {model}\n\nHit@5 / MRR@10\n\n{}", report(rows))
 }
 
+pub fn groups(rows: &[Prediction]) -> impl Iterator<Item = (&'static str, Vec<&Prediction>)> {
+    std::iter::once(("", "All"))
+        .chain(TYPES)
+        .map(move |(kind, label)| {
+            let group = rows
+                .iter()
+                .filter(|r| kind.is_empty() || r.kind == kind)
+                .collect();
+            (label, group)
+        })
+}
+
 fn report(rows: &[Prediction]) -> String {
     let mut table = String::from(
         "| Type | Questions | Flat | Tree | Tree + headings |\n\
          | --- | ---: | ---: | ---: | ---: |\n",
     );
-    for (kind, label) in std::iter::once(("", "All")).chain(TYPES) {
-        let group: Vec<_> = rows
-            .iter()
-            .filter(|r| kind.is_empty() || r.kind == kind)
-            .collect();
+    for (label, group) in groups(rows) {
         let (fh, fr) = means(&group, |r| &r.baseline);
         let (th, tr) = means(&group, |r| &r.without_headings);
         let (hh, hr) = means(&group, |r| &r.structured);

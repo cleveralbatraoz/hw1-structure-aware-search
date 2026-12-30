@@ -24,6 +24,21 @@ impl Encoder {
         })
     }
 
+    pub fn truncated(&self, texts: &[String]) -> Result<usize> {
+        let tokenizer = &self.runtime.tokenizer;
+        let Some(limit) = tokenizer.get_truncation() else {
+            return Ok(0);
+        };
+        let mut options = tokenizers::EncodeOptions::default();
+        options.truncation = tokenizers::Override::Off;
+        options.padding = tokenizers::Override::Off;
+        let tokens = tokenizer
+            .encode(texts.to_vec(), &options)
+            .wait()
+            .map_err(anyhow::Error::from_boxed)?;
+        Ok(tokens.iter().filter(|t| t.len() > limit.max_length).count())
+    }
+
     pub fn encode(&mut self, texts: &[String]) -> Result<Vec<Vector>> {
         let mut vectors = Vec::with_capacity(texts.len());
         for part in texts.chunks(32) {

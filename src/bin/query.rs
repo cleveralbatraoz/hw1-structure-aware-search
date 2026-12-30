@@ -15,7 +15,7 @@ fn main() -> Result<()> {
     let run = Experiment::load(data)?;
     for model in MODELS {
         let saved = vectors::read(&model.vector_path(data), model, &run.texts(model))?;
-        let (index, _) = Index::split(&run, &saved)?;
+        let index = Index::new(&run, &saved)?;
         let texts: Vec<_> = questions.iter().map(|q| model.query(q)).collect();
         println!("{}", model.id());
         for (text, query) in questions.iter().zip(Encoder::load(model)?.encode(&texts)?) {

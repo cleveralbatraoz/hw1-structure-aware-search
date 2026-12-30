@@ -1,3 +1,4 @@
 chapters = [11, 12]
 words_per_chunk = 96
 parent_weight = 0.90
+sweep_words = [32, 96, 192, 500]

@@ -14,4 +14,5 @@ pub mod retrieval;
 pub mod search;
 #[cfg(feature = "model")]
 mod snapshot;
+pub mod sweep;
 pub mod vectors;

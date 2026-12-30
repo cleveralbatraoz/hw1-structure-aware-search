@@ -44,6 +44,13 @@ Hit@5 / MRR@10
 With headings, both models found a correct section in the first five results for all 30 questions.
 Without headings, tree search did this for 28 questions with BGE-M3 and 27 with E5.
 
+## Chunk size
+
+The [extra runs](data/sweep) use 32, 96, 192 and 500 words per chunk.
+Heading paths increased tree MRR@10 in all eight runs.
+The `truncated` column counts chunks that exceed the model token limit.
+At 500 words, E5 cut all 88 flat chunks and 78 of 133 chunks in each tree method.
+
 ## Run
 
 Install [rustup](https://rustup.rs/) and Git LFS. Run these commands in the project directory.
@@ -57,4 +64,6 @@ cargo run --locked
 The first run downloads the sources. Git LFS supplies the vectors.
 Each run prints the metrics and saves the rankings for each model in `data/runs/`.
 Use `cargo run --locked --features model --bin embed` to rebuild both vector files with ONNX Runtime.
+Use `cargo run --locked --features model --bin sweep` to test the sizes in `experiment.toml`.
+See `data/runs/<model>/metrics.csv` for the scores and `data/vectors/<model>/` for the extra vectors.
 Run `cargo verify` to check the project. Add `--model` to check the model tools too.

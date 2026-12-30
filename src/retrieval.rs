@@ -1,16 +1,18 @@
-use anyhow::{Result, ensure};
+use anyhow::Result;
 
 use crate::{
-    chunks::Chunks, domain::Section, evaluation::Prediction, experiment::Experiment, search,
+    chunks::Chunks,
+    domain::Section,
+    evaluation::Prediction,
+    experiment::{Experiment, Inputs},
+    search,
     vectors::Vector,
 };
 
 pub struct Index<'a> {
     sections: &'a [Section],
     chunks: &'a Chunks,
-    flat: &'a [Vector],
-    tree: &'a [Vector],
-    without_headings: &'a [Vector],
+    vectors: Inputs<'a, Vector>,
     weight: f32,
 }
 
@@ -21,25 +23,13 @@ pub struct Rankings {
 }
 
 impl<'a> Index<'a> {
-    pub fn split(run: &'a Experiment, vectors: &'a [Vector]) -> Result<(Self, &'a [Vector])> {
-        let chunks = &run.chunks;
-        let count = chunks.flat.len() + 2 * chunks.tree.len() + run.questions.len();
-        ensure!(
-            vectors.len() == count,
-            "The vector count differs from the text count"
-        );
-        let (flat, rest) = vectors.split_at(chunks.flat.len());
-        let (tree, rest) = rest.split_at(chunks.tree.len());
-        let (without_headings, queries) = rest.split_at(chunks.tree.len());
-        let index = Self {
+    pub fn new(run: &'a Experiment, vectors: &'a [Vector]) -> Result<Self> {
+        Ok(Self {
             sections: &run.sections,
-            chunks,
-            flat,
-            tree,
-            without_headings,
+            chunks: &run.chunks,
+            vectors: run.split(vectors)?,
             weight: run.parent_weight,
-        };
-        Ok((index, queries))
+        })
     }
 
     pub fn rank(&self, query: &[f32]) -> Rankings {
@@ -54,19 +44,25 @@ impl<'a> Index<'a> {
             )
         };
         Rankings {
-            flat: search::flat(self.sections, &self.chunks.flat, self.flat, query, 10),
-            with_headings: tree(self.tree),
-            without_headings: tree(self.without_headings),
+            flat: search::flat(
+                self.sections,
+                &self.chunks.flat,
+                self.vectors.flat,
+                query,
+                10,
+            ),
+            with_headings: tree(self.vectors.with_headings),
+            without_headings: tree(self.vectors.without_headings),
         }
     }
 }
 
 pub fn run(experiment: &Experiment, vectors: &[Vector]) -> Result<Vec<Prediction>> {
-    let (index, queries) = Index::split(experiment, vectors)?;
+    let index = Index::new(experiment, vectors)?;
     Ok(experiment
         .questions
         .iter()
-        .zip(queries)
+        .zip(index.vectors.questions)
         .map(|(question, query)| {
             let ranks = index.rank(query);
             Prediction {
