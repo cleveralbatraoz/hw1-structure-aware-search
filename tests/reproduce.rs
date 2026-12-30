@@ -67,7 +67,6 @@ fn check_corpus(data: &Path, out: &Path, experiment: &Experiment) {
 }
 
 #[test]
-#[ignore = "Requires the N4950 sources and Git LFS"]
 fn reproduce_all_corpora_and_sizes_from_saved_vectors() {
     let data = Path::new("data");
     let experiments = Experiment::load_all(data).unwrap();

@@ -78,7 +78,7 @@ fn main() -> Result<()> {
         "warnings",
     ])?;
     cargo(&["doc", "--locked", "--no-deps"])?;
-    cargo(&["test", "--locked", "--", "--include-ignored"])?;
+    cargo(&["test", "--locked"])?;
     if env::args().skip(1).any(|arg| arg == "--model") {
         cargo(&[
             "clippy",

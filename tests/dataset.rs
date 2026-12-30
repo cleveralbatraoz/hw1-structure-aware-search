@@ -28,7 +28,6 @@ fn include_each_corpus_in_the_standard_run() {
 }
 
 #[test]
-#[ignore = "Requires the N4950 sources"]
 fn verify_all_questions() {
     let experiments = Experiment::load_all(Path::new("data")).unwrap();
     let mut ids = BTreeSet::new();
