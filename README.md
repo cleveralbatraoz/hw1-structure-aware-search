@@ -129,23 +129,6 @@ None of the methods use this reference to calculate scores.
 **Possible improvement.** Add cross-references to the section tree to form a graph.
 Use the score of each top result to increase the scores of the sections it cites.
 
-### [templates-cross-reference-05](data/questions/templates/cross-reference.json#L34-L41) · Equal scores
-
-The constraint check for a class template name depends on whether its arguments are dependent. Is a non-type argument dependent if its type is fixed but its constant expression is value-dependent?
-
-**Correct section** [13.8.3.5, paragraph 2](https://timsong-cpp.github.io/cppwp/n4950/temp.dep.temp#2) · Both models gave the same ranks.
-
-| Words | Flat rank | Tree rank | Tree + headings rank | Full rankings |
-| ---: | ---: | ---: | ---: | --- |
-| 96 | 1 | 1 | 1 | [BGE-M3](tests/fixtures/templates/bge-m3/96.json#L1045-L1087) · [E5 Small](tests/fixtures/templates/multilingual-e5-small/96.json#L1045-L1087) |
-| 192 | 2 | 1 | 1 | [BGE-M3](tests/fixtures/templates/bge-m3/192.json#L1045-L1087) · [E5 Small](tests/fixtures/templates/multilingual-e5-small/192.json#L1045-L1087) |
-
-At both sizes, the best flat chunk contained the same 68 words from section 13.8.3.5, including the full rule.
-The number of words from section 13.8.3.4 increased from 28 to 124.
-Flat gave both sections the same score and ranked the section with more words in the chunk first.
-
-**Possible improvement.** For equal scores, compare the question with each section's part of the chunk separately.
-
 ## Run
 
 ```sh
