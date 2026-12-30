@@ -24,7 +24,7 @@ Each corpus has a separate index and 30 [questions](data/questions). Each set ha
 - **Tree.** Split each section separately. Calculate section scores from the leaves to the root.
 - **Tree + headings.** Add the full heading path to each tree chunk before encoding.
 
-Both tree methods use the same [aggregation rule](src/search.rs).
+Both tree methods use the same aggregation rule.
 For section $s$, let $D(s)$ be the highest cosine score of its own chunks.
 Let $M(s)$ be the mean of the two highest scores among its immediate children.
 If only one child has a score, use that score.
@@ -99,18 +99,8 @@ What exception guarantees must a custom mutex provide for `lock()` and `unlock()
 
 ## Run
 
-Install [rustup](https://rustup.rs/) and Git LFS. Run these commands in the project directory.
-
 ```sh
 git lfs install --local
 git lfs pull
 cargo run --locked
 ```
-
-The first run downloads the sources. Git LFS supplies all [24 vector files](data/vectors).
-See `data/runs/metrics.csv` for all 72 comparisons and `data/runs/<corpus>/<model>/<words>.json` for the rankings.
-Run `cargo verify --model` to check the code and results.
-
-To add sizes, edit `words_per_chunk` in [experiment.toml](experiment.toml).
-Run `cargo run --locked --features model` to build missing or invalid vectors.
-Repeat the command after an interruption. The program saves each batch of 32 texts.
