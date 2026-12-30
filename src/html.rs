@@ -54,7 +54,7 @@ fn read_section(node: ElementRef, parent: Option<&str>, out: &mut Vec<Section>) 
     let label = field("abbr_ref")?.trim_matches(['[', ']']).to_owned();
     out.push(Section {
         section_id: id.clone(),
-        title: words(&render(heading)),
+        title: words(&render(heading).replace('\u{200b}', "")),
         parent_id: parent.map(str::to_owned),
         url: format!("{HTML}{label}"),
         label,
@@ -231,6 +231,16 @@ mod tests {
         assert_eq!(block.number, Some(1));
         assert_eq!(block.text, "See the next rule.\nint  n;");
         assert_eq!(block.references, ["6.2"]);
+    }
+
+    #[test]
+    fn remove_optional_line_breaks_from_headings_only() {
+        let html = CHAPTER
+            .replace("> Test ", "> Class thread&#x200b;::&#x200b;id ")
+            .replace("int  n;", "a&#x200b;::b");
+        let sections = parse_chapter(&html).unwrap();
+        assert_eq!(sections[1].title, "Class thread::id");
+        assert!(sections[1].blocks[0].text.contains("a\u{200b}::b"));
     }
 
     #[test]
