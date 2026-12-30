@@ -2,7 +2,7 @@
   {
     "id": "templates-cross-reference-01",
     "type": "cross-reference",
-    "question": "A template declaration introduces a deduction guide for a class. Does name lookup find the guide? Which guides does class template argument deduction consider?",
+    "question": "A template declaration introduces a deduction guide for a class. How does the compiler find the guides to consider during class template argument deduction?",
     "gold": ["13.7.2.3"],
     "source": "13.1/2",
     "evidence": ["13.7.2.3/1"]
@@ -50,7 +50,7 @@
   {
     "id": "templates-cross-reference-07",
     "type": "cross-reference",
-    "question": "Partial ordering compares a transformed function template with another template. In a function call, do parameters without corresponding call arguments take part? Which types count for conversion functions?",
+    "question": "Partial ordering compares a transformed function template with another template. Which types does it compare for an ordinary function call versus a conversion function call?",
     "gold": ["13.10.3.5"],
     "source": "13.7.7.3/4",
     "evidence": ["13.10.3.5/3"]

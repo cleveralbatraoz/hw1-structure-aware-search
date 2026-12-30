@@ -2,7 +2,7 @@
   {
     "id": "concurrency-local-01",
     "type": "local",
-    "question": "A stop request is already in effect when I construct a stop_callback. Which thread runs the callback, and when?",
+    "question": "If a stop request is already in effect, must the thread that constructs a stop_callback run it before the constructor returns?",
     "gold": ["33.3.5.2"],
     "evidence": ["33.3.5.2/3"]
   },
@@ -37,28 +37,28 @@
   {
     "id": "concurrency-local-06",
     "type": "local",
-    "question": "In std::try_lock(a, b, c), a.try_lock() succeeds and b.try_lock() returns false. What happens to a and c? Which index does the function return?",
+    "question": "What is the outcome of std::try_lock(a, b, c) if a.try_lock() succeeds but b.try_lock() returns false?",
     "gold": ["33.6.6"],
     "evidence": ["33.6.6/2", "33.6.6/3"]
   },
   {
     "id": "concurrency-local-07",
     "type": "local",
-    "question": "An initializer throws during std::call_once. Who receives the exception? Can another call with the same flag run the initializer again?",
+    "question": "How does an exception from the initializer in std::call_once affect the current and subsequent callers that use the same flag?",
     "gold": ["33.6.7.2"],
     "evidence": ["33.6.7.2/2", "33.6.7.2/3"]
   },
   {
     "id": "concurrency-local-08",
     "type": "local",
-    "question": "With notify_all_at_thread_exit, does the thread unlock the mutex before it destroys its thread-local objects? When does it notify the waiters?",
+    "question": "With notify_all_at_thread_exit, in what order does the thread destroy thread-local objects, unlock the mutex and notify waiters?",
     "gold": ["33.7.3"],
     "evidence": ["33.7.3/2", "33.7.3/3"]
   },
   {
     "id": "concurrency-local-09",
     "type": "local",
-    "question": "Can counting_semaphore::try_acquire() return false when the counter is positive? What happens to the counter in that case?",
+    "question": "Can counting_semaphore::try_acquire() return false without changing a positive counter?",
     "gold": ["33.8.3"],
     "evidence": ["33.8.3/13", "33.8.3/14"]
   },

@@ -74,7 +74,7 @@
   {
     "id": "classes-cross-reference-10",
     "type": "cross-reference",
-    "question": "The unary operator rules treat increment separately. How does a member overload distinguish postfix increment from prefix increment? Which argument does it receive for x++?",
+    "question": "The unary operator rules treat increment separately. How do the arguments to a member operator++ differ between ++x and x++?",
     "gold": ["12.4.7"],
     "source": "12.4.2/1",
     "evidence": ["12.4.7/1"]

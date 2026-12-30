@@ -30,7 +30,7 @@
   {
     "id": "templates-local-05",
     "type": "local",
-    "question": "Can a member function template be virtual? Can one of its specializations override a virtual function of a base class?",
+    "question": "Can a member function template participate in virtual dispatch directly or through a specialization that matches a virtual function of a base class?",
     "gold": ["13.7.3"],
     "evidence": ["13.7.3/3", "13.7.3/4"]
   },
@@ -58,7 +58,7 @@
   {
     "id": "templates-local-09",
     "type": "local",
-    "question": "A better match for a dependent call exists in another translation unit. It has external linkage in an associated namespace. If lookup misses it, is the program valid? Must the compiler report an error?",
+    "question": "A better match for a dependent call exists in another translation unit. It has external linkage in an associated namespace. What diagnostic rule applies if lookup misses that match?",
     "gold": ["13.8.4.2"],
     "evidence": ["13.8.4.2/1"]
   },

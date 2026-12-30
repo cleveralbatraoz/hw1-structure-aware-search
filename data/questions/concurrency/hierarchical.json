@@ -2,7 +2,7 @@
   {
     "id": "concurrency-hierarchical-01",
     "type": "hierarchical",
-    "question": "I construct a stop_source with std::nostopstate. Does it allocate a stop state? What does get_token() return?",
+    "question": "How does the state of a stop_source constructed with std::nostopstate determine what get_token() returns?",
     "parent": "33.3.4",
     "gold": ["33.3.4.2", "33.3.4.3"],
     "evidence": ["33.3.4.2/4", "33.3.4.3/1"]
@@ -10,7 +10,7 @@
   {
     "id": "concurrency-hierarchical-02",
     "type": "hierarchical",
-    "question": "What happens when a joinable std::thread is destroyed? What does a joinable std::jthread do in the same case?",
+    "question": "How do the destructors of std::thread and std::jthread differ when the thread is still joinable?",
     "parent": "33.4",
     "gold": ["33.4.3.4", "33.4.4.2"],
     "evidence": ["33.4.3.4/1", "33.4.4.2/11"]
@@ -18,7 +18,7 @@
   {
     "id": "concurrency-hierarchical-03",
     "type": "hierarchical",
-    "question": "When a std::thread starts, what synchronizes with the start of the worker function? What synchronizes with the return from a successful join()?",
+    "question": "Which synchronization guarantees connect the constructor, worker function and successful join() of a std::thread?",
     "parent": "33.4.3",
     "gold": ["33.4.3.3", "33.4.3.6"],
     "evidence": ["33.4.3.3/6", "33.4.3.6/4"]
@@ -26,7 +26,7 @@
   {
     "id": "concurrency-hierarchical-04",
     "type": "hierarchical",
-    "question": "For atomic<shared_ptr<T>>, when does compare_exchange_strong consider two pointers equivalent? Must deletion of the old object be part of the atomic update?",
+    "question": "How does atomic<shared_ptr<T>>::compare_exchange_strong replace a pointer, from the equivalence test to any deletion of the old object?",
     "parent": "33.5.8.7",
     "gold": ["33.5.8.7.1", "33.5.8.7.2"],
     "evidence": ["33.5.8.7.1/2", "33.5.8.7.2/13", "33.5.8.7.2/15"]
@@ -42,7 +42,7 @@
   {
     "id": "concurrency-hierarchical-06",
     "type": "hierarchical",
-    "question": "I call release() on a unique_lock that owns a mutex. What does it return? Will the destructor still unlock that mutex?",
+    "question": "How can I use the result of unique_lock::release() to unlock an owned mutex after the unique_lock is destroyed?",
     "parent": "33.6.5.4",
     "gold": ["33.6.5.4.4", "33.6.5.4.2"],
     "evidence": ["33.6.5.4.4/2", "33.6.5.4.4/3", "33.6.5.4.2/22"]
@@ -50,7 +50,7 @@
   {
     "id": "concurrency-hierarchical-07",
     "type": "hierarchical",
-    "question": "Which mutex does a default-constructed shared_lock refer to? Which error condition applies if I call lock() on it immediately?",
+    "question": "How does the initial state of a default-constructed shared_lock determine the error from an immediate call to lock()?",
     "parent": "33.6.5.5",
     "gold": ["33.6.5.5.2", "33.6.5.5.3"],
     "evidence": ["33.6.5.5.2/1", "33.6.5.5.3/4"]
@@ -58,7 +58,7 @@
   {
     "id": "concurrency-hierarchical-08",
     "type": "hierarchical",
-    "question": "I want to wait with a custom lock. Which condition variable can I use, and which named requirement must the lock type meet?",
+    "question": "What requirements apply when I choose a condition variable for use with a custom lock?",
     "parent": "33.7",
     "gold": ["33.7.1", "33.7.5.1"],
     "evidence": ["33.7.1/1", "33.7.5.1/1"]
@@ -66,7 +66,7 @@
   {
     "id": "concurrency-hierarchical-09",
     "type": "hierarchical",
-    "question": "Can I reuse a latch or a barrier for successive rounds of work? How does arrive_and_drop() affect the current and later rounds?",
+    "question": "How does a barrier with arrive_and_drop() compare with a latch for repeated rounds of work with fewer participants?",
     "parent": "33.9",
     "gold": ["33.9.2.1", "33.9.3.1", "33.9.3.3"],
     "evidence": ["33.9.2.1/1", "33.9.3.1/1", "33.9.3.3/25"]
@@ -74,7 +74,7 @@
   {
     "id": "concurrency-hierarchical-10",
     "type": "hierarchical",
-    "question": "How does get() return a stored string from future<string> and shared_future<string>? What limits the lifetime of the returned reference?",
+    "question": "How long can I use the result of get() on a future<string> compared with a shared_future<string>?",
     "parent": "33.10",
     "gold": ["33.10.7", "33.10.8"],
     "evidence": ["33.10.7/18", "33.10.8/20"]

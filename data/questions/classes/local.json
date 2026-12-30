@@ -2,7 +2,7 @@
   {
     "id": "classes-local-01",
     "type": "local",
-    "question": "A class declares several prospective destructors. When does the compiler select one, and can it select a deleted destructor?",
+    "question": "When can the compiler select a deleted destructor from several prospective destructors in a class?",
     "gold": ["11.4.7"],
     "evidence": ["11.4.7/4"]
   },
@@ -37,7 +37,7 @@
   {
     "id": "classes-local-06",
     "type": "local",
-    "question": "Can I define operator-> as a static member function? How many non-object parameters can it have?",
+    "question": "What restrictions apply to static membership and non-object parameters when a class overloads operator->?",
     "gold": ["12.4.6"],
     "evidence": ["12.4.6/1"]
   },
