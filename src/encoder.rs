@@ -3,7 +3,7 @@ use fastembed::{AutoDevicePolicy, TextEmbedding};
 
 use crate::{
     model::EmbeddingModel,
-    vectors::{Vector, dot},
+    vectors::{Embeddings, Vector, dot},
 };
 
 pub struct Encoder {
@@ -24,10 +24,10 @@ impl Encoder {
         })
     }
 
-    pub fn truncated(&self, texts: &[String]) -> Result<usize> {
+    pub fn truncation(&self, texts: &[String]) -> Result<Vec<bool>> {
         let tokenizer = &self.runtime.tokenizer;
         let Some(limit) = tokenizer.get_truncation() else {
-            return Ok(0);
+            return Ok(vec![false; texts.len()]);
         };
         let mut options = tokenizers::EncodeOptions::default();
         options.truncation = tokenizers::Override::Off;
@@ -36,22 +36,22 @@ impl Encoder {
             .encode(texts.to_vec(), &options)
             .wait()
             .map_err(anyhow::Error::from_boxed)?;
-        Ok(tokens.iter().filter(|t| t.len() > limit.max_length).count())
+        Ok(tokens.iter().map(|t| t.len() > limit.max_length).collect())
+    }
+
+    pub fn batch(&mut self, texts: &[String]) -> Result<Embeddings> {
+        Ok(Embeddings {
+            truncated: self.truncation(texts)?,
+            vectors: self.encode(texts)?,
+        })
     }
 
     pub fn encode(&mut self, texts: &[String]) -> Result<Vec<Vector>> {
-        let mut vectors = Vec::with_capacity(texts.len());
-        for part in texts.chunks(32) {
-            let batch = self.runtime.embed(part, Some(2))?;
-            ensure!(batch.len() == part.len(), "Missing embeddings");
-            for v in &batch {
-                ensure!(v.len() == self.dimensions, "Incorrect vector size");
-                ensure!((dot(v, v) - 1.0).abs() < 0.001, "Expected a unit vector");
-            }
-            vectors.extend(batch);
-            if texts.len() > 32 {
-                eprintln!("Encoded {} of {} texts.", vectors.len(), texts.len());
-            }
+        let vectors = self.runtime.embed(texts, Some(2))?;
+        ensure!(vectors.len() == texts.len(), "Missing embeddings");
+        for v in &vectors {
+            ensure!(v.len() == self.dimensions, "Incorrect vector size");
+            ensure!((dot(v, v) - 1.0).abs() < 0.001, "Expected a unit vector");
         }
         Ok(vectors)
     }

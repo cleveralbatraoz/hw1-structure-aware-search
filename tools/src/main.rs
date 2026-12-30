@@ -1,4 +1,4 @@
-use std::{env, fs, path::Path, process::Command};
+use std::{env, process::Command};
 
 use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
@@ -25,17 +25,18 @@ fn check_files() -> Result<()> {
         .context("Install Git LFS")?;
     ensure!(output.status.success(), "Cannot list the Git LFS files");
     let list: LfsList = serde_json::from_slice(&output.stdout)?;
-    for entry in fs::read_dir("data/models")? {
-        let manifest = entry?.path();
-        if manifest.extension().is_some_and(|ext| ext == "toml") {
-            let name = manifest.file_stem().context("Missing model name")?;
-            let path = Path::new("data/vectors").join(name).with_extension("bin");
-            ensure!(
-                list.files.iter().any(|file| Path::new(&file.name) == path),
-                "Git LFS must track {}",
-                path.display()
-            );
-        }
+    let vectors = Command::new("git")
+        .args(["ls-files", "-z", "--", "data/vectors"])
+        .output()?;
+    ensure!(
+        vectors.status.success() && !vectors.stdout.is_empty(),
+        "Missing vector files"
+    );
+    for path in std::str::from_utf8(&vectors.stdout)?.split_terminator('\0') {
+        ensure!(
+            list.files.iter().any(|file| file.name == path),
+            "Git LFS must track {path}"
+        );
     }
     for file in list.files {
         ensure!(

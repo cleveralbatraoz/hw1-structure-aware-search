@@ -1,3 +1,6 @@
+pub mod cache;
+#[cfg(any(feature = "model", test))]
+mod checkpoint;
 pub mod chunks;
 pub mod corpus;
 pub mod dataset;

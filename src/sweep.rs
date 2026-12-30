@@ -1,6 +1,7 @@
 use std::num::NonZeroUsize;
 
 use crate::evaluation::{self, Prediction};
+use crate::experiment::Inputs;
 
 pub const HEADER: &str =
     "model,words_per_chunk,method,chunks,truncated,group,questions,hit_at_5,mrr_at_10\n";
@@ -14,6 +15,20 @@ pub struct MethodCounts {
     pub flat: Counts,
     pub without_headings: Counts,
     pub with_headings: Counts,
+}
+
+impl From<Inputs<'_, bool>> for MethodCounts {
+    fn from(inputs: Inputs<'_, bool>) -> Self {
+        let count = |flags: &[bool]| Counts {
+            chunks: flags.len(),
+            truncated: flags.iter().filter(|&&flag| flag).count(),
+        };
+        Self {
+            flat: count(inputs.flat),
+            without_headings: count(inputs.without_headings),
+            with_headings: count(inputs.with_headings),
+        }
+    }
 }
 
 type Ranking = fn(&Prediction) -> &[String];

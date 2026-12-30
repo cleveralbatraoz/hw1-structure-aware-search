@@ -5,4 +5,5 @@ data/runs/
 data/sections.json
 /target/
 /data/model/
+/data/checkpoints/
 /.fastembed_cache/

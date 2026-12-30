@@ -1,4 +1,7 @@
-use std::path::{Path, PathBuf};
+use std::{
+    num::NonZeroUsize,
+    path::{Path, PathBuf},
+};
 
 use anyhow::{Result, ensure};
 
@@ -12,8 +15,10 @@ pub trait EmbeddingModel: Sync {
     #[cfg(feature = "model")]
     fn options(&self) -> fastembed::TextInitOptions;
 
-    fn vector_path(&self, data: &Path) -> PathBuf {
-        data.join("vectors").join(format!("{}.bin", self.id()))
+    fn vector_path(&self, data: &Path, width: NonZeroUsize) -> PathBuf {
+        data.join("vectors")
+            .join(self.id())
+            .join(format!("{width}.bin"))
     }
 }
 

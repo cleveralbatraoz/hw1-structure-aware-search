@@ -22,7 +22,6 @@ required-features = ["model"]
 
 [[bin]]
 name = "sweep"
-required-features = ["model"]
 
 [[bin]]
 name = "check-model"

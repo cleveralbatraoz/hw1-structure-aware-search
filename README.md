@@ -61,9 +61,11 @@ git lfs pull
 cargo run --locked
 ```
 
-The first run downloads the sources. Git LFS supplies the vectors.
-Each run prints the metrics and saves the rankings for each model in `data/runs/`.
-Use `cargo run --locked --features model --bin embed` to rebuild both vector files with ONNX Runtime.
-Use `cargo run --locked --features model --bin sweep` to test the sizes in `experiment.toml`.
-See `data/runs/<model>/metrics.csv` for the scores and `data/vectors/<model>/` for the extra vectors.
-Run `cargo verify` to check the project. Add `--model` to check the model tools too.
+The first run downloads the sources. Git LFS supplies [all eight vector files](data/vectors).
+Run `cargo run --locked --bin sweep` to repeat all sizes without the models.
+See `data/runs/<model>/` for the rankings and `metrics.csv`.
+
+To test new sizes, edit `sweep_words` in `experiment.toml`.
+Run `cargo run --locked --features model --bin sweep` to build only missing or invalid vectors.
+After an interruption, repeat the command. It saves each batch of 32 texts in `data/checkpoints/`.
+Run `cargo verify --model` to check the code and reproduce all scores.

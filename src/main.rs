@@ -2,7 +2,12 @@ use std::{env, fs, path::Path};
 
 use anyhow::{Result, ensure};
 use section_search::{
-    corpus, evaluation, experiment::Experiment, files, model::MODELS, retrieval, vectors,
+    cache::Cache,
+    corpus, evaluation,
+    experiment::{Experiment, Settings},
+    files,
+    model::MODELS,
+    retrieval,
 };
 
 fn export_chapters(data: &Path, args: impl Iterator<Item = String>) -> Result<()> {
@@ -23,14 +28,15 @@ fn export_chapters(data: &Path, args: impl Iterator<Item = String>) -> Result<()
 }
 
 fn evaluate(data: &Path) -> Result<()> {
-    let run = Experiment::load(data)?;
+    let settings = Settings::load()?;
+    let run = Experiment::from_settings(data, &settings)?;
     corpus::save(data, &run.sections)?;
     files::write_json(&data.join("chunks.json"), &run.chunks)?;
     let output = data.join("runs");
     fs::create_dir_all(&output)?;
     for model in MODELS {
-        let vectors = vectors::read(&model.vector_path(data), model, &run.texts(model))?;
-        let rows = retrieval::run(&run, &vectors)?;
+        let saved = Cache::new(data, model).get(&run, settings.words_per_chunk, None)?;
+        let rows = retrieval::run(&run, &saved.vectors)?;
         files::write_json(&output.join(format!("{}.json", model.id())), &rows)?;
         println!("{}", evaluation::model_report(model.id(), &rows));
     }

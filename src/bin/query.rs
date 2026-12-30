@@ -2,7 +2,11 @@ use std::{env, path::Path};
 
 use anyhow::{Result, ensure};
 use section_search::{
-    encoder::Encoder, experiment::Experiment, model::MODELS, retrieval::Index, vectors,
+    cache::Cache,
+    encoder::Encoder,
+    experiment::{Experiment, Settings},
+    model::MODELS,
+    retrieval::Index,
 };
 
 fn main() -> Result<()> {
@@ -12,10 +16,11 @@ fn main() -> Result<()> {
         "Supply at least one question"
     );
     let data = Path::new("data");
-    let run = Experiment::load(data)?;
+    let settings = Settings::load()?;
+    let run = Experiment::from_settings(data, &settings)?;
     for model in MODELS {
-        let saved = vectors::read(&model.vector_path(data), model, &run.texts(model))?;
-        let index = Index::new(&run, &saved)?;
+        let saved = Cache::new(data, model).get(&run, settings.words_per_chunk, None)?;
+        let index = Index::new(&run, &saved.vectors)?;
         let texts: Vec<_> = questions.iter().map(|q| model.query(q)).collect();
         println!("{}", model.id());
         for (text, query) in questions.iter().zip(Encoder::load(model)?.encode(&texts)?) {
