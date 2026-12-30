@@ -1,0 +1,82 @@
+[
+  {
+    "id": "c-C01",
+    "type": "cross-reference",
+    "question": "I keep a stop_token after the last associated stop_source is destroyed. How does an earlier stop request affect stop_possible()?",
+    "gold": ["33.3.3.3"],
+    "source": "33.3.3.1/1",
+    "evidence": ["33.3.3.3/2"]
+  },
+  {
+    "id": "c-C02",
+    "type": "cross-reference",
+    "question": "A stop request wakes a thread in condition_variable_any::wait(lock, token, pred). What determines the return value, and who holds the lock on return?",
+    "gold": ["33.7.5.3"],
+    "source": "33.3.4.3/4",
+    "evidence": ["33.7.5.3/2", "33.7.5.3/3", "33.7.5.3/4"]
+  },
+  {
+    "id": "c-C03",
+    "type": "cross-reference",
+    "question": "The std::thread synopsis lists native_handle_type and native_handle(). Can a portable program assume that both exist and have fixed semantics?",
+    "gold": ["33.2.3"],
+    "source": "33.4.3.1/1",
+    "evidence": ["33.2.3/1"]
+  },
+  {
+    "id": "c-C04",
+    "type": "cross-reference",
+    "question": "An operating system error prevents std::thread::join() from meeting its requirements. What must code() on the resulting system_error match?",
+    "gold": ["33.2.2"],
+    "source": "33.4.3.6/6",
+    "evidence": ["33.2.2/1", "33.2.2/2"]
+  },
+  {
+    "id": "c-C05",
+    "type": "cross-reference",
+    "question": "The clock moves back during sleep_until(). How can this change the wait as measured by a steady clock?",
+    "gold": ["33.2.4"],
+    "source": "33.4.5/4",
+    "evidence": ["33.2.4/4"]
+  },
+  {
+    "id": "c-C06",
+    "type": "cross-reference",
+    "question": "A thread waits on an atomic object through atomic_ref. Which changes to the object make that wait eligible for a later notify_one()?",
+    "gold": ["33.5.6"],
+    "source": "33.5.7.2/25",
+    "evidence": ["33.5.6/4"]
+  },
+  {
+    "id": "c-C07",
+    "type": "cross-reference",
+    "question": "I use a custom mutex with lock_guard. If its lock() throws, can it leave the caller with the lock? Can its unlock() throw?",
+    "gold": ["33.2.5.2"],
+    "source": "33.6.5.2/1",
+    "evidence": ["33.2.5.2/2", "33.2.5.2/5"]
+  },
+  {
+    "id": "c-C08",
+    "type": "cross-reference",
+    "question": "I use scoped_lock with two custom mutexes. May their try_lock() operations block? What must each return if it cannot acquire the lock?",
+    "gold": ["33.2.5.3"],
+    "source": "33.6.5.3/1",
+    "evidence": ["33.2.5.3/2", "33.2.5.3/3", "33.2.5.3/4"]
+  },
+  {
+    "id": "c-C09",
+    "type": "cross-reference",
+    "question": "A promise is destroyed while its shared state is still pending. Which exception and error condition does the abandoned state store for the consumer?",
+    "gold": ["33.10.5"],
+    "source": "33.10.6/8",
+    "evidence": ["33.10.5/7"]
+  },
+  {
+    "id": "c-C10",
+    "type": "cross-reference",
+    "question": "A future from std::async reports deferred when I call wait_for(). What triggers execution of the stored function, and which thread runs it?",
+    "gold": ["33.10.9"],
+    "source": "33.10.7/22",
+    "evidence": ["33.10.9/3"]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "c-H01",
+    "type": "hierarchical",
+    "question": "I construct a stop_source with std::nostopstate. Does it allocate a stop state? What does get_token() return?",
+    "parent": "33.3.4",
+    "gold": ["33.3.4.2", "33.3.4.3"],
+    "evidence": ["33.3.4.2/4", "33.3.4.3/1"]
+  },
+  {
+    "id": "c-H02",
+    "type": "hierarchical",
+    "question": "What happens when a joinable std::thread is destroyed? What does a joinable std::jthread do in the same case?",
+    "parent": "33.4",
+    "gold": ["33.4.3.4", "33.4.4.2"],
+    "evidence": ["33.4.3.4/1", "33.4.4.2/11"]
+  },
+  {
+    "id": "c-H03",
+    "type": "hierarchical",
+    "question": "When a std::thread starts, what synchronizes with the start of the worker function? What synchronizes with the return from a successful join()?",
+    "parent": "33.4.3",
+    "gold": ["33.4.3.3", "33.4.3.6"],
+    "evidence": ["33.4.3.3/6", "33.4.3.6/4"]
+  },
+  {
+    "id": "c-H04",
+    "type": "hierarchical",
+    "question": "For atomic<shared_ptr<T>>, when does compare_exchange_strong consider two pointers equivalent? Must deletion of the old object be part of the atomic update?",
+    "parent": "33.5.8.7",
+    "gold": ["33.5.8.7.1", "33.5.8.7.2"],
+    "evidence": ["33.5.8.7.1/2", "33.5.8.7.2/13", "33.5.8.7.2/15"]
+  },
+  {
+    "id": "c-H05",
+    "type": "hierarchical",
+    "question": "How does fetch_add handle an out-of-range result for atomic<int> and an unrepresentable result for atomic<double>?",
+    "parent": "33.5.8",
+    "gold": ["33.5.8.3", "33.5.8.4"],
+    "evidence": ["33.5.8.3/4", "33.5.8.3/8", "33.5.8.4/4", "33.5.8.4/8"]
+  },
+  {
+    "id": "c-H06",
+    "type": "hierarchical",
+    "question": "I call release() on a unique_lock that owns a mutex. What does it return? Will the destructor still unlock that mutex?",
+    "parent": "33.6.5.4",
+    "gold": ["33.6.5.4.4", "33.6.5.4.2"],
+    "evidence": ["33.6.5.4.4/2", "33.6.5.4.4/3", "33.6.5.4.2/22"]
+  },
+  {
+    "id": "c-H07",
+    "type": "hierarchical",
+    "question": "Which mutex does a default-constructed shared_lock refer to? Which error condition applies if I call lock() on it immediately?",
+    "parent": "33.6.5.5",
+    "gold": ["33.6.5.5.2", "33.6.5.5.3"],
+    "evidence": ["33.6.5.5.2/1", "33.6.5.5.3/4"]
+  },
+  {
+    "id": "c-H08",
+    "type": "hierarchical",
+    "question": "I want to wait with a custom lock. Which condition variable can I use, and which named requirement must the lock type meet?",
+    "parent": "33.7",
+    "gold": ["33.7.1", "33.7.5.1"],
+    "evidence": ["33.7.1/1", "33.7.5.1/1"]
+  },
+  {
+    "id": "c-H09",
+    "type": "hierarchical",
+    "question": "Can I reuse a latch or a barrier for successive rounds of work? How does arrive_and_drop() affect the current and later rounds?",
+    "parent": "33.9",
+    "gold": ["33.9.2.1", "33.9.3.1", "33.9.3.3"],
+    "evidence": ["33.9.2.1/1", "33.9.3.1/1", "33.9.3.3/25"]
+  },
+  {
+    "id": "c-H10",
+    "type": "hierarchical",
+    "question": "How does get() return a stored string from future<string> and shared_future<string>? What limits the lifetime of the returned reference?",
+    "parent": "33.10",
+    "gold": ["33.10.7", "33.10.8"],
+    "evidence": ["33.10.7/18", "33.10.8/20"]
+  }
+]
