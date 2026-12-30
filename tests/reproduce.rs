@@ -1,36 +1,37 @@
 use std::{collections::BTreeSet, fs, path::Path};
 
-use section_search::{evaluation, experiment::Experiment, retrieval, vectors};
+use section_search::{evaluation, experiment::Experiment, model::MODELS, retrieval, vectors};
+
+fn check_json(name: &Path, actual: &impl serde::Serialize) {
+    let saved: serde_json::Value = serde_json::from_slice(&fs::read(name).unwrap()).unwrap();
+    assert!(
+        saved == serde_json::to_value(actual).unwrap(),
+        "The run does not match {}",
+        name.display()
+    );
+}
 
 #[test]
 #[ignore = "Requires the N4950 sources and Git LFS"]
-fn reproduce_the_reference_run() {
-    let run = Experiment::load(Path::new("data")).unwrap();
-    let inputs = run.texts();
-    let vectors = vectors::read(Path::new("data/vectors.bin"), &inputs).unwrap();
-    let rows = retrieval::run(&run, &vectors).unwrap();
+fn reproduce_the_reference_runs() {
+    let data = Path::new("data");
+    let run = Experiment::load(data).unwrap();
     let ids: BTreeSet<_> = run.sections.iter().map(|s| &s.section_id).collect();
-    for row in &rows {
-        for ranking in [&row.baseline, &row.without_headings, &row.structured] {
-            let distinct: BTreeSet<_> = ranking.iter().collect();
-            assert_eq!(ranking.len(), 10);
-            assert_eq!(distinct.len(), 10);
-            assert!(distinct.is_subset(&ids));
+    check_json(&data.join("chunks.json"), &run.chunks);
+    let readme = fs::read_to_string("README.md").unwrap();
+    for model in MODELS {
+        let vectors = vectors::read(&model.vector_path(data), model, &run.texts(model)).unwrap();
+        let rows = retrieval::run(&run, &vectors).unwrap();
+        for row in &rows {
+            for ranking in [&row.baseline, &row.without_headings, &row.structured] {
+                let distinct: BTreeSet<_> = ranking.iter().collect();
+                assert_eq!(ranking.len(), 10);
+                assert_eq!(distinct.len(), 10);
+                assert!(distinct.is_subset(&ids));
+            }
         }
+        let fixture = Path::new("tests/fixtures").join(format!("{}.json", model.id()));
+        check_json(&fixture, &rows);
+        assert!(readme.contains(&evaluation::model_report(model.id(), &rows)));
     }
-    for (name, value) in [
-        (
-            "data/chunks.json",
-            serde_json::to_value(&run.chunks).unwrap(),
-        ),
-        (
-            "tests/fixtures/rankings.json",
-            serde_json::to_value(&rows).unwrap(),
-        ),
-    ] {
-        let saved: serde_json::Value = serde_json::from_slice(&fs::read(name).unwrap()).unwrap();
-        assert!(saved == value, "The run does not match {name}");
-    }
-    let table = evaluation::report(&rows);
-    assert!(fs::read_to_string("README.md").unwrap().contains(&table));
 }

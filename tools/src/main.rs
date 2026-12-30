@@ -1,4 +1,4 @@
-use std::{env, process::Command};
+use std::{env, fs, path::Path, process::Command};
 
 use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
@@ -16,18 +16,27 @@ struct LfsList {
 }
 
 fn check_files() -> Result<()> {
+    let index = Command::new("git").arg("write-tree").output()?;
+    ensure!(index.status.success(), "Cannot read the Git index");
+    let tree = std::str::from_utf8(&index.stdout)?.trim();
     let output = Command::new("git")
-        .args(["lfs", "ls-files", "--json"])
+        .args(["lfs", "ls-files", "--json", tree])
         .output()
         .context("Install Git LFS")?;
     ensure!(output.status.success(), "Cannot list the Git LFS files");
     let list: LfsList = serde_json::from_slice(&output.stdout)?;
-    ensure!(
-        list.files
-            .iter()
-            .any(|file| file.name == "data/vectors.bin"),
-        "Git LFS must track the vectors"
-    );
+    for entry in fs::read_dir("data/models")? {
+        let manifest = entry?.path();
+        if manifest.extension().is_some_and(|ext| ext == "toml") {
+            let name = manifest.file_stem().context("Missing model name")?;
+            let path = Path::new("data/vectors").join(name).with_extension("bin");
+            ensure!(
+                list.files.iter().any(|file| Path::new(&file.name) == path),
+                "Git LFS must track {}",
+                path.display()
+            );
+        }
+    }
     for file in list.files {
         ensure!(
             file.downloaded && file.checkout,

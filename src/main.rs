@@ -1,7 +1,9 @@
 use std::{env, fs, path::Path};
 
 use anyhow::{Result, ensure};
-use section_search::{corpus, evaluation, experiment::Experiment, files, retrieval, vectors};
+use section_search::{
+    corpus, evaluation, experiment::Experiment, files, model::MODELS, retrieval, vectors,
+};
 
 fn export_chapters(data: &Path, args: impl Iterator<Item = String>) -> Result<()> {
     let mut chapters: Vec<usize> = args.map(|s| s.parse()).collect::<Result<_, _>>()?;
@@ -24,12 +26,14 @@ fn evaluate(data: &Path) -> Result<()> {
     let run = Experiment::load(data)?;
     corpus::save(data, &run.sections)?;
     files::write_json(&data.join("chunks.json"), &run.chunks)?;
-    let vectors = vectors::read(&data.join("vectors.bin"), &run.texts())?;
-    let rows = retrieval::run(&run, &vectors)?;
     let output = data.join("runs");
     fs::create_dir_all(&output)?;
-    files::write_json(&output.join("rankings.json"), &rows)?;
-    print!("{}", evaluation::report(&rows));
+    for model in MODELS {
+        let vectors = vectors::read(&model.vector_path(data), model, &run.texts(model))?;
+        let rows = retrieval::run(&run, &vectors)?;
+        files::write_json(&output.join(format!("{}.json", model.id())), &rows)?;
+        println!("{}", evaluation::model_report(model.id(), &rows));
+    }
     Ok(())
 }
 

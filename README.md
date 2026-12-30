@@ -5,7 +5,8 @@
 ITMO · Solution Architecture & AI System Design · HW1
 
 Compare three search methods on 30 [questions](data/questions).
-Use BGE-M3 and chapters 11 and 12 of [C++23 (N4950)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
+Run each comparison with one model, first [BGE-M3](https://huggingface.co/BAAI/bge-m3), then [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small).
+Use chapters 11 and 12 of [C++23 (N4950)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/n4950.pdf).
 The [HTML](https://timsong-cpp.github.io/cppwp/n4950/) supplies the text.
 The program checks all [97 headings](data/outline.md) against the PDF (printed pages 267–363).
 
@@ -18,15 +19,30 @@ The program checks all [97 headings](data/outline.md) against the PDF (printed p
 
 ## Results
 
-| Type | Questions | Flat Hit@5 | Tree Hit@5 | Tree + headings Hit@5 | Flat MRR@10 | Tree MRR@10 | Tree + headings MRR@10 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 30 | 0.867 | 0.933 | 1.000 | 0.805 | 0.789 | 0.915 |
-| Local | 10 | 0.900 | 0.900 | 1.000 | 0.800 | 0.767 | 0.950 |
-| Hierarchical | 10 | 0.800 | 0.900 | 1.000 | 0.827 | 0.835 | 0.920 |
-| Cross-reference | 10 | 0.900 | 1.000 | 1.000 | 0.789 | 0.767 | 0.875 |
+### bge-m3
 
-With headings, tree search found a correct section in the first five results for 30 questions.
-Without headings, it did this for 28. Flat search did this for 26.
+Hit@5 / MRR@10
+
+| Type | Questions | Flat | Tree | Tree + headings |
+| --- | ---: | ---: | ---: | ---: |
+| All | 30 | 0.867 / 0.805 | 0.933 / 0.789 | 1.000 / 0.915 |
+| Local | 10 | 0.900 / 0.800 | 0.900 / 0.767 | 1.000 / 0.950 |
+| Hierarchical | 10 | 0.800 / 0.827 | 0.900 / 0.835 | 1.000 / 0.920 |
+| Cross-reference | 10 | 0.900 / 0.789 | 1.000 / 0.767 | 1.000 / 0.875 |
+
+### multilingual-e5-small
+
+Hit@5 / MRR@10
+
+| Type | Questions | Flat | Tree | Tree + headings |
+| --- | ---: | ---: | ---: | ---: |
+| All | 30 | 0.967 / 0.828 | 0.900 / 0.833 | 1.000 / 0.896 |
+| Local | 10 | 1.000 / 0.792 | 0.700 / 0.664 | 1.000 / 0.870 |
+| Hierarchical | 10 | 1.000 / 0.825 | 1.000 / 0.933 | 1.000 / 0.933 |
+| Cross-reference | 10 | 0.900 / 0.867 | 1.000 / 0.900 | 1.000 / 0.883 |
+
+With headings, both models found a correct section in the first five results for all 30 questions.
+Without headings, tree search did this for 28 questions with BGE-M3 and 27 with E5.
 
 ## Run
 
@@ -39,6 +55,6 @@ cargo run --locked
 ```
 
 The first run downloads the sources. Git LFS supplies the vectors.
-Use `cargo run --locked --features model --bin embed` to rebuild the vectors with ONNX Runtime.
-Each search evaluation prints the metrics and saves the rankings in `data/runs/rankings.json`.
+Each run prints the metrics and saves the rankings for each model in `data/runs/`.
+Use `cargo run --locked --features model --bin embed` to rebuild both vector files with ONNX Runtime.
 Run `cargo verify` to check the project. Add `--model` to check the model tools too.

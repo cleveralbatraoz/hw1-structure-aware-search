@@ -144,11 +144,14 @@ fn means(rows: &[&Prediction], ranking: fn(&Prediction) -> &[String]) -> (f64, f
     (hits as f64 / n, sum / n)
 }
 
-pub fn report(rows: &[Prediction]) -> String {
+pub fn model_report(model: &str, rows: &[Prediction]) -> String {
+    format!("### {model}\n\nHit@5 / MRR@10\n\n{}", report(rows))
+}
+
+fn report(rows: &[Prediction]) -> String {
     let mut table = String::from(
-        "| Type | Questions | Flat Hit@5 | Tree Hit@5 | Tree + headings Hit@5 | \
-         Flat MRR@10 | Tree MRR@10 | Tree + headings MRR@10 |\n\
-         | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n",
+        "| Type | Questions | Flat | Tree | Tree + headings |\n\
+         | --- | ---: | ---: | ---: | ---: |\n",
     );
     for (kind, label) in std::iter::once(("", "All")).chain(TYPES) {
         let group: Vec<_> = rows
@@ -159,7 +162,7 @@ pub fn report(rows: &[Prediction]) -> String {
         let (th, tr) = means(&group, |r| &r.without_headings);
         let (hh, hr) = means(&group, |r| &r.structured);
         table.push_str(&format!(
-            "| {label} | {} | {fh:.3} | {th:.3} | {hh:.3} | {fr:.3} | {tr:.3} | {hr:.3} |\n",
+            "| {label} | {} | {fh:.3} / {fr:.3} | {th:.3} / {tr:.3} | {hh:.3} / {hr:.3} |\n",
             group.len()
         ));
     }
@@ -199,14 +202,14 @@ mod tests {
             prediction("hierarchical", "b"),
             prediction("cross-reference", "c"),
         ]);
-        assert!(table.contains("| All | 3 | 0.667 | 1.000 | 0.333 | 0.500 | 0.611 | 0.333 |"));
-        assert!(table.contains("| Local | 1 | 1.000 | 1.000 | 0.000 | 1.000 | 0.500 | 0.000 |"));
+        assert!(table.contains("| All | 3 | 0.667 / 0.500 | 1.000 / 0.611 | 0.333 / 0.333 |"));
+        assert!(table.contains("| Local | 1 | 1.000 / 1.000 | 1.000 / 0.500 | 0.000 / 0.000 |"));
         assert!(
-            table.contains("| Hierarchical | 1 | 1.000 | 1.000 | 1.000 | 0.500 | 0.333 | 1.000 |")
+            table.contains("| Hierarchical | 1 | 1.000 / 0.500 | 1.000 / 0.333 | 1.000 / 1.000 |")
         );
         assert!(
             table.contains(
-                "| Cross-reference | 1 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.000 |"
+                "| Cross-reference | 1 | 0.000 / 0.000 | 1.000 / 1.000 | 0.000 / 0.000 |"
             )
         );
     }

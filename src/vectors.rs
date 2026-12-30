@@ -3,19 +3,18 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
 
-use crate::model::MANIFEST;
+use crate::model::EmbeddingModel;
 
 pub type Vector = Vec<f32>;
-const DIM: usize = 1024;
 
 pub fn dot(a: &[f32], b: &[f32]) -> f32 {
     assert_eq!(a.len(), b.len());
     a.iter().zip(b).map(|(x, y)| x * y).sum()
 }
 
-fn fingerprint(texts: &[&str]) -> [u8; 32] {
+fn fingerprint(model: &dyn EmbeddingModel, texts: &[String]) -> [u8; 32] {
     let mut hash = Sha256::new();
-    hash.update(MANIFEST);
+    hash.update(model.manifest());
     for text in texts {
         hash.update((text.len() as u64).to_le_bytes());
         hash.update(text);
@@ -23,18 +22,19 @@ fn fingerprint(texts: &[&str]) -> [u8; 32] {
     hash.finalize().into()
 }
 
-pub fn read(path: &Path, texts: &[&str]) -> Result<Vec<Vector>> {
+pub fn read(path: &Path, model: &dyn EmbeddingModel, texts: &[String]) -> Result<Vec<Vector>> {
+    let width = 4 * model.dimensions();
     let bytes = fs::read(path).context("Run `git lfs pull` to get the vectors")?;
     ensure!(
-        bytes.len() == 32 + texts.len() * 4 * DIM,
+        bytes.len() == 32 + texts.len() * width,
         "Check the vector file. Run `git lfs install --local` and `git lfs pull`."
     );
     ensure!(
-        bytes[..32] == fingerprint(texts),
+        bytes[..32] == fingerprint(model, texts),
         "The model or text changed. Build the vectors again."
     );
     let vectors: Vec<Vector> = bytes[32..]
-        .chunks_exact(4 * DIM)
+        .chunks_exact(width)
         .map(|row| {
             row.chunks_exact(4)
                 .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
@@ -48,12 +48,17 @@ pub fn read(path: &Path, texts: &[&str]) -> Result<Vec<Vector>> {
     Ok(vectors)
 }
 
-pub fn write(path: &Path, texts: &[&str], vectors: &[Vector]) -> Result<()> {
+pub fn write(
+    path: &Path,
+    model: &dyn EmbeddingModel,
+    texts: &[String],
+    vectors: &[Vector],
+) -> Result<()> {
     ensure!(
-        vectors.len() == texts.len() && vectors.iter().all(|v| v.len() == DIM),
+        vectors.len() == texts.len() && vectors.iter().all(|v| v.len() == model.dimensions()),
         "Invalid vector count or size"
     );
-    let mut bytes = fingerprint(texts).to_vec();
+    let mut bytes = fingerprint(model, texts).to_vec();
     for value in vectors.iter().flatten() {
         bytes.extend(value.to_le_bytes());
     }
@@ -61,32 +66,24 @@ pub fn write(path: &Path, texts: &[&str], vectors: &[Vector]) -> Result<()> {
     Ok(())
 }
 
-#[cfg(feature = "model")]
-pub fn compute(texts: &[&str]) -> Result<Vec<Vector>> {
-    let mut encoder = crate::encoder::Encoder::load()?;
-    let mut vectors = Vec::with_capacity(texts.len());
-    for part in texts.chunks(32) {
-        vectors.extend(encoder.encode(part)?);
-        eprintln!("Encoded {} of {} texts.", vectors.len(), texts.len());
-    }
-    Ok(vectors)
-}
-
 #[cfg(test)]
 mod tests {
     use super::{read, write};
-    use std::fs;
+    use crate::model::{BgeM3, MultilingualE5Small};
 
     #[test]
     fn reject_an_incompatible_vector_file() {
-        let path = std::env::temp_dir().join(format!("section-search-{}.bin", std::process::id()));
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("vectors.bin");
         let mut row = vec![0.0; 1024];
         row[2] = 1.0;
         let input = vec![row];
-        write(&path, &["one"], &input).unwrap();
-        assert_eq!(read(&path, &["one"]).unwrap(), input);
-        assert!(read(&path, &["two"]).is_err());
-        assert!(read(&path, &["one", "two"]).is_err());
-        fs::remove_file(path).unwrap();
+        let texts = ["one".to_owned()];
+        write(&path, &BgeM3, &texts, &input).unwrap();
+        assert_eq!(read(&path, &BgeM3, &texts).unwrap(), input);
+        assert!(read(&path, &BgeM3, &["two".into()]).is_err());
+        assert!(read(&path, &BgeM3, &[]).is_err());
+        assert!(read(&path, &MultilingualE5Small, &texts).is_err());
+        assert!(write(&path, &MultilingualE5Small, &texts, &input).is_err());
     }
 }

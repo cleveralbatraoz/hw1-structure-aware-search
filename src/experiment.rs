@@ -3,7 +3,7 @@ use serde::Deserialize;
 use std::{fs, num::NonZeroUsize, path::Path};
 
 use crate::{chunks, corpus, dataset, evaluation};
-use crate::{chunks::Chunks, domain::Section, evaluation::Question};
+use crate::{chunks::Chunks, domain::Section, evaluation::Question, model::EmbeddingModel};
 
 #[derive(Deserialize)]
 pub struct Settings {
@@ -38,14 +38,15 @@ impl Experiment {
         })
     }
 
-    pub fn texts(&self) -> Vec<&str> {
+    pub fn texts(&self, model: &dyn EmbeddingModel) -> Vec<String> {
         self.chunks
             .flat
             .iter()
             .chain(&self.chunks.tree)
             .map(|c| c.text.as_str())
             .chain(self.chunks.tree.iter().map(|c| c.body()))
-            .chain(self.questions.iter().map(|q| q.question.as_str()))
+            .map(|text| model.passage(text))
+            .chain(self.questions.iter().map(|q| model.query(&q.question)))
             .collect()
     }
 }

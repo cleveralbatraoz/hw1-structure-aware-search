@@ -1,33 +1,117 @@
-use crate::files::fetch;
+use std::path::{Path, PathBuf};
+
 use anyhow::{Result, ensure};
-use serde::Deserialize;
-use std::{collections::BTreeMap, env, fs, path::PathBuf};
 
-pub const MANIFEST: &str = include_str!("../data/model.toml");
+pub trait EmbeddingModel: Sync {
+    fn id(&self) -> &'static str;
+    fn manifest(&self) -> &'static str;
+    fn dimensions(&self) -> usize;
+    fn passage(&self, text: &str) -> String;
+    fn query(&self, text: &str) -> String;
 
-#[derive(Deserialize)]
-struct Snapshot {
-    model: String,
-    revision: String,
-    files: BTreeMap<String, String>,
+    #[cfg(feature = "model")]
+    fn options(&self) -> fastembed::TextInitOptions;
+
+    fn vector_path(&self, data: &Path) -> PathBuf {
+        data.join("vectors").join(format!("{}.bin", self.id()))
+    }
 }
 
-pub fn prepare() -> Result<PathBuf> {
-    let cache = PathBuf::from("data/model");
-    ensure!(
-        env::var_os("HF_HOME").is_none(),
-        "Unset HF_HOME to use the project model cache"
-    );
-    let snapshot: Snapshot = toml::from_str(MANIFEST)?;
-    let name = snapshot.model;
-    let revision = snapshot.revision;
-    let root = cache.join(format!("models--{}", name.replace('/', "--")));
-    let dir = root.join("snapshots").join(&revision);
-    for (file, hash) in snapshot.files {
-        let url = format!("https://huggingface.co/{name}/resolve/{revision}/{file}");
-        fetch(&dir.join(&file), &url, Some(&hash))?;
+pub struct BgeM3;
+pub struct MultilingualE5Small;
+
+pub const MODELS: [&dyn EmbeddingModel; 2] = [&BgeM3, &MultilingualE5Small];
+
+pub fn select(names: &[String]) -> Result<Vec<&'static dyn EmbeddingModel>> {
+    for name in names {
+        ensure!(
+            MODELS.iter().any(|m| m.id() == name),
+            "Unknown model {name}"
+        );
     }
-    fs::create_dir_all(root.join("refs"))?;
-    fs::write(root.join("refs/main"), revision)?;
-    Ok(cache)
+    Ok(MODELS
+        .into_iter()
+        .filter(|model| names.is_empty() || names.iter().any(|n| n == model.id()))
+        .collect())
+}
+
+impl EmbeddingModel for BgeM3 {
+    fn id(&self) -> &'static str {
+        "bge-m3"
+    }
+
+    fn manifest(&self) -> &'static str {
+        include_str!("../data/models/bge-m3.toml")
+    }
+
+    fn dimensions(&self) -> usize {
+        1024
+    }
+
+    fn passage(&self, text: &str) -> String {
+        text.to_owned()
+    }
+
+    fn query(&self, text: &str) -> String {
+        text.to_owned()
+    }
+
+    #[cfg(feature = "model")]
+    fn options(&self) -> fastembed::TextInitOptions {
+        fastembed::TextInitOptions::new(fastembed::EmbeddingModel::BGEM3).with_max_length(8192)
+    }
+}
+
+impl EmbeddingModel for MultilingualE5Small {
+    fn id(&self) -> &'static str {
+        "multilingual-e5-small"
+    }
+
+    fn manifest(&self) -> &'static str {
+        include_str!("../data/models/multilingual-e5-small.toml")
+    }
+
+    fn dimensions(&self) -> usize {
+        384
+    }
+
+    fn passage(&self, text: &str) -> String {
+        format!("passage: {text}")
+    }
+
+    fn query(&self, text: &str) -> String {
+        format!("query: {text}")
+    }
+
+    #[cfg(feature = "model")]
+    fn options(&self) -> fastembed::TextInitOptions {
+        fastembed::TextInitOptions::new(fastembed::EmbeddingModel::MultilingualE5Small)
+            .with_max_length(512)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BgeM3, EmbeddingModel, MODELS, MultilingualE5Small, select};
+
+    #[test]
+    fn select_only_known_models() {
+        assert_eq!(select(&[]).unwrap().len(), MODELS.len());
+        let selected = select(&[MultilingualE5Small.id().into()]).unwrap();
+        assert_eq!(selected.len(), 1);
+        assert_eq!(selected[0].id(), MultilingualE5Small.id());
+        assert!(select(&["unknown".into()]).is_err());
+    }
+
+    #[test]
+    fn use_each_models_input_format() {
+        let path = "Classes > Unions\nText";
+        assert_eq!(BgeM3.query("Question"), "Question");
+        assert_eq!(BgeM3.passage(path), path);
+        assert_eq!(MultilingualE5Small.query("Question"), "query: Question");
+        assert_eq!(
+            MultilingualE5Small.passage(path),
+            "passage: Classes > Unions\nText"
+        );
+    }
 }
