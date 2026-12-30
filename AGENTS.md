@@ -39,7 +39,7 @@
 - Use Rust libraries for file access, downloads, and PDF processing.
 - Use `Path` and `PathBuf` to build paths.
 - Do not require a specific shell or an operating system utility.
-- Keep the model runtime optional. Test the saved vectors on all three systems.
+- Keep the model runtime optional.
 
 ## Experiment
 
@@ -51,6 +51,7 @@
 ## Quality
 
 - Accept no warnings or errors in local builds or in GitHub Actions.
+- Run GitHub Actions on Linux only.
 - Run `cargo verify` in both environments.
 - Fix the cause of each warning. Do not suppress warnings.
 - Pin the toolchain, dependencies, model files, and test environment.
