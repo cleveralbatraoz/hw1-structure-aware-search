@@ -45,7 +45,44 @@ Both models gave their highest mean MRR@10 with headings at 96 words.
 Headings increased tree MRR@10 in 19 of 24 comparisons.
 For templates at 96 words, headings reduced the E5 score from 0.882 to 0.850.
 At 500 words, E5 truncated 230 of 231 flat chunks. BGE-M3 kept all 231.
-See the [error analysis](analysis.md) for examples of heading context, token limits and cross-references.
+
+## Error analysis
+
+### [L07](data/questions/classes/local.json#L44-L50) · Heading context
+
+Which member functions can match a pointer to a member function when I take the address of an overload?
+
+**Correct section** [12.3, paragraph 4](https://timsong-cpp.github.io/cppwp/n4950/over.over#4) · BGE-M3 · 96 words · [Full rankings](tests/fixtures/classes/bge-m3/96.json#L260-L302)
+
+| Method | First result | Second result | Rank |
+| --- | --- | --- | ---: |
+| Flat | 12.2.2.2.2 | 11.4.1 | Miss |
+| Tree | 12.5 | 12.2.2.1 | 6 |
+| Tree + headings | **12.3** | 12.4.6 | 1 |
+
+### [t-L05](data/questions/templates/local.json#L30-L36) · Token limit
+
+Can a member function template be virtual? Can one of its specializations override a virtual function of a base class?
+
+**Correct section** [13.7.3, paragraphs 3 and 4](https://timsong-cpp.github.io/cppwp/n4950/temp.mem#3) · multilingual-e5-small · 500 words · [Full rankings](tests/fixtures/templates/multilingual-e5-small/500.json#L174-L216)
+
+| Method | First result | Second result | Rank |
+| --- | --- | --- | ---: |
+| Flat | 13.7.4 | **13.7.3** | 2 |
+| Tree | 13.7.7.2 | 13.9.4 | Miss |
+| Tree + headings | 13.7.7.2 | 13.7.2.2 | Miss |
+
+### [c-C07](data/questions/concurrency/cross-reference.json#L50-L57) · Cross-reference
+
+I use a custom mutex with `lock_guard`. If its `lock()` throws, can it leave the caller with the lock? Can its `unlock()` throw?
+
+**Correct section** [33.2.5.2, paragraphs 2 and 5](https://timsong-cpp.github.io/cppwp/n4950/thread.req.lockable.basic#2) · BGE-M3 · 96 words · [Full rankings](tests/fixtures/concurrency/bge-m3/96.json#L1131-L1173)
+
+| Method | First result | Second result | Rank |
+| --- | --- | --- | ---: |
+| Flat | 33.7.4 | 33.6.5.2 | Miss |
+| Tree | 33.7.4 | 33.6.5.2 | Miss |
+| Tree + headings | 33.6.5.2 | 33.7.4 | Miss |
 
 ## Run
 
